@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Search moi packages for Windows and Android. Find compatible releases, licenses, documentation and pinned installation commands.">
+  <title>Packages · moi</title>
+  <link rel="icon" href="moi.svg">
+  <link rel="stylesheet" href="site.css">
+  <script defer src="catalog.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="./" aria-label="moi packages home"><img src="moi.svg" alt="" width="40" height="40">moi <span>packages</span></a>
+    <nav aria-label="Resources">
+      <a href="https://github.com/Borderliner/moi/blob/main/docs/libraries.md">SDK guide</a>
+      <a href="https://github.com/Borderliner/moi-registry#contribute">Publish ↗</a>
+    </nav>
+  </header>
+  <main>
+    <section class="intro" aria-labelledby="heading">
+      <h1 id="heading">Package explorer<span>.</span></h1>
+      <div class="filters">
+        <label class="search">
+          <svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+          <input type="search" aria-label="Search packages" placeholder="Search by name or feature" autocomplete="off" disabled>
+          <kbd aria-hidden="true">/</kbd>
+        </label>
+        <select aria-label="Target platform" disabled>
+          <option value="">All platforms</option>
+          <option value="windows-x64">Windows x64</option>
+          <option value="android-arm64-v8a">Android ARM64</option>
+          <option value="android-x86_64">Android x86_64</option>
+        </select>
+        <label class="stable"><input type="checkbox" disabled> Stable only</label>
+      </div>
+    </section>
+    <p id="status" role="status">Reading the package index…</p>
+    <noscript>Search needs JavaScript. <a href="registry-v1.json">Read the registry JSON</a></noscript>
+    <button id="reset" hidden>Clear filters</button>
+    <div class="layout">
+      <div id="results" role="group" aria-label="Matching releases"></div>
+      <article id="details" aria-labelledby="package" hidden>
+        <div class="eyebrow" id="category"></div>
+        <h2 id="package"></h2>
+        <p id="summary"></p>
+        <div class="actions"><a id="docs">Documentation ↗</a><a id="source">Source ↗</a></div>
+        <h3>Install</h3>
+        <div class="command"><code id="command"></code><button id="copy">Copy</button></div>
+        <span id="feedback" role="status"></span>
+        <h3>Usage</h3>
+        <pre id="snippet"></pre>
+        <dl></dl>
+        <details><summary>Verify SHA-256</summary><code id="digest"></code></details>
+      </article>
+    </div>
+  </main>
+  <footer><a href="https://github.com/Borderliner/moi">moi SDK ↗</a><a href="registry-v1.json">Registry JSON</a></footer>
+</body>
+</html>

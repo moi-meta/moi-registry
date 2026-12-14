@@ -1,0 +1,96 @@
+* { box-sizing:border-box }
+:root {
+  --ink:#14272a; --muted:#4b6061; --green:#07664f; --mint:#9bf1c9;
+  --line:#d3deda; --paper:#f7faf8; --cloud:#eaf1ee; --panel:#fff;
+  --mono:Consolas,ui-monospace,monospace;
+  color:var(--ink); background:var(--paper); font:100%/1.5 "Segoe UI",system-ui,sans-serif;
+}
+body { margin:0 auto; max-width:76rem; padding:0 clamp(1rem,4vw,3rem) }
+a { color:var(--green); text-underline-offset:.25rem; font-weight:600 }
+a:hover { color:var(--ink) }
+button,select,input { font:inherit; color:inherit; background:var(--panel) }
+button,select,a,.stable { cursor:pointer; touch-action:manipulation }
+button,select,.search { border:1px solid var(--line); border-radius:.5rem; min-height:2.75rem; padding:.5rem 1rem }
+button { font-weight:600 }
+button:hover { background:var(--cloud) }
+:focus-visible,.search:focus-within { outline:3px solid var(--green); outline-offset:3px }
+header,footer,.filters,.brand,nav,.search,.actions,.stable,.command { display:flex; align-items:center; gap:1rem }
+header,footer { justify-content:space-between; padding:1.25rem 0 }
+header { border-bottom:1px solid var(--line) }
+.brand { color:var(--ink); font-size:1.5rem; gap:.5rem; font-weight:750; letter-spacing:-.05em; text-decoration:none }
+.brand span { font-weight:400; color:var(--muted) }
+.brand img { margin-right:.25rem }
+nav { gap:1.75rem }
+nav a,footer a { color:var(--muted); font-size:.9375rem; text-decoration:none }
+nav a:hover,footer a:hover { text-decoration:underline }
+.intro { margin:2rem 0 1.5rem }
+h1,h2,h3,p { margin:0 }
+h1 { font-size:clamp(2rem,4vw,3rem); line-height:1.15; letter-spacing:-.055em; margin-bottom:1.5rem; font-weight:650 }
+h1 span { color:var(--green) }
+.search,select { height:3.25rem; border-color:#b3c5bf }
+.search { flex:auto; background:var(--panel); gap:.75rem; min-width:0; color:var(--muted) }
+.search input { flex:auto; padding:0; border:none; min-width:0; color:var(--ink); outline:none }
+.search input::placeholder { color:var(--muted) }
+kbd { border:1px solid var(--line); border-radius:.25rem; padding:.125rem .5rem; font:1rem var(--mono) }
+.stable { min-height:2.75rem; gap:.5rem }
+.stable input { accent-color:var(--green); height:1.125rem; width:1.125rem; margin:0 }
+#status { font-size:.9375rem; color:var(--muted); margin:0 0 .75rem }
+.layout { display:grid; grid-template-columns:minmax(0, .9fr) minmax(0, 1.1fr); align-items:start; gap:clamp(1rem,3vw,2.5rem) }
+.release { width:100%; display:flex; align-items:flex-start; text-align:left; min-height:6rem; padding:1rem; gap:1rem; background:transparent; border-color:transparent; border-radius:.75rem; scroll-margin-top:.75rem }
+.release[aria-pressed=true] { border-color:#5caa90; box-shadow:inset 3px 0 var(--green); background:#e2f6ec }
+.release strong { display:block; font-size:1.125rem; font-weight:650; letter-spacing:-.02em; overflow-wrap:anywhere }
+.release span span { display:block; margin-top:.25rem; font-size:.9375rem; color:var(--muted); font-weight:400; overflow-wrap:anywhere }
+.mark { display:grid; place-items:center; width:2.75rem; height:2.75rem; border-radius:.75rem; background:var(--cloud); flex:none }
+.mark svg { width:1.75rem; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; fill:none }
+.tone-0 { color:#045c43; background:#a1e9c9 }
+.tone-1 { color:#8c4422; background:#ffe2cc }
+.tone-2 { color:#125f78; background:#c6ebf7 }
+.tone-3 { color:#764c00; background:#ffedbb }
+.tone-4 { color:#743355; background:#ffddec }
+.tone-5 { color:#354898; background:#dce4ff }
+small { display:inline-block; font:400 .875rem var(--mono); color:var(--muted); margin-left:.75rem; letter-spacing:0; overflow-wrap:anywhere; max-width:100% }
+article { position:sticky; top:1rem; background:var(--panel); border:1px solid var(--line); border-radius:1rem; padding:clamp(1rem,2.5vw,2rem); overflow-wrap:anywhere }
+.eyebrow,h3 { font-size:.8125rem; font-weight:700; color:var(--green); text-transform:uppercase; letter-spacing:.075em }
+h2 { font-size:2rem; letter-spacing:-.045em; line-height:1.25; margin:.375rem 0 .75rem }
+#summary,dd { color:var(--muted) }
+.actions { margin:.75rem 0; gap:1.5rem; flex-wrap:wrap }
+.actions a { display:inline-flex; align-items:center; min-height:2.5rem }
+h3 { margin:.75rem 0 .5rem }
+.command { padding:.875rem; border-radius:.5rem; background:var(--ink); color:var(--mint); justify-content:space-between }
+.command button { flex:none; background:var(--mint); color:var(--ink); border:none; padding:.5rem .875rem; font-size:.9375rem }
+.command button:hover { background:white }
+.command button:focus-visible { outline-color:white }
+pre,code { font:.9375rem/1.5 var(--mono); white-space:pre-wrap; overflow-wrap:anywhere }
+pre { margin:0; padding:1rem; background:var(--cloud); border-radius:.5rem }
+#feedback { display:block; color:var(--green); font-size:.875rem }
+dl { display:grid; grid-template-columns:auto 1fr; gap:.75rem 1.25rem; margin:1.5rem 0; font-size:.9375rem }
+dt { font-weight:600 }
+dd { margin:0 }
+details { border-top:1px solid var(--line); padding-top:1rem }
+summary { color:var(--green); cursor:pointer; font-weight:600 }
+details code { display:block; margin-top:.5rem }
+footer { margin-top:3rem; border-top:1px solid var(--line) }
+@media (max-width:760px) {
+  .layout { display:block }
+  article { margin:.5rem 0 1rem; position:static }
+  .filters { flex-wrap:wrap; gap:.75rem }
+  .search { flex-basis:100% }
+  select { flex:auto; padding:.5rem; height:2.75rem; min-width:0 }
+  .release { gap:.75rem; padding:.75rem }
+  .release strong small { display:block; margin:.25rem 0 }
+  kbd { display:none }
+  nav { gap:.875rem }
+  .actions { gap:.75rem }
+}
+@media (max-width:520px) {
+  .brand span { display:none }
+  .command { flex-direction:column; align-items:stretch; gap:.75rem }
+  .command code { min-width:0 }
+  h2 small { display:block; margin:.25rem 0 }
+  dl { gap:.5rem .75rem }
+  .intro { margin-top:1.5rem }
+  .stable { font-size:.9375rem }
+  nav a { font-size:.875rem }
+  .mark { width:2.25rem; height:2.25rem }
+  .mark svg { width:1.5rem }
+}
