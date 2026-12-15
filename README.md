@@ -9,6 +9,8 @@ moi search --registry https://moi-meta.github.io/moi-registry/registry-v1.json
 moi add moi-forms@0.1.0 --registry https://moi-meta.github.io/moi-registry/registry-v1.json
 ```
 
+This index includes Linux x64. Use the moi 0.40.0 checkout or later to read it. On SDK versions through 0.39.0, use the bundled index without `--registry` or `MOI_REGISTRY`. [mpv 2.1.0](https://github.com/moi-meta/mpv/releases/tag/v2.1.0) pins mpv 0.41.0 across Windows, Linux and Android. The 2.0.0 plugin remains available for moi 0.36.0 through 0.39.0 in the [previous catalog](https://raw.githubusercontent.com/moi-meta/moi-registry/f8920a8d47f86af9c487fc2cd65e17dcae571adc/docs/registry-v1.json).
+
 If you use an explicit registry URL, switch to the address above. The first six external releases retain their original download URLs and SHA-256 digests. GitHub redirects those downloads to the transferred repositories. Use the new repository URLs for future releases.
 
 The catalog lists each release separately. [Spectrum](https://github.com/moi-meta/spectrum), [Swatches](https://github.com/moi-meta/swatches) and [mpv](https://github.com/moi-meta/mpv) now ship from their own repositories. Their 1.0.0 records still resolve to the original SDK snapshots. Use an exact version to reproduce an older installation.
