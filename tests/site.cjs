@@ -44,7 +44,10 @@ async function check(browser, url) {
   await page.fill('input[type=search]','moi-test');
   await page.locator('.release').first().focus();
   await page.keyboard.press('Enter');
-  assert.match(await page.textContent('#command'),/ --dev /);
+  assert.equal(await page.textContent('#command'),
+    'moi add moi-test@' + (await page.textContent('#package small')).slice(1) +
+    ' --dev --registry https://moi-meta.github.io/moi-registry/registry-v1.json');
+  assert.match(await page.getAttribute('#source','href'), /^https:\/\/github\.com\/moi-meta\/moi-test\//);
   await page.click('#copy');
   assert.equal(await page.evaluate(() => navigator.clipboard.readText()),await page.textContent('#command'));
   await page.reload();

@@ -13,7 +13,7 @@ jobs:
           fetch-depth: 0
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          repository: Borderliner/moi
+          repository: moi-meta/moi
           ref: f6e411a4b0d64ed7726278c7e86b69c815f7b45d
           persist-credentials: false
           path: sdk

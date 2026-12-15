@@ -60,7 +60,7 @@ function select(pkg, button) {
   byId('docs').href = pkg.documentation;
   byId('feedback').textContent = '';
   byId('command').textContent = 'moi add ' + key(pkg) + (pkg.name === 'moi-test' ? ' --dev' : '') +
-    ' --registry https://borderliner.github.io/moi-registry/registry-v1.json';
+    ' --registry https://moi-meta.github.io/moi-registry/registry-v1.json';
   byId('snippet').textContent = examples.get(pkg.name) || '(import (' + pkg.name + '))';
   byId('digest').textContent = pkg.sha256;
   detail.querySelector('details').open = false;
