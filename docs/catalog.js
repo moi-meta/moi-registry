@@ -1,6 +1,6 @@
 'use strict';
 const examples = new Map(Object.entries({
-  "mpv": "(import (prefix (mpv) v/))\n(v/player-muted?)",
+  "mpv": "(import (prefix (mpv) mpv/))\n(mpv/player-muted?)",
   "spectrum": "(import (spectrum))\n(hsv->rgb 165 80 90)",
   "swatches": "(import (swatches))\n(ramp 165)",
   "moi-forms": "(import (prefix (moi-forms) form/))\n(form/validate title (form/required \"Enter a title\") (form/max-length 180 \"Title too long\"))",

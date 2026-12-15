@@ -11,6 +11,8 @@ moi add moi-forms@0.1.0 --registry https://moi-meta.github.io/moi-registry/regis
 
 If you use an explicit registry URL, switch to the address above. The first six external releases retain their original download URLs and SHA-256 digests. GitHub redirects those downloads to the transferred repositories. Use the new repository URLs for future releases.
 
+The catalog lists each release separately. [Spectrum](https://github.com/moi-meta/spectrum), [Swatches](https://github.com/moi-meta/swatches) and [mpv](https://github.com/moi-meta/mpv) now ship from their own repositories. Their 1.0.0 records still resolve to the original SDK snapshots. Use an exact version to reproduce an older installation.
+
 ## Contribute
 
 1. [Create and test a package](https://github.com/moi-meta/moi/blob/main/docs/plugins.md). Give your library its own namespace, documentation, examples, tested targets and license.
