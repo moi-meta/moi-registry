@@ -1,5 +1,6 @@
 'use strict';
 const examples = new Map(Object.entries({
+  "moi-channels": "(import moi-channels:channels)\n(def messages (channels/create 16))\n(channels/send! messages \"Hello\" 0)",
   "mpv": "(import (prefix (mpv) mpv/))\n(mpv/player-muted?)",
   "spectrum": "(import (spectrum))\n(hsv->rgb 165 80 90)",
   "swatches": "(import (swatches))\n(ramp 165)",
@@ -11,6 +12,7 @@ const examples = new Map(Object.entries({
   "moi-markdown": "(import (prefix (moi-markdown) md/))\n(md/blocks \"# Notes\\n\\n- First idea\")"
 }));
 const shapes = new Map(Object.entries({
+  'moi-channels': 'M4 8h19l-4-4m4 4-4 4M24 20H5l4-4m-4 4 4 4',
   'moi-icons': 'M5 4h7v7H5z M16 4h7v7h-7z M5 16h7v7H5z M19.5 15v9 M15 19.5h9',
   'moi-forms': 'M5 4h18v20H5z M9 10h10 M9 17l3 3 6-6',
   'moi-test': 'M10 4h8 M12 4v8L5 23h18l-7-11V4 M10 17h8',
