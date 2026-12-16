@@ -8,32 +8,27 @@ If you set `MOI_REGISTRY` or pass `--registry`, use `https://moi-meta.github.io/
 
 ## Target support
 
-All 13 packages below declare `windows-x64`, `android-arm64-v8a` and `android-x86_64`. The following packages also support desktop preview targets.
+All 11 stable packages support Windows x64, Linux x64, Apple silicon, Intel Macs and both Android ABIs. The charts and Markdown previews target Windows and Android. Check the version and SDK constraints when upgrading an existing lock.
 
-| Target | Packages |
-| --- | --- |
-| `linux-x64` | `moi-channels`, `moi-forms`, `moi-icons`, `moi-metadata`, `moi-mpv`, `moi-playback`, `moi-sound`, `moi-test` |
-| `macos-arm64`, `macos-x64` | `moi-channels`, `moi-sound` |
-
-On Linux, use [moi-mpv](https://github.com/moi-meta/moi-mpv) with `moi-playback`. On Windows and Android the system player is available without a decoder package. For a UI cue, `moi-sound` mixes short WAV clips independently of the media player.
+On Linux and macOS, use [moi-mpv](https://github.com/moi-meta/moi-mpv) with `moi-playback`. On Windows and Android the system player is available without a decoder package. For a UI cue, `moi-sound` mixes short WAV clips independently of the media player.
 
 ## Package directory
 
 | Package | Use | Requires | Example |
 | --- | --- | --- | --- |
-| [moi-icons 0.1.0](https://github.com/moi-meta/moi-icons/tree/v0.1.0) | 32 tintable SVG masks and an animated pulse | Canvas | [Sona](https://github.com/moi-meta/moi/tree/main/examples/sona) |
-| [moi-forms 0.1.0](https://github.com/moi-meta/moi-forms/tree/v0.1.0) | Validation rules, submission and dirty checks | Scheme | [Daybreak](https://github.com/moi-meta/moi/tree/main/examples/daybreak) |
-| [moi-i18n 0.1.0](https://github.com/moi-meta/moi-i18n/tree/v0.1.0) | English and Persian messages, integer plurals and reading direction | Scheme | [Folio](https://github.com/moi-meta/moi/tree/main/examples/folio) |
-| [moi-test 0.1.0](https://github.com/moi-meta/moi-test/tree/v0.1.0) | Component input and RGBA comparisons | Host tests | [Button test](https://github.com/moi-meta/moi/blob/main/tests/ecosystem/check.moi) |
+| [moi-icons 0.2.0](https://github.com/moi-meta/moi-icons/tree/v0.2.0) | 32 tintable SVG masks and an animated pulse | Canvas | [Sona](https://github.com/moi-meta/moi/tree/main/examples/sona) |
+| [moi-forms 0.2.0](https://github.com/moi-meta/moi-forms/tree/v0.2.0) | Validation rules, submission and dirty checks | Scheme | [Daybreak](https://github.com/moi-meta/moi/tree/main/examples/daybreak) |
+| [moi-i18n 0.2.0](https://github.com/moi-meta/moi-i18n/tree/v0.2.0) | English and Persian messages, integer plurals and reading direction | Scheme | [Folio](https://github.com/moi-meta/moi/tree/main/examples/folio) |
+| [moi-test 0.2.0](https://github.com/moi-meta/moi-test/tree/v0.2.0) | Component input and RGBA comparisons | Host tests | [Button test](https://github.com/moi-meta/moi/blob/main/tests/ecosystem/check.moi) |
 | [moi-charts 0.1.0-preview.1](https://github.com/moi-meta/moi-charts/tree/v0.1.0-preview.1) | Animated bars and lines | Canvas | [Report](https://github.com/moi-meta/moi/blob/main/tests/ecosystem/main.moi) |
 | [moi-markdown 0.1.0-preview.1](https://github.com/moi-meta/moi-markdown/tree/v0.1.0-preview.1) | Headings, paragraphs, lists and fenced code | UI tree | [Report](https://github.com/moi-meta/moi/blob/main/tests/ecosystem/main.moi) |
-| [moi-playback 0.1.0](https://github.com/moi-meta/moi-playback/tree/v0.1.0) | Audio and video control | OS player or decoder | [Sona](https://github.com/moi-meta/moi/tree/main/examples/sona) |
-| [moi-metadata 0.1.0](https://github.com/moi-meta/moi-metadata/tree/v0.1.0) | Media tags and embedded artwork | Metadata plugin | [Sona](https://github.com/moi-meta/moi/tree/main/examples/sona) |
+| [moi-playback 0.2.0](https://github.com/moi-meta/moi-playback/tree/v0.2.0) | Audio and video control | OS player or decoder | [Sona](https://github.com/moi-meta/moi/tree/main/examples/sona) |
+| [moi-metadata 0.2.0](https://github.com/moi-meta/moi-metadata/tree/v0.2.0) | Media tags and embedded artwork | Metadata plugin | [Sona](https://github.com/moi-meta/moi/tree/main/examples/sona) |
 | [moi-sound 0.1.0](https://github.com/moi-meta/moi-sound/tree/v0.1.0) | Short WAV effects, overlapping voices, stereo panning and fades | moi 0.51.0 or later in 0.x, native ABI 2 | [Daybreak](https://github.com/moi-meta/moi/tree/main/examples/daybreak) |
 | [moi-channels 0.1.0](https://github.com/moi-meta/moi-channels/tree/v0.1.0) | Channels, tasks and publish/subscribe | moi 0.52.0 or later in 0.x | [Relay](https://github.com/moi-meta/moi/tree/main/examples/relay) |
-| [moi-mpv 3.0.0](https://github.com/moi-meta/moi-mpv/tree/v3.0.0) | Music, video, audio tracks and subtitles via libmpv 0.41.0 on Windows, Linux and Android | moi 0.46.0 or later in 0.x, native ABI 2 | [Sona](https://github.com/moi-meta/moi/tree/main/examples/sona) |
-| [moi-spectrum 2.0.0](https://github.com/moi-meta/moi-spectrum/tree/v2.0.0) | Convert HSV to packed RGB | moi 0.24.0 or later in 0.x, native ABI 1 | [Palette](https://github.com/moi-meta/moi/tree/main/examples/palette) |
-| [moi-swatches 3.0.0](https://github.com/moi-meta/moi-swatches/tree/v3.0.0) | Five-shade ramps and accessible color buttons | moi 0.35.0 or later in 0.x, moi-spectrum 2.0.0 | [Palette](https://github.com/moi-meta/moi/tree/main/examples/palette) |
+| [moi-mpv 3.1.0](https://github.com/moi-meta/moi-mpv/tree/v3.1.0) | Music, video, audio tracks and subtitles via libmpv 0.41.0 on Windows, Linux, macOS and Android | moi 0.54.0 or later in 0.x, native ABI 2 | [Sona](https://github.com/moi-meta/moi/tree/main/examples/sona) |
+| [moi-spectrum 2.1.0](https://github.com/moi-meta/moi-spectrum/tree/v2.1.0) | Convert HSV to packed RGB | moi 0.24.0 or later in 0.x, native ABI 1 | [Palette](https://github.com/moi-meta/moi/tree/main/examples/palette) |
+| [moi-swatches 3.1.0](https://github.com/moi-meta/moi-swatches/tree/v3.1.0) | Five-shade ramps and accessible color buttons | moi 0.35.0 or later in 0.x, moi-spectrum 2.1.0 | [Palette](https://github.com/moi-meta/moi/tree/main/examples/palette) |
 
 ## Use a package
 
@@ -42,7 +37,7 @@ Start in a project directory. The example uses the SDK's default catalog.
 ```sh
 moi search color
 moi info moi-swatches
-moi add moi-swatches@3.0.0
+moi add moi-swatches@3.1.0
 moi deps . --target windows
 ```
 
@@ -78,7 +73,7 @@ The original Spectrum, Swatches and mpv 1.0.0 entries preserve their historical 
 
 The [0.24.0 release](https://github.com/moi-meta/moi/releases/tag/v0.24.0) also provides independently downloadable ZIPs. Use the signed release checksums for those archives. The SDK pins use the [canonical source digest](https://github.com/moi-meta/moi/blob/main/docs/libraries.md#migrating-media-projects), which differs from a ZIP digest.
 
-Read the terms for [moi-mpv](https://github.com/moi-meta/moi-mpv/blob/v3.0.0/LICENSE), [moi-spectrum](https://github.com/moi-meta/moi-spectrum/blob/v2.0.0/LICENSE) and [moi-swatches](https://github.com/moi-meta/moi-swatches/blob/v3.0.0/LICENSE). Media builds also carry third-party notices and terms. A registry listing makes no grant of rights.
+Read the terms for [moi-mpv](https://github.com/moi-meta/moi-mpv/blob/v3.1.0/LICENSE), [moi-spectrum](https://github.com/moi-meta/moi-spectrum/blob/v2.1.0/LICENSE) and [moi-swatches](https://github.com/moi-meta/moi-swatches/blob/v3.1.0/LICENSE). Media builds also carry third-party notices and terms. A registry listing makes no grant of rights.
 
 See [Authoring](https://github.com/moi-meta/moi/blob/main/docs/plugins.md) and [Contributing and running a registry](CONTRIBUTING.md).
 

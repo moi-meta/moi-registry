@@ -2,7 +2,7 @@
 
 [Browse the catalog](https://moi-meta.github.io/moi-registry/) · [Registry JSON](docs/registry-v1.json) · [Package guide](PACKAGES.md) · [SDK](https://github.com/moi-meta/moi)
 
-Choose from 13 packages for UI, testing, localization, concurrency, audio and video. [The directory](PACKAGES.md) lists working examples and supported targets. Windows and Android have the widest coverage. Filter by architecture for Linux and macOS.
+Choose from 13 packages for UI, testing, localization, concurrency, audio and video. [The directory](PACKAGES.md) lists working examples and supported targets. All 11 stable packages now cover Windows x64, Linux x64, both Mac architectures and both Android ABIs. The two previews target Windows and Android.
 
 ## Install from a project
 
@@ -23,7 +23,7 @@ GitHub Pages serves [docs](docs/) directly. Search runs in the browser. The inde
 
 ```sh
 moi search --registry https://moi-meta.github.io/moi-registry/registry-v1.json
-moi add moi-forms@0.1.0 --registry https://moi-meta.github.io/moi-registry/registry-v1.json
+moi add moi-forms@0.2.0 --registry https://moi-meta.github.io/moi-registry/registry-v1.json
 ```
 
 The index format includes Mac targets and needs SDK 0.41.0 or later. Each package declares its own minimum SDK. Use the bundled index on earlier SDKs. The directory uses `moi-spectrum`, `moi-swatches` and `moi-mpv` for new projects. A search for an exact release such as `swatches@2.0.0` finds a historical pin.
