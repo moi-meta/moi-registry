@@ -9,6 +9,8 @@ moi search --registry https://moi-meta.github.io/moi-registry/registry-v1.json
 moi add moi-forms@0.1.0 --registry https://moi-meta.github.io/moi-registry/registry-v1.json
 ```
 
+With moi 0.46.0, install [moi-metadata](https://github.com/moi-meta/moi-metadata) for tags and cover art or [moi-playback](https://github.com/moi-meta/moi-playback) for audio and video. [mpv 2.2.0](https://github.com/moi-meta/mpv/releases/tag/v2.2.0) pulls in moi-playback and provides its decoder on Windows, Linux and Android.
+
 This index includes Linux x64. Use the moi 0.40.0 checkout or later to read it. On SDK versions through 0.39.0, use the bundled index without `--registry` or `MOI_REGISTRY`. [mpv 2.1.0](https://github.com/moi-meta/mpv/releases/tag/v2.1.0) pins mpv 0.41.0 across Windows, Linux and Android. The 2.0.0 plugin remains available for moi 0.36.0 through 0.39.0 in the [previous catalog](https://raw.githubusercontent.com/moi-meta/moi-registry/f8920a8d47f86af9c487fc2cd65e17dcae571adc/docs/registry-v1.json).
 
 If you use an explicit registry URL, switch to the address above. The first six external releases retain their original download URLs and SHA-256 digests. GitHub redirects those downloads to the transferred repositories. Use the new repository URLs for future releases.
