@@ -2,20 +2,31 @@
 
 [Browse the catalog](https://moi-meta.github.io/moi-registry/) · [Registry JSON](docs/registry-v1.json) · [Package guide](PACKAGES.md) · [SDK](https://github.com/moi-meta/moi)
 
-GitHub Pages serves the files in `docs/`. Search runs in the browser. The index contains metadata and exact digests. Authors keep package archives on their own GitHub Releases or HTTPS hosts. The SDK ships a snapshot and reads this live index only when explicitly selected.
+Choose from 13 packages for UI, testing, localization, concurrency, audio and video. [The directory](PACKAGES.md) lists working examples and supported targets. Windows and Android have the widest coverage. Filter by architecture for Linux and macOS.
+
+## Install from a project
+
+The [SDK](https://github.com/moi-meta/moi#installation) ships a snapshot of the index. From a directory with `moi.json`, try the following.
+
+```sh
+moi search sound
+moi info moi-sound
+moi add moi-sound@0.1.0
+moi deps
+```
+
+Import `moi-sound:sound` to play a [short effect](https://github.com/moi-meta/moi-sound). For music and video use [moi-playback](https://github.com/moi-meta/moi-playback). [moi-mpv](https://github.com/moi-meta/moi-mpv) installs that dependency and supplies a decoder. [moi-metadata](https://github.com/moi-meta/moi-metadata) can read tags and cover art independently.
+
+## Use the live index
+
+GitHub Pages serves [docs](docs/) directly. Search runs in the browser. The index contains metadata and exact digests. Authors keep the archives on their own GitHub Releases or HTTPS hosts. Choose the online index for a specific command with `--registry` or set `MOI_REGISTRY` for the session.
 
 ```sh
 moi search --registry https://moi-meta.github.io/moi-registry/registry-v1.json
 moi add moi-forms@0.1.0 --registry https://moi-meta.github.io/moi-registry/registry-v1.json
 ```
 
-With moi 0.46.0, install [moi-metadata](https://github.com/moi-meta/moi-metadata) for tags and cover art or [moi-playback](https://github.com/moi-meta/moi-playback) for audio and video. [moi-mpv 3.0.0](https://github.com/moi-meta/moi-mpv/releases/tag/v3.0.0) pulls in moi-playback and provides its decoder on Windows, Linux and Android.
-
-The live index includes macOS targets and requires moi 0.41.0 or later. Older SDKs should use their bundled index with `MOI_REGISTRY` unset.
-
-If you use an explicit registry URL, switch to the address above. The first six external releases retain their original download URLs and SHA-256 digests. GitHub redirects those downloads to the transferred repositories. Use the new repository URLs for future releases.
-
-Use [moi-spectrum](https://github.com/moi-meta/moi-spectrum), [moi-swatches](https://github.com/moi-meta/moi-swatches) and [moi-mpv](https://github.com/moi-meta/moi-mpv) in new projects. The index preserves every earlier name and digest. Search for an exact release such as `swatches@2.0.0` to view its previous listing.
+The index format includes Mac targets and needs SDK 0.41.0 or later. Each package declares its own minimum SDK. Use the bundled index on earlier SDKs. The directory uses `moi-spectrum`, `moi-swatches` and `moi-mpv` for new projects. A search for an exact release such as `swatches@2.0.0` finds a historical pin.
 
 ## Contribute
 

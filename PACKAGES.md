@@ -6,6 +6,19 @@ The live catalog requires moi 0.41.0 or later for macOS target support. Older SD
 
 If you set `MOI_REGISTRY` or pass `--registry`, use `https://moi-meta.github.io/moi-registry/registry-v1.json` for the public catalog. Existing projects keep working with their original download URLs and checksums. GitHub redirects the six original package downloads to `moi-meta`.
 
+## Target support
+
+All 13 packages below declare `windows-x64`, `android-arm64-v8a` and `android-x86_64`. The following packages also support desktop preview targets.
+
+| Target | Packages |
+| --- | --- |
+| `linux-x64` | `moi-channels`, `moi-forms`, `moi-icons`, `moi-metadata`, `moi-mpv`, `moi-playback`, `moi-sound`, `moi-test` |
+| `macos-arm64`, `macos-x64` | `moi-channels`, `moi-sound` |
+
+On Linux, use [moi-mpv](https://github.com/moi-meta/moi-mpv) with `moi-playback`. On Windows and Android the system player is available without a decoder package. For a UI cue, `moi-sound` mixes short WAV clips independently of the media player.
+
+## Package directory
+
 | Package | Use | Requires | Example |
 | --- | --- | --- | --- |
 | [moi-icons 0.1.0](https://github.com/moi-meta/moi-icons/tree/v0.1.0) | 32 tintable SVG masks and an animated pulse | Canvas | [Sona](https://github.com/moi-meta/moi/tree/main/examples/sona) |
@@ -14,8 +27,8 @@ If you set `MOI_REGISTRY` or pass `--registry`, use `https://moi-meta.github.io/
 | [moi-test 0.1.0](https://github.com/moi-meta/moi-test/tree/v0.1.0) | Component input and RGBA comparisons | Host tests | [Button test](https://github.com/moi-meta/moi/blob/main/tests/ecosystem/check.moi) |
 | [moi-charts 0.1.0-preview.1](https://github.com/moi-meta/moi-charts/tree/v0.1.0-preview.1) | Animated bars and lines | Canvas | [Report](https://github.com/moi-meta/moi/blob/main/tests/ecosystem/main.moi) |
 | [moi-markdown 0.1.0-preview.1](https://github.com/moi-meta/moi-markdown/tree/v0.1.0-preview.1) | Headings, paragraphs, lists and fenced code | UI tree | [Report](https://github.com/moi-meta/moi/blob/main/tests/ecosystem/main.moi) |
-| [moi-playback 0.1.0](https://github.com/moi-meta/moi-playback/tree/v0.1.0) | Audio and video control | Native provider | [Sona](https://github.com/moi-meta/moi/tree/main/examples/sona) |
-| [moi-metadata 0.1.0](https://github.com/moi-meta/moi-metadata/tree/v0.1.0) | Media tags and embedded artwork | Native provider | [Sona](https://github.com/moi-meta/moi/tree/main/examples/sona) |
+| [moi-playback 0.1.0](https://github.com/moi-meta/moi-playback/tree/v0.1.0) | Audio and video control | OS player or decoder | [Sona](https://github.com/moi-meta/moi/tree/main/examples/sona) |
+| [moi-metadata 0.1.0](https://github.com/moi-meta/moi-metadata/tree/v0.1.0) | Media tags and embedded artwork | Metadata plugin | [Sona](https://github.com/moi-meta/moi/tree/main/examples/sona) |
 | [moi-sound 0.1.0](https://github.com/moi-meta/moi-sound/tree/v0.1.0) | Short WAV effects, overlapping voices, stereo panning and fades | moi 0.51.0 or later in 0.x, native ABI 2 | [Daybreak](https://github.com/moi-meta/moi/tree/main/examples/daybreak) |
 | [moi-channels 0.1.0](https://github.com/moi-meta/moi-channels/tree/v0.1.0) | Channels, tasks and publish/subscribe | moi 0.52.0 or later in 0.x | [Relay](https://github.com/moi-meta/moi/tree/main/examples/relay) |
 | [moi-mpv 3.0.0](https://github.com/moi-meta/moi-mpv/tree/v3.0.0) | Music, video, audio tracks and subtitles via libmpv 0.41.0 on Windows, Linux and Android | moi 0.46.0 or later in 0.x, native ABI 2 | [Sona](https://github.com/moi-meta/moi/tree/main/examples/sona) |
@@ -35,7 +48,7 @@ moi deps . --target windows
 
 Import `moi-swatches:swatches` in a `.moi` file. The CLI also pins `moi-spectrum`, which the UI uses for color conversion. Within a running app, `(swatches/ramp 165)` returns a list of five RGB values. Pass one value to `(swatches/hex-color rgb)` or `(swatches/swatch-button key rgb selected? event)`. The button dispatches the event you supply.
 
-Commit `moi.json` alongside your application. Build once with network access to fill the verified package cache. To use moi-mpv offline, build once for each required target to cache its runtime and headers.
+Commit `moi.json` alongside your application. Restore its exact pins with `moi deps` on a fresh checkout. Build once with network access to fill the verified package cache. To use moi-mpv offline, build once for each required target to cache its runtime and headers.
 
 ## Public catalog
 

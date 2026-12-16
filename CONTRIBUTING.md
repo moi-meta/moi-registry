@@ -9,6 +9,12 @@ An author can [publish a package](https://github.com/moi-meta/moi/blob/main/docs
 3. Submit an entry to the [public registry](https://github.com/moi-meta/moi-registry#contribute) in a pull request. The SDK refreshes its local snapshot at release time. Include source and documentation links that identify the exact revision. For third-party submissions use the public archive URL and SHA-256. Reserve `sdk:name` for the three historical 1.0.0 entries. An independent registry can list your release immediately.
 4. Include platform test results and describe compatibility changes. Never reuse a name and version for different bytes. For a new release, retain the previous entries, pins and artifacts. Reviewers should reproduce the archive, inspect the source and verify the license and any binary dependencies before merging.
 
+## Document the release
+
+Include the exact `moi add` command, a short `.moi` import and a working example in the package README. Check that the release link, SDK range, target list and license agree with the tagged manifest. A package that uses only Scheme can still depend on a host feature. Verify each listed target, including both Mac architectures or Android ABIs when you advertise both.
+
+Update the [directory](PACKAGES.md) with the current name and target support. Keep old archive URLs and hashes intact during a rename. Point new users at the new name and show existing users which imports and pins change.
+
 ## Schema 1
 
 Use `{"schema": 1, "packages": [...]}`. Each entry contains all fields shown in the [live example](docs/registry-v1.json).
