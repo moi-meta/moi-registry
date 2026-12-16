@@ -1,6 +1,9 @@
 'use strict';
 const examples = new Map(Object.entries({
   "moi-channels": "(import moi-channels:channels)\n(def messages (channels/create 16))\n(channels/send! messages \"Hello\" 0)",
+  "moi-mpv": "(import moi-mpv:mpv)\n(mpv/player-muted?)",
+  "moi-spectrum": "(import moi-spectrum:spectrum)\n(spectrum/hsv->rgb 165 80 90)",
+  "moi-swatches": "(import moi-swatches:swatches)\n(swatches/ramp 165)",
   "mpv": "(import (prefix (mpv) mpv/))\n(mpv/player-muted?)",
   "spectrum": "(import (spectrum))\n(hsv->rgb 165 80 90)",
   "swatches": "(import (swatches))\n(ramp 165)",
@@ -23,6 +26,8 @@ const shapes = new Map(Object.entries({
   'spectrum': 'M14 4Q4 14 6 19a9 9 0 0 0 16 0Q24 14 14 4 M10 16q0 3 3 4',
   'swatches': 'M4 4h7v17a3.5 3.5 0 1 1-7 0z M12 12l6-6 5 5-11 11 M15 18h9v6H8 M7 20h1'
 }));
+const renamed = new Set(['mpv', 'spectrum', 'swatches']);
+for (const name of renamed) shapes.set('moi-' + name, shapes.get(name));
 const byId = id => document.getElementById(id);
 const search = document.querySelector('[type=search]');
 const platform = document.querySelector('select');
@@ -55,7 +60,8 @@ function select(pkg, button) {
   for (const b of results.querySelectorAll('button.release')) {
     b.setAttribute('aria-pressed', b === button);
   }
-  byId('category').textContent = pkg.version.includes('-') ? 'Preview release' : 'Stable release';
+  byId('category').textContent = renamed.has(pkg.name) ? 'Legacy release · see moi-' + pkg.name :
+    pkg.version.includes('-') ? 'Preview release' : 'Stable release';
   byId('package').replaceChildren(pkg.name, el('small', 'v' + pkg.version));
   byId('summary').textContent = pkg.summary;
   byId('source').href = pkg.repository;
@@ -107,6 +113,7 @@ function row(pkg) {
 function filter() {
   const words = search.value.toLowerCase().trim().split(/\s+/);
   const hits = packages.filter(p =>
+    (!renamed.has(p.name) || p === current || words.includes(key(p))) &&
     (!stable.checked || !p.version.includes('-')) &&
     (!platform.value || p.targets.includes(platform.value)) &&
     words.every(w => (key(p) + ' ' + p.summary).toLowerCase().includes(w)));

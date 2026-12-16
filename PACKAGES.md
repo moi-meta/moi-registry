@@ -2,7 +2,7 @@
 
 [Explore packages](https://moi-meta.github.io/moi-registry/) or inspect the [live catalog](docs/registry-v1.json). Each project has its own repository and version history. Check `moi info` for current target support, dependencies and licensing.
 
-The live catalog requires moi 0.40.0 or later for Linux target support. SDKs through 0.39.0 should use their bundled catalog and leave `MOI_REGISTRY` unset.
+The live catalog requires moi 0.41.0 or later for macOS target support. Older SDKs should use their bundled catalog and leave `MOI_REGISTRY` unset.
 
 If you set `MOI_REGISTRY` or pass `--registry`, use `https://moi-meta.github.io/moi-registry/registry-v1.json` for the public catalog. Existing projects keep working with their original download URLs and checksums. GitHub redirects the six original package downloads to `moi-meta`.
 
@@ -16,9 +16,10 @@ If you set `MOI_REGISTRY` or pass `--registry`, use `https://moi-meta.github.io/
 | [moi-markdown 0.1.0-preview.1](https://github.com/moi-meta/moi-markdown/tree/v0.1.0-preview.1) | Headings, paragraphs, lists and fenced code | UI tree | [Report](https://github.com/moi-meta/moi/blob/main/tests/ecosystem/main.moi) |
 | [moi-playback 0.1.0](https://github.com/moi-meta/moi-playback/tree/v0.1.0) | Audio and video control | Native provider | [Sona](https://github.com/moi-meta/moi/tree/main/examples/sona) |
 | [moi-metadata 0.1.0](https://github.com/moi-meta/moi-metadata/tree/v0.1.0) | Media tags and embedded artwork | Native provider | [Sona](https://github.com/moi-meta/moi/tree/main/examples/sona) |
-| [mpv 2.2.0](https://github.com/moi-meta/mpv/tree/v2.2.0) | Music, video, audio tracks and subtitles via libmpv 0.41.0 on Windows, Linux and Android | moi 0.46.0 or later in 0.x, native ABI 2 | [Sona](https://github.com/moi-meta/moi/tree/main/examples/sona) |
-| [spectrum 1.0.1](https://github.com/moi-meta/spectrum/tree/v1.0.1) | Convert HSV to packed RGB | moi 0.24.0 or later in 0.x, native ABI 1 | [Palette](https://github.com/moi-meta/moi/tree/main/examples/palette) |
-| [swatches 2.0.0](https://github.com/moi-meta/swatches/tree/v2.0.0) | Five-shade ramps and accessible color buttons | moi 0.35.0 or later in 0.x, spectrum 1.0.1 | [Palette](https://github.com/moi-meta/moi/tree/main/examples/palette) |
+| [moi-channels 0.1.0](https://github.com/moi-meta/moi-channels/tree/v0.1.0) | Channels, tasks and publish/subscribe | moi 0.52.0 or later in 0.x | [Relay](https://github.com/moi-meta/moi/tree/main/examples/relay) |
+| [moi-mpv 3.0.0](https://github.com/moi-meta/moi-mpv/tree/v3.0.0) | Music, video, audio tracks and subtitles via libmpv 0.41.0 on Windows, Linux and Android | moi 0.46.0 or later in 0.x, native ABI 2 | [Sona](https://github.com/moi-meta/moi/tree/main/examples/sona) |
+| [moi-spectrum 2.0.0](https://github.com/moi-meta/moi-spectrum/tree/v2.0.0) | Convert HSV to packed RGB | moi 0.24.0 or later in 0.x, native ABI 1 | [Palette](https://github.com/moi-meta/moi/tree/main/examples/palette) |
+| [moi-swatches 3.0.0](https://github.com/moi-meta/moi-swatches/tree/v3.0.0) | Five-shade ramps and accessible color buttons | moi 0.35.0 or later in 0.x, moi-spectrum 2.0.0 | [Palette](https://github.com/moi-meta/moi/tree/main/examples/palette) |
 
 ## Use a package
 
@@ -26,14 +27,14 @@ Start in a project directory. The example uses the SDK's default catalog.
 
 ```sh
 moi search color
-moi info swatches
-moi add swatches@2.0.0
+moi info moi-swatches
+moi add moi-swatches@3.0.0
 moi deps . --target windows
 ```
 
-Import `swatches` in a `.moi` file. The CLI also pins Spectrum, which the UI uses for color conversion. Within a running app, `(swatches/ramp 165)` returns a list of five RGB values. Pass one value to `(swatches/hex-color rgb)` or `(swatches/swatch-button key rgb selected? event)`. The button dispatches the event you supply.
+Import `moi-swatches:swatches` in a `.moi` file. The CLI also pins `moi-spectrum`, which the UI uses for color conversion. Within a running app, `(swatches/ramp 165)` returns a list of five RGB values. Pass one value to `(swatches/hex-color rgb)` or `(swatches/swatch-button key rgb selected? event)`. The button dispatches the event you supply.
 
-Commit `moi.json` alongside your application. Build once with network access to fill the verified package cache. To use mpv offline, build once for each required target to cache its runtime and headers.
+Commit `moi.json` alongside your application. Build once with network access to fill the verified package cache. To use moi-mpv offline, build once for each required target to cache its runtime and headers.
 
 ## Public catalog
 
@@ -59,11 +60,11 @@ Set `MOI_REGISTRY` to the same URL for new releases between SDK versions. Builds
 
 ## Distribution and terms
 
-The original Spectrum, Swatches and mpv 1.0.0 entries preserve their historical `sdk:` identifiers. As of moi 0.51.0, use `moi deps` once online to cache the verified archives before working offline. Earlier SDKs had local copies. Run `moi update` to upgrade Spectrum and Swatches together when both are direct dependencies. Review the changes to `moi.json`.
+The original Spectrum, Swatches and mpv 1.0.0 entries preserve their historical `sdk:` identifiers. As of moi 0.51.0, use `moi deps` once online to cache the verified archives before working offline. Earlier SDKs had local copies. To migrate, remove the old direct dependencies and add the corresponding `moi-` packages. Use import aliases such as `moi-mpv:mpv` to keep current call sites. Review the changes to `moi.json`.
 
 The [0.24.0 release](https://github.com/moi-meta/moi/releases/tag/v0.24.0) also provides independently downloadable ZIPs. Use the signed release checksums for those archives. The SDK pins use the [canonical source digest](https://github.com/moi-meta/moi/blob/main/docs/libraries.md#migrating-media-projects), which differs from a ZIP digest.
 
-Read the terms for [mpv](https://github.com/moi-meta/mpv/blob/v2.2.0/LICENSE), [Spectrum](https://github.com/moi-meta/spectrum/blob/v1.0.1/LICENSE) and [Swatches](https://github.com/moi-meta/swatches/blob/v2.0.0/LICENSE). Media builds also carry third-party notices and terms. A registry listing makes no grant of rights.
+Read the terms for [moi-mpv](https://github.com/moi-meta/moi-mpv/blob/v3.0.0/LICENSE), [moi-spectrum](https://github.com/moi-meta/moi-spectrum/blob/v2.0.0/LICENSE) and [moi-swatches](https://github.com/moi-meta/moi-swatches/blob/v3.0.0/LICENSE). Media builds also carry third-party notices and terms. A registry listing makes no grant of rights.
 
 See [Authoring](https://github.com/moi-meta/moi/blob/main/docs/plugins.md) and [Contributing and running a registry](CONTRIBUTING.md).
 
