@@ -2,7 +2,9 @@
 
 [Browse the catalog](https://moi-meta.github.io/moi-registry/) · [Registry JSON](docs/registry-v1.json) · [Package guide](PACKAGES.md) · [SDK](https://github.com/moi-meta/moi)
 
-Choose from 13 packages for UI, testing, localization, concurrency, audio and video. [The directory](PACKAGES.md) lists working examples and supported targets. All 11 stable packages now cover Windows x64, Linux x64, both Mac architectures and both Android ABIs. The two previews target Windows and Android.
+Choose from 17 packages for UI, testing, localization, concurrency, media, advertising and purchases. [The directory](PACKAGES.md) lists working examples and supported targets. Eleven stable packages cover all six targets. Four Android packages support both Android ABIs, and the two previews target Windows and Android.
+
+With moi 0.60.1 or later, install [Google Play or Myket billing and banner providers](PACKAGES.md#android-purchases-and-banners) individually. Each package includes a sample project with the required flavor settings.
 
 ## Install from a project
 

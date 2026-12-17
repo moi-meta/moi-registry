@@ -8,9 +8,22 @@ If you set `MOI_REGISTRY` or pass `--registry`, use `https://moi-meta.github.io/
 
 ## Target support
 
-All 11 stable packages support Windows x64, Linux x64, Apple silicon, Intel Macs and both Android ABIs. The charts and Markdown previews target Windows and Android. Check the version and SDK constraints when upgrading an existing lock.
+Eleven stable packages support Windows x64, Linux x64, Apple silicon, Intel Macs and both Android ABIs. The four purchase and banner adapters target Android. The charts and Markdown previews target Windows and Android. Check the version and SDK constraints when upgrading an existing lock.
 
 On Linux and macOS, use [moi-mpv](https://github.com/moi-meta/moi-mpv) with `moi-playback`. On Windows and Android the system player is available without a decoder package. For a UI cue, `moi-sound` mixes short WAV clips independently of the media player.
+
+## Android purchases and banners
+
+These packages require moi 0.60.1 and support arm64-v8a and x86_64. Choose the features your app needs. The commands below assume an existing `play` or `myket` flavor. Each example includes its project settings.
+
+| Install | Example | Capability |
+| --- | --- | --- |
+| `moi add moi-google-ads@0.1.0 --flavor play` | [moi-google-ads](https://github.com/moi-meta/moi-google-ads/tree/v0.1.0/example) | AdMob banners with Google UMP consent and privacy options for moi Android apps. |
+| `moi add moi-google-billing@0.1.0 --flavor play` | [moi-google-billing](https://github.com/moi-meta/moi-google-billing/tree/v0.1.0/example) | One-time Google Play purchases, restoration and explicit acknowledgement for moi Android apps. |
+| `moi add moi-myket-billing@0.1.0 --flavor myket` | [moi-myket-billing](https://github.com/moi-meta/moi-myket-billing/tree/v0.1.0/example) | One-time Myket purchases and inventory restoration for moi Android apps. |
+| `moi add moi-tapsell@0.1.0 --flavor myket` | [moi-tapsell](https://github.com/moi-meta/moi-tapsell/tree/v0.1.0/example) | Tapsell mediation banners for inline and docked placements in moi Android apps. |
+
+Review the [Maven locks](https://github.com/moi-meta/moi/blob/v0.60.1/docs/distribution.md#android-dependency-locks) and merged permissions before distribution. Myket Billing requires explicit approval for the `ir.myket` group at `https://maven.myket.ir`. Keep the stores in separate flavors. Use sandbox accounts and test placements to validate purchase and ad behavior.
 
 ## Package directory
 
