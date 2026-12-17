@@ -19,8 +19,8 @@ These packages require moi 0.60.1 and support arm64-v8a and x86_64. Choose the f
 | Install | Example | Capability |
 | --- | --- | --- |
 | `moi add moi-google-ads@0.1.0 --flavor play` | [moi-google-ads](https://github.com/moi-meta/moi-google-ads/tree/v0.1.0/example) | AdMob banners with Google UMP consent and privacy options for moi Android apps. |
-| `moi add moi-google-billing@0.1.0 --flavor play` | [moi-google-billing](https://github.com/moi-meta/moi-google-billing/tree/v0.1.0/example) | One-time Google Play purchases, restoration and explicit acknowledgement for moi Android apps. |
-| `moi add moi-myket-billing@0.1.0 --flavor myket` | [moi-myket-billing](https://github.com/moi-meta/moi-myket-billing/tree/v0.1.0/example) | One-time Myket purchases and inventory restoration for moi Android apps. |
+| `moi add moi-google-billing@0.1.1 --flavor play` | [moi-google-billing](https://github.com/moi-meta/moi-google-billing/tree/v0.1.1/example) | One-time Google Play purchases, restoration and explicit acknowledgement for moi Android apps. |
+| `moi add moi-myket-billing@0.1.1 --flavor myket` | [moi-myket-billing](https://github.com/moi-meta/moi-myket-billing/tree/v0.1.1/example) | One-time Myket purchases and inventory restoration for moi Android apps. |
 | `moi add moi-tapsell@0.1.0 --flavor myket` | [moi-tapsell](https://github.com/moi-meta/moi-tapsell/tree/v0.1.0/example) | Tapsell mediation banners for inline and docked placements in moi Android apps. |
 
 Review the [Maven locks](https://github.com/moi-meta/moi/blob/v0.60.1/docs/distribution.md#android-dependency-locks) and merged permissions before distribution. Myket Billing requires explicit approval for the `ir.myket` group at `https://maven.myket.ir`. Keep the stores in separate flavors. Use sandbox accounts and test placements to validate purchase and ad behavior.
