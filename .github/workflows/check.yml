@@ -14,7 +14,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           repository: moi-meta/moi
-          ref: undefined # moi 0.65.0
+          ref: d23c878f195e85ad79a9e70f9aba4f5916b2e0b4 # moi 0.65.0
           persist-credentials: false
           path: sdk
       - run: node --check docs/catalog.js
