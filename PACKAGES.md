@@ -8,7 +8,7 @@ If you set `MOI_REGISTRY` or pass `--registry`, use `https://moi-meta.github.io/
 
 ## Target support
 
-Eleven stable packages support Windows x64, Linux x64, Apple silicon, Intel Macs and both Android ABIs. The four purchase and banner adapters target Android. The charts and Markdown previews target Windows and Android. Check the version and SDK constraints when upgrading an existing lock.
+Ten stable packages support Windows x64, Linux x64, Apple silicon, Intel Macs and both Android ABIs. The four purchase and banner adapters target Android. The charts and Markdown previews target Windows and Android. Check the version and SDK constraints when upgrading an existing lock.
 
 On Linux and macOS, use [moi-mpv](https://github.com/moi-meta/moi-mpv) with `moi-playback`. On Windows and Android the system player is available without a decoder package. For a UI cue, `moi-sound` mixes short WAV clips independently of the media player.
 
@@ -32,7 +32,6 @@ Review the [Maven locks](https://github.com/moi-meta/moi/blob/v0.60.1/docs/distr
 | [moi-icons 0.2.0](https://github.com/moi-meta/moi-icons/tree/v0.2.0) | 32 tintable SVG masks and an animated pulse | Canvas | [Sona](https://github.com/moi-meta/moi/tree/main/examples/sona) |
 | [moi-forms 0.2.0](https://github.com/moi-meta/moi-forms/tree/v0.2.0) | Validation rules, submission and dirty checks | Scheme | [Daybreak](https://github.com/moi-meta/moi/tree/main/examples/daybreak) |
 | [moi-i18n 0.2.0](https://github.com/moi-meta/moi-i18n/tree/v0.2.0) | English and Persian messages, integer plurals and reading direction | Scheme | [Folio](https://github.com/moi-meta/moi/tree/main/examples/folio) |
-| [moi-test 0.2.0](https://github.com/moi-meta/moi-test/tree/v0.2.0) | Component input and RGBA comparisons | Host tests | [Button test](https://github.com/moi-meta/moi/blob/main/tests/ecosystem/check.moi) |
 | [moi-charts 0.1.0-preview.1](https://github.com/moi-meta/moi-charts/tree/v0.1.0-preview.1) | Animated bars and lines | Canvas | [Report](https://github.com/moi-meta/moi/blob/main/tests/ecosystem/main.moi) |
 | [moi-markdown 0.1.0-preview.1](https://github.com/moi-meta/moi-markdown/tree/v0.1.0-preview.1) | Headings, paragraphs, lists and fenced code | UI tree | [Report](https://github.com/moi-meta/moi/blob/main/tests/ecosystem/main.moi) |
 | [moi-playback 0.2.0](https://github.com/moi-meta/moi-playback/tree/v0.2.0) | Audio and video control | OS player or decoder | [Sona](https://github.com/moi-meta/moi/tree/main/examples/sona) |
@@ -64,7 +63,7 @@ Packages download on demand from GitHub Releases. A fresh SDK installation and d
 
 ```sh
 moi add moi-icons
-moi add moi-test --dev
+moi test .
 moi add moi-charts@0.1.0-preview.1
 moi search --registry https://moi-meta.github.io/moi-registry/registry-v1.json
 ```
@@ -75,16 +74,14 @@ Set `MOI_REGISTRY` to the same URL for new releases between SDK versions. Builds
 
 - `moi search` lists all compatible versions. Add a name or description fragment to filter. `--json` provides machine-readable results for search and info. `--target windows`, `--target arm64-v8a` or `--target x86_64` filters compatibility.
 - `moi info name@version` and `moi add name@version` select an exact version, including an explicit prerelease. A bare name selects the highest compatible stable SemVer release. The CLI reports conflicts if different packages require different releases of one namespace.
-- `moi update` upgrades compatible stable registry roots together, including test dependencies. Older `sdk:` pins without registry metadata qualify when the index lists the same bundled source, version and digest. It skips preview versions, standalone archive pins and packages absent from the chosen index. Existing registry digests must match. A conflict leaves the entire project file unchanged.
+- `moi update` upgrades compatible stable registry roots together, including test dependencies. It skips preview versions, standalone archive pins and packages absent from the chosen index. Existing registry digests must match. A conflict leaves the entire project file unchanged.
 - `moi update name` explicitly selects the latest compatible stable version. Use `moi update name@version` for a specific version. An update may also change exact indirect requirements. Direct pins remain fixed until you change them. A digest change under an existing version is rejected.
 - `moi remove name` drops that pin and any unused indirect pins. First remove imports and callers. Removing a dependency another package requires fails. To keep an indirect dependency independently, run `moi add name@version` before removing its parent.
 - Package changes validate the entire graph and archives before replacing the project file. Failed edits leave the existing pins unchanged. `moi deps` and ordinary builds never select a new version or fetch an index.
 
 ## Distribution and terms
 
-The original Spectrum, Swatches and mpv 1.0.0 entries preserve their historical `sdk:` identifiers. As of moi 0.51.0, use `moi deps` once online to cache the verified archives before working offline. Earlier SDKs had local copies. To migrate, remove the old direct dependencies and add the corresponding `moi-` packages. Use import aliases such as `moi-mpv:mpv` to keep current call sites. Review the changes to `moi.json`.
-
-The [0.24.0 release](https://github.com/moi-meta/moi/releases/tag/v0.24.0) also provides independently downloadable ZIPs. Use the signed release checksums for those archives. The SDK pins use the [canonical source digest](https://github.com/moi-meta/moi/blob/main/docs/libraries.md#migrating-media-projects), which differs from a ZIP digest.
+Starting with moi 0.61.0, use the built-in [testing toolkit](https://github.com/moi-meta/moi/blob/main/docs/testing.md#testing-an-app). For old media and color pins, [migrate to the current names](https://github.com/moi-meta/moi/blob/main/docs/libraries.md#migrating-media-projects). Historical releases remain on GitHub.
 
 Read the terms for [moi-mpv](https://github.com/moi-meta/moi-mpv/blob/v3.1.0/LICENSE), [moi-spectrum](https://github.com/moi-meta/moi-spectrum/blob/v2.1.0/LICENSE) and [moi-swatches](https://github.com/moi-meta/moi-swatches/blob/v3.1.0/LICENSE). Media builds also carry third-party notices and terms. A registry listing makes no grant of rights.
 

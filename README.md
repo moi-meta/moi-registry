@@ -2,9 +2,9 @@
 
 [Browse the catalog](https://moi-meta.github.io/moi-registry/) · [Registry JSON](docs/registry-v1.json) · [Package guide](PACKAGES.md) · [SDK](https://github.com/moi-meta/moi)
 
-Choose from 17 packages for UI, testing, localization, concurrency, media, advertising and purchases. [The directory](PACKAGES.md) lists working examples and supported targets. Eleven stable packages cover all six targets. Four Android packages support both Android ABIs, and the two previews target Windows and Android.
+Choose from 16 packages for UI, localization, concurrency, media, advertising and purchases. [The directory](PACKAGES.md) lists working examples and supported targets. Ten stable packages cover all six targets. Four Android packages support both Android ABIs, and the two previews target Windows and Android.
 
-The explorer shows each package once and prefers the newest matching stable release. Open [moi-test](https://moi-meta.github.io/moi-registry/?package=moi-test) to browse all its versions, or link directly to [moi-test 0.1.0](https://moi-meta.github.io/moi-registry/?package=moi-test%400.1.0). Each version has its own install command, documentation, targets, SDK range, dependency pins and checksum. Returning to the results keeps your search and filters.
+The explorer shows each package once and prefers the newest matching stable release. Open [moi-forms](https://moi-meta.github.io/moi-registry/?package=moi-forms) to browse all its versions, or link directly to [moi-forms 0.1.0](https://moi-meta.github.io/moi-registry/?package=moi-forms%400.1.0). Each version has its own install command, documentation, targets, SDK range, dependency pins and checksum. Returning to the results keeps your search and filters.
 
 With moi 0.60.1 or later, install [Google Play or Myket billing and banner providers](PACKAGES.md#android-purchases-and-banners) individually. Each package includes a sample project with the required flavor settings.
 
@@ -30,13 +30,13 @@ moi search --registry https://moi-meta.github.io/moi-registry/registry-v1.json
 moi add moi-forms@0.2.0 --registry https://moi-meta.github.io/moi-registry/registry-v1.json
 ```
 
-The index format includes Mac targets and needs SDK 0.41.0 or later. Each package declares its own minimum SDK. Use the bundled index on earlier SDKs. The directory uses `moi-spectrum`, `moi-swatches` and `moi-mpv` for new projects. A search for an exact release such as `swatches@2.0.0` finds a historical pin.
+The index format includes Mac targets and needs SDK 0.41.0 or later. Each package declares its own minimum SDK. Use the bundled index on earlier SDKs. The directory uses `moi-spectrum`, `moi-swatches` and `moi-mpv` for new projects. The [testing toolkit](https://github.com/moi-meta/moi/blob/main/docs/testing.md#testing-an-app) ships with SDK 0.61.0.
 
 ## Contribute
 
 1. [Create and test a package](https://github.com/moi-meta/moi/blob/main/docs/plugins.md). Give your library its own namespace, documentation, examples, tested targets and license.
 2. Run `moi publish my-package --output out`. Upload the exact versioned ZIP and its checksum to your release. Share the signed checksum through a trusted channel.
-3. Append an entry to [the index](docs/registry-v1.json) in a pull request. Follow the [schema](CONTRIBUTING.md). Use a versioned HTTPS ZIP and its SHA-256. Only the historical compatibility entries use the `sdk:` prefix. Keep every published pin immutable.
+3. Append an entry to [the index](docs/registry-v1.json) in a pull request. Follow the [schema](CONTRIBUTING.md). Use a versioned HTTPS ZIP and its SHA-256. Keep every published pin immutable.
 4. Include evidence for each target, transitive dependency, native binary and permission. Reviewers check source, notices and behavior before merging. Listing a package does not confer trust. You can also publish and install independently.
 
 ## Verify the site

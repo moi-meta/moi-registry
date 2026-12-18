@@ -37,9 +37,9 @@ async function check(browser, url) {
   const {packages} = await (await index).json();
   const stableVersions = name => packages.filter(p => p.name===name && !p.version.includes('-'))
     .map(p => p.version).sort((a,b) => b.localeCompare(a,'en',{numeric:true}));
-  const testVersion = stableVersions('moi-test')[0];
+  const testVersion = stableVersions('moi-forms')[0];
   const billing = stableVersions('moi-google-billing');
-  const names = [...new Set(packages.map(p => p.name))].filter(n => !['spectrum','mpv','swatches'].includes(n)).sort();
+  const names = [...new Set(packages.map(p => p.name))].sort();
   const cards = page.locator('.card');
   const search = page.locator('[type=search]');
   const command = page.locator('#command');
@@ -57,7 +57,7 @@ async function check(browser, url) {
   await page.check('[type=checkbox]');
   assert(!(await page.innerText('#results')).includes('-preview.'));
   await page.selectOption('select','android-arm64-v8a');
-  await search.fill('moi-test');
+  await search.fill('moi-forms');
   assert.equal(await cards.count(),1);
   assert.equal(await cards.locator('small').innerText(),'v'+testVersion);
   await cards.focus();
@@ -66,17 +66,17 @@ async function check(browser, url) {
   assert.equal(await search.isVisible(),false);
   assert.equal(await cards.count(),0);
   assert.equal(await command.innerText(),
-    'moi add moi-test@'+testVersion+' --dev --registry https://moi-meta.github.io/moi-registry/registry-v1.json');
-  assert.match(await page.getAttribute('#source','href'), /^https:\/\/github\.com\/moi-meta\/moi-test\//);
+    'moi add moi-forms@'+testVersion+' --registry https://moi-meta.github.io/moi-registry/registry-v1.json');
+  assert.match(await page.getAttribute('#source','href'), /^https:\/\/github\.com\/moi-meta\/moi-forms\//);
   await page.click('#copy');
   await page.waitForSelector('#feedback:not(:empty)');
   assert.equal(await page.evaluate(() => navigator.clipboard.readText()),await command.innerText());
   await page.reload();
   await active.waitFor();
-  assert((await page.title()).includes('moi-test v'+testVersion));
+  assert((await page.title()).includes('moi-forms v'+testVersion));
   await page.click('#back');
   await cards.first().waitFor();
-  assert.equal(await search.inputValue(),'moi-test');
+  assert.equal(await search.inputValue(),'moi-forms');
   assert(await page.isChecked('[type=checkbox]'));
   assert.equal(await page.inputValue('select'),'android-arm64-v8a');
   await search.fill('moi-google-billing');
@@ -93,11 +93,7 @@ async function check(browser, url) {
   await page.goBack();
   await active.waitFor();
   assert((await command.innerText()).includes('moi-google-billing@'+billing[0]+' '));
-  await page.goto(url+'?q=swatches%402.0.0');
-  await cards.click();
-  await active.waitFor();
-  assert.match(await page.textContent('#category'), /Legacy release/);
-  assert.equal(await page.textContent('#versions a[aria-current]'),'v2.0.0Latest');
+  for (const old of ['swatches','mpv','spectrum','moi-test']) assert(!names.includes(old));
   await page.goto(url+'?package=moi-forms%4099.0.0');
   await page.waitForSelector('#status a');
   assert.equal(await command.isVisible(),false);
@@ -106,7 +102,7 @@ async function check(browser, url) {
   await active.waitFor();
   assert.match(await page.title(),/moi-spectrum v2\.0\.0/);
   if (!process.argv[2]) {
-    // Every existing pin, including the former names, must still be addressable.
+    // Every existing pin must still be addressable.
     for (const pkg of packages) {
       const pin = pkg.name+'@'+pkg.version;
       await page.goto(url+'?package='+encodeURIComponent(pin));

@@ -6,7 +6,7 @@ An author can [publish a package](https://github.com/moi-meta/moi/blob/main/docs
 
 1. Choose an unused namespace. Include the manifest, README, license and trusted source. Specify exact versions for requirements. Document the imports, available targets, SDK range, lifecycle, permission use and third-party terms.
 2. Run `moi publish my-package --output out` and test the resulting ZIP in a fresh project on every advertised target. Check the digest in the sidecar. Upload the archive to a versioned HTTPS URL. Keep an existing release immutable.
-3. Submit an entry to the [public registry](https://github.com/moi-meta/moi-registry#contribute) in a pull request. The SDK refreshes its local snapshot at release time. Include source and documentation links that identify the exact revision. For third-party submissions use the public archive URL and SHA-256. Reserve `sdk:name` for the three historical 1.0.0 entries. An independent registry can list your release immediately.
+3. Submit an entry to the [public registry](https://github.com/moi-meta/moi-registry#contribute) in a pull request. The SDK refreshes its local snapshot at release time. Include source and documentation links that identify the exact revision. For third-party submissions use the public archive URL and SHA-256. An independent registry can list your release immediately.
 4. Include platform test results and describe compatibility changes. Never reuse a name and version for different bytes. For a new release, retain the previous entries, pins and artifacts. Reviewers should reproduce the archive, inspect the source and verify the license and any binary dependencies before merging.
 
 ## Document the release
@@ -27,7 +27,7 @@ Use `{"schema": 1, "packages": [...]}`. Each entry contains all fields shown in 
 | `sdk` | Numeric `min` inclusive and `before` exclusive. Both are three-component versions. |
 | `targets` | Nonempty subset of `windows-x64`, `linux-x64`, `macos-arm64`, `macos-x64`, `android-arm64-v8a`, `android-x86_64`. |
 | `requires` | Map of exact dependency versions matching the manifest, or `{}`. Include all dependencies in the same index. |
-| `source`, `sha256` | HTTPS ZIP and lowercase SHA-256 of that file. A local index can use an adjacent `name-version.zip`. Legacy entries use `sdk:name` and the SDK source digest. |
+| `source`, `sha256` | HTTPS ZIP and lowercase SHA-256 of that file. A local index can use an adjacent `name-version.zip`. |
 
 The CLI limits the index to 4 MiB and dependency graphs to 256 packages and 64 levels. It checks dependency declarations against the archive and rejects cycles. Android permission and runtime declarations remain in the native manifest. Review those before importing the package.
 

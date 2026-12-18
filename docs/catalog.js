@@ -5,13 +5,9 @@ const examples = new Map(Object.entries({
   "moi-mpv": "(import moi-mpv:mpv)\n(mpv/player-muted?)",
   "moi-spectrum": "(import moi-spectrum:spectrum)\n(spectrum/hsv->rgb 165 80 90)",
   "moi-swatches": "(import moi-swatches:swatches)\n(swatches/ramp 165)",
-  "mpv": "(import (prefix (mpv) mpv/))\n(mpv/player-muted?)",
-  "spectrum": "(import (spectrum))\n(hsv->rgb 165 80 90)",
-  "swatches": "(import (swatches))\n(ramp 165)",
   "moi-forms": "(import moi-forms:form)\n(form/validate title (form/required \"Enter a title\") (form/max-length 180 \"Title too long\"))",
   "moi-i18n": "(import moi-i18n:lang)\n(lang/plural 'fa 3 \"یادداشت\" \"یادداشت‌ها\")",
   "moi-icons": "(import moi-icons:icon)\n(icon/draw 'heart 48 48 28 #xe55673)",
-  "moi-test": "(import\n  moi/view/tree:view\n  moi-test:test)\n(def tree (test/mount (view/button 'save \"Save\" '(save)) 320 480))\n(assert (equal? (test/tap! tree 'save) '(save)))",
   "moi-google-ads": "(import moi-google-ads:ads)\n(ads/dock :banner \"ca-app-pub-3940256099942544/6300978111\" #f)",
   "moi-tapsell": "(import moi-tapsell:ads)\n(ads/dock :banner zone #f)",
   "moi-google-billing": "(import moi-google-billing:billing)\n(billing/session :store product public-key #f)",
@@ -26,7 +22,6 @@ const shapes = new Map(Object.entries({
   'moi-channels': 'M4 8h19l-4-4m4 4-4 4M24 20H5l4-4m-4 4 4 4',
   'moi-icons': 'M5 4h7v7H5z M16 4h7v7h-7z M5 16h7v7H5z M19.5 15v9 M15 19.5h9',
   'moi-forms': 'M5 4h18v20H5z M9 10h10 M9 17l3 3 6-6',
-  'moi-test': 'M10 4h8 M12 4v8L5 23h18l-7-11V4 M10 17h8',
   'moi-markdown': 'M3 20V8l5 6 5-6v12 M21 8v12m-4-4 4 4 4-4',
   'moi-i18n': 'M24 14a10 10 0 1 1-20 0 10 10 0 1 1 20 0 M4 14h20 M14 4q-9 10 0 20 9-10 0-20',
   'moi-charts': 'M5 4v20h19 M10 19v-5 M16 19V6 M22 19v-9',
@@ -36,12 +31,10 @@ const shapes = new Map(Object.entries({
   'moi-myket-billing': 'M5 9h18l1 15H4z M10 12V8a4 4 0 0 1 8 0v4',
   'moi-playback': 'M25 14a11 11 0 1 1-22 0 11 11 0 1 1 22 0 M11 9l8 5-8 5z',
   'moi-tapsell': 'M4 5h20v18H4z M4 16h20 M8 20h5',
-  'mpv': 'M4 14v-2m5 7V8m5 16V4m5 16V9m5 7v-4',
-  'spectrum': 'M14 4Q4 14 6 19a9 9 0 0 0 16 0Q24 14 14 4 M10 16q0 3 3 4',
-  'swatches': 'M4 4h7v17a3.5 3.5 0 1 1-7 0z M12 12l6-6 5 5-11 11 M15 18h9v6H8 M7 20h1'
+  'moi-mpv': 'M4 14v-2m5 7V8m5 16V4m5 16V9m5 7v-4',
+  'moi-spectrum': 'M14 4Q4 14 6 19a9 9 0 0 0 16 0Q24 14 14 4 M10 16q0 3 3 4',
+  'moi-swatches': 'M4 4h7v17a3.5 3.5 0 1 1-7 0z M12 12l6-6 5 5-11 11 M15 18h9v6H8 M7 20h1'
 }));
-const renamed = new Set(['mpv', 'spectrum', 'swatches']);
-for (const name of renamed) shapes.set('moi-' + name, shapes.get(name));
 const byId = id => document.getElementById(id);
 const search = document.querySelector('[type=search]');
 const platform = document.querySelector('select');
@@ -131,7 +124,6 @@ function filter() {
   const cards = [];
   for (const [name,releases] of packages) {
     const exact = releases.find(p => words.includes(key(p).toLowerCase()));
-    if (renamed.has(name) && !exact) continue;
     const pkg = releases.find(p =>
       (!exact || p === exact) &&
       (!stable.checked || !preview(p)) &&
@@ -165,13 +157,12 @@ function showPackage(id) {
     byId('versions').append(a);
   }
   byId('category').textContent = preview(pkg) ? 'Preview release' : 'Stable release';
-  if (renamed.has(name)) byId('category').replaceChildren('Legacy release · See ', link('moi-' + name, 'moi-' + name));
   detail.querySelector('.identity').prepend(icon(pkg.name));
   byId('package').replaceChildren(pkg.name, el('small', 'v' + pkg.version));
   byId('summary').textContent = pkg.summary;
   byId('source').href = pkg.repository;
   byId('docs').href = pkg.documentation;
-  const option = flavors.has(name) ? ' --flavor ' + flavors.get(name) : name === 'moi-test' ? ' --dev' : '';
+  const option = flavors.has(name) ? ' --flavor ' + flavors.get(name) : '';
   byId('command').textContent = 'moi add ' + key(pkg) + option +
     ' --registry https://moi-meta.github.io/moi-registry/registry-v1.json';
   byId('snippet').textContent = examples.get(name) || '(import ' + name + ')';

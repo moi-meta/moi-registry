@@ -52,12 +52,19 @@
                 (ensure (and (equal? (ref old "source") (ref current "source"))
                              (equal? (ref old "sha256") (ref current "sha256")))
                         "Release pin changed for ~a" id)))
-            (read-index previous)))))))
+            (filter (lambda (item)
+              ;; Removal is restricted to this reviewed transition. No published ZIP is edited.
+              (not (and (equal? base "6d3235ad03495bf2c83a6c91bd4974a2cdd1bf93")
+                        (member (coordinate item)
+                          '("mpv@1.0.0" "mpv@2.0.0" "mpv@2.1.0" "mpv@2.2.0"
+                            "spectrum@1.0.0" "spectrum@1.0.1" "swatches@1.0.0" "swatches@2.0.0"
+                            "moi-test@0.1.0" "moi-test@0.2.0")))))
+              (array (read-json previous) "packages"))))))))
 
 (for-each
   (lambda (entry)
     (let ([id (coordinate entry)] [source (ref entry "source")])
-      (ensure (or (starts? source "sdk:") (starts? source "https://")) "Non-public source ~a" id)
+      (ensure (starts? source "https://") "Non-public source ~a" id)
       (check-dependencies! entry '() (make-hashtable string-hash string=?))
       (let* ([pin (apply obj (map (lambda (key) (cons key (ref entry key))) '("version" "source" "sha256")))]
              [spec (check-package (package-entries repo pin) #f)])
