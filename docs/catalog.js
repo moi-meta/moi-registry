@@ -8,12 +8,18 @@ const examples = new Map(Object.entries({
   "mpv": "(import (prefix (mpv) mpv/))\n(mpv/player-muted?)",
   "spectrum": "(import (spectrum))\n(hsv->rgb 165 80 90)",
   "swatches": "(import (swatches))\n(ramp 165)",
-  "moi-forms": "(import (prefix (moi-forms) form/))\n(form/validate title (form/required \"Enter a title\") (form/max-length 180 \"Title too long\"))",
-  "moi-i18n": "(import (prefix (moi-i18n) lang/))\n(lang/plural 'fa 3 \"یادداشت\" \"یادداشت‌ها\")",
-  "moi-icons": "(import (prefix (moi-icons) icon/))\n(icon/draw 'heart 48 48 28 #xe55673)",
-  "moi-test": "(import (prefix (moi-test) test/))\n(test/tap! tree 'save)",
-  "moi-charts": "(import (prefix (moi-charts) chart/))\n(chart/bars '(4 7 3 8) panel #x229974 progress)",
-  "moi-markdown": "(import (prefix (moi-markdown) md/))\n(md/blocks \"# Notes\\n\\n- First idea\")"
+  "moi-forms": "(import moi-forms:form)\n(form/validate title (form/required \"Enter a title\") (form/max-length 180 \"Title too long\"))",
+  "moi-i18n": "(import moi-i18n:lang)\n(lang/plural 'fa 3 \"یادداشت\" \"یادداشت‌ها\")",
+  "moi-icons": "(import moi-icons:icon)\n(icon/draw 'heart 48 48 28 #xe55673)",
+  "moi-test": "(import\n  moi/view/tree:view\n  moi-test:test)\n(def tree (test/mount (view/button 'save \"Save\" '(save)) 320 480))\n(assert (equal? (test/tap! tree 'save) '(save)))",
+  "moi-google-ads": "(import moi-google-ads:ads)\n(ads/dock :banner \"ca-app-pub-3940256099942544/6300978111\" #f)",
+  "moi-tapsell": "(import moi-tapsell:ads)\n(ads/dock :banner zone #f)",
+  "moi-google-billing": "(import moi-google-billing:billing)\n(billing/session :store product public-key #f)",
+  "moi-myket-billing": "(import moi-myket-billing:billing)\n(billing/session :store product public-key #f)",
+  "moi-metadata": "(import moi-metadata:metadata)\n(metadata/media-tags path)",
+  "moi-playback": "(import moi-playback:playback)\n(playback/load-file! path)",
+  "moi-charts": "(import moi-charts:chart)\n(chart/bars '(4 7 3 8) panel #x229974 progress)",
+  "moi-markdown": "(import moi-markdown:markdown)\n(markdown/blocks \"# Notes\\n\\n- First idea\")"
 }));
 const shapes = new Map(Object.entries({
   'moi-sound': 'M4 10h5l6-5v18l-6-5H4z M19 10q4 4 0 8 M22 6q8 8 0 16',
@@ -24,6 +30,12 @@ const shapes = new Map(Object.entries({
   'moi-markdown': 'M3 20V8l5 6 5-6v12 M21 8v12m-4-4 4 4 4-4',
   'moi-i18n': 'M24 14a10 10 0 1 1-20 0 10 10 0 1 1 20 0 M4 14h20 M14 4q-9 10 0 20 9-10 0-20',
   'moi-charts': 'M5 4v20h19 M10 19v-5 M16 19V6 M22 19v-9',
+  'moi-google-ads': 'M4 10h6l12-6v18l-12-6H4z M10 10v6l2 7H8l-2-7 M25 10v6',
+  'moi-google-billing': 'M4 6h20v16H4z M4 11h20M8 17h4',
+  'moi-metadata': 'M4 4h11l10 10-11 11L4 15z M10 8a2 2 0 1 1 0 4 2 2 0 1 1 0-4',
+  'moi-myket-billing': 'M5 9h18l1 15H4z M10 12V8a4 4 0 0 1 8 0v4',
+  'moi-playback': 'M25 14a11 11 0 1 1-22 0 11 11 0 1 1 22 0 M11 9l8 5-8 5z',
+  'moi-tapsell': 'M4 5h20v18H4z M4 16h20 M8 20h5',
   'mpv': 'M4 14v-2m5 7V8m5 16V4m5 16V9m5 7v-4',
   'spectrum': 'M14 4Q4 14 6 19a9 9 0 0 0 16 0Q24 14 14 4 M10 16q0 3 3 4',
   'swatches': 'M4 4h7v17a3.5 3.5 0 1 1-7 0z M12 12l6-6 5 5-11 11 M15 18h9v6H8 M7 20h1'
@@ -36,13 +48,13 @@ const platform = document.querySelector('select');
 const stable = document.querySelector('[type=checkbox]');
 const detail = byId('details');
 const results = byId('results');
-const layout = document.querySelector('.layout');
-const narrow = matchMedia('(max-width: 760px)');
 const query = new URLSearchParams(location.search);
 const key = pkg => pkg.name + '@' + pkg.version;
 const labels = new Map([...platform.options].map(opt => [opt.value, opt.text]));
-let packages = [];
-let current;
+const packages = new Map();
+const flavors = new Map([['moi-google-ads','play'], ['moi-google-billing','play'],
+  ['moi-tapsell','myket'], ['moi-myket-billing','myket']]);
+
 function el(tag, text) {
   const item = document.createElement(tag);
   item.textContent = text;
@@ -55,80 +67,126 @@ function icon(name) {
   svg.setAttribute('aria-hidden','true');
   path.setAttribute('d', shapes.get(name) || 'M4 4h20v20H4z M14 9v10 M9 14h10');
   svg.append(path);
-  return svg;
+  const mark = el('span', '');
+  mark.className = 'mark tone-' + (Math.max(0, [...shapes.keys()].indexOf(name)) % 6);
+  mark.append(svg);
+  return mark;
 }
-function select(pkg, button) {
-  current = pkg;
-  for (const b of results.querySelectorAll('button.release')) {
-    b.setAttribute('aria-pressed', b === button);
+
+// Prefer stable releases. Compare numeric components and prerelease identifiers
+// by SemVer precedence within each group, ignoring build metadata.
+const version = pkg => pkg.version.split('+')[0];
+const preview = pkg => version(pkg).includes('-');
+function compareIdentifier(a,b) {
+  const numericA = /^\d+$/.test(a);
+  const numericB = /^\d+$/.test(b);
+  if (numericA !== numericB) return numericA ? -1 : 1;
+  if (numericA && a.length !== b.length) return a.length - b.length;
+  return a === b ? 0 : a < b ? -1 : 1;
+}
+function preferred(a,b) {
+  if (preview(a) !== preview(b)) return preview(a) ? 1 : -1;
+  const left = version(a).replace('-', '.').split('.');
+  const right = version(b).replace('-', '.').split('.');
+  for (let i = 0; i < Math.min(left.length, right.length); i++) {
+    const order = compareIdentifier(right[i], left[i]);
+    if (order) return order;
   }
-  byId('category').textContent = renamed.has(pkg.name) ? 'Legacy release · see moi-' + pkg.name :
-    pkg.version.includes('-') ? 'Preview release' : 'Stable release';
+  return right.length - left.length;
+}
+
+function address(id) {
+  const args = new URLSearchParams();
+  if (id) args.set('package', id);
+  if (search.value) args.set('q', search.value);
+  if (platform.value) args.set('target',platform.value);
+  if (stable.checked) args.set('stable','1');
+  return location.pathname + (args.size ? '?' + args : '');
+}
+function link(text, id) {
+  const a = el('a', text);
+  a.href = address(id);
+  return a;
+}
+function card(pkg, releases) {
+  // Keep the exact match when sharing a filtered result, even after a new release.
+  const a = link('', search.value || platform.value || stable.checked ? key(pkg) : pkg.name);
+  a.className = 'card';
+  const heading = el('span','');
+  heading.className = 'identity';
+  heading.append(icon(pkg.name), el('strong',pkg.name));
+  const meta = el('span','');
+  meta.className = 'meta';
+  const count = releases.length === 1 ? '1 version' : releases.length + ' versions';
+  const arrow = el('span',' →');
+  arrow.setAttribute('aria-hidden','true');
+  const more = el('span',count);
+  more.append(arrow);
+  meta.append(el('small','v' + pkg.version), more);
+  a.append(heading, el('span',pkg.summary), meta);
+  return a;
+}
+function filter() {
+  const words = search.value.toLowerCase().trim().split(/\s+/);
+  const cards = [];
+  for (const [name,releases] of packages) {
+    const exact = releases.find(p => words.includes(key(p).toLowerCase()));
+    if (renamed.has(name) && !exact) continue;
+    const pkg = releases.find(p =>
+      (!exact || p === exact) &&
+      (!stable.checked || !preview(p)) &&
+      (!platform.value || p.targets.includes(platform.value)) &&
+      words.every(w => (key(p) + ' ' + p.summary).toLowerCase().includes(w)));
+    if (pkg) cards.push(card(pkg,releases));
+  }
+  results.replaceChildren(...cards);
+  byId('reset').hidden = Boolean(cards.length);
+  byId('status').textContent = cards.length ? cards.length + (cards.length === 1 ? ' package' : ' packages') :
+    'No matching packages. Try a different name or platform.';
+  history.replaceState(null, '', address());
+}
+function showPackage(id) {
+  const [name] = id.split('@');
+  const releases = packages.get(name);
+  const pkg = releases?.find(p => id === name || key(p) === id);
+  if (!pkg) {
+    document.title = 'Release not found · moi';
+    byId('status').replaceChildren('No release found for “' + id + '”. ', link('Browse packages'));
+    return;
+  }
+  document.title = pkg.name + ' v' + pkg.version + ' · moi packages';
+  byId('status').hidden = true;
+  byId('back').href = address();
+  if (address() !== location.pathname) byId('back').textContent = '← Back to results';
+  for (const release of releases) {
+    const a = link('v' + release.version, key(release));
+    if (release === pkg) a.setAttribute('aria-current','page');
+    if (release === releases[0]) a.append(el('span',preview(release) ? 'Latest preview' : 'Latest'));
+    byId('versions').append(a);
+  }
+  byId('category').textContent = preview(pkg) ? 'Preview release' : 'Stable release';
+  if (renamed.has(name)) byId('category').replaceChildren('Legacy release · See ', link('moi-' + name, 'moi-' + name));
+  detail.querySelector('.identity').prepend(icon(pkg.name));
   byId('package').replaceChildren(pkg.name, el('small', 'v' + pkg.version));
   byId('summary').textContent = pkg.summary;
   byId('source').href = pkg.repository;
   byId('docs').href = pkg.documentation;
-  byId('feedback').textContent = '';
-  byId('command').textContent = 'moi add ' + key(pkg) + (pkg.name === 'moi-test' ? ' --dev' : '') +
+  const option = flavors.has(name) ? ' --flavor ' + flavors.get(name) : name === 'moi-test' ? ' --dev' : '';
+  byId('command').textContent = 'moi add ' + key(pkg) + option +
     ' --registry https://moi-meta.github.io/moi-registry/registry-v1.json';
-  byId('snippet').textContent = examples.get(pkg.name) || '(import (' + pkg.name + '))';
+  byId('snippet').textContent = examples.get(name) || '(import ' + name + ')';
   byId('digest').textContent = pkg.sha256;
-  detail.querySelector('details').open = false;
-  const dl = detail.querySelector('dl');
-  dl.replaceChildren();
-  for (const [label, value] of [
-    ['Platforms', pkg.targets.map(t => labels.get(t)).join(' · ')],
-    ['SDK', '≥ ' + pkg.sdk.min + ' and < ' + pkg.sdk.before],
-    ['Requires', Object.entries(pkg.requires).map(pair => pair.join('@')).join(', ') || 'No other packages'],
-    ['License', pkg.license]
-  ]) dl.append(el('dt', label), el('dd', value));
-  if (narrow.matches) button.after(detail);
-  else layout.append(detail);
+  const dependencies = el('dd', '');
+  for (const [dep, pin] of Object.entries(pkg.requires)) {
+    if (dependencies.childNodes.length) dependencies.append(', ');
+    dependencies.append(link(dep + '@' + pin, dep + '@' + pin));
+  }
+  if (!dependencies.childNodes.length) dependencies.textContent = 'No other packages';
+  detail.querySelector('dl').append(
+    el('dt','Platforms'), el('dd',pkg.targets.map(t => labels.get(t)).join(' · ')),
+    el('dt','SDK'), el('dd','≥ ' + pkg.sdk.min + ' and < ' + pkg.sdk.before),
+    el('dt','Requires'), dependencies, el('dt','License'), el('dd',pkg.license));
   detail.hidden = false;
-  updateURL();
-}
-function updateURL() {
-  const args = new URLSearchParams();
-  if (current) args.set('package', key(current));
-  if (search.value) args.set('q', search.value);
-  if (platform.value) args.set('target',platform.value);
-  if (stable.checked) args.set('stable','1');
-  history.replaceState(null, '', location.pathname + '?' + args);
-}
-function row(pkg) {
-  const b = el('button', '');
-  b.className = 'release';
-  const mark = el('span','');
-  mark.className = 'mark tone-' + ([...shapes.keys()].indexOf(pkg.name) % 6);
-  mark.append(icon(pkg.name));
-  const title = el('strong',pkg.name);
-  title.append(el('small', 'v' + pkg.version));
-  const body = el('span','');
-  body.append(title,el('span',pkg.summary));
-  b.append(mark,body);
-  b.addEventListener('click', () => {
-    select(pkg, b);
-    if (narrow.matches) b.scrollIntoView({block:'start'});
-  });
-  return b;
-}
-function filter() {
-  const words = search.value.toLowerCase().trim().split(/\s+/);
-  const hits = packages.filter(p =>
-    (!renamed.has(p.name) || p === current || words.includes(key(p))) &&
-    (!stable.checked || !p.version.includes('-')) &&
-    (!platform.value || p.targets.includes(platform.value)) &&
-    words.every(w => (key(p) + ' ' + p.summary).toLowerCase().includes(w)));
-  const active = hits.find(p => current === p) || hits[0];
-  const buttons = hits.map(row);
-  // On compact screens the details live inside the previous result list.
-  layout.append(detail);
-  results.replaceChildren(...buttons);
-  byId('reset').hidden = Boolean(hits.length);
-  byId('status').textContent = hits.length ? hits.length + (hits.length === 1 ? ' release' : ' releases') :
-    'No matching packages. Try a different name or platform.';
-  if (active) select(active, buttons[hits.indexOf(active)]);
-  else { detail.hidden = true; current = null; updateURL(); }
 }
 async function load() {
   try {
@@ -137,11 +195,16 @@ async function load() {
     const data = await response.json();
     if (data.schema !== 1 || !data.packages.every(p =>
       [p.repository,p.documentation].every(url => new URL(url).protocol === 'https:'))) throw Error();
-    packages = data.packages.sort((a,b) => a.name.localeCompare(b.name, 'en'));
-    current = packages.find(p => key(p) === query.get('package')) || packages.find(p => p.name === 'moi-icons');
+    for (const pkg of data.packages.sort((a,b) => a.name.localeCompare(b.name, 'en'))) {
+      if (!packages.has(pkg.name)) packages.set(pkg.name, []);
+      packages.get(pkg.name).push(pkg);
+    }
+    for (const releases of packages.values()) releases.sort(preferred);
     search.value = query.get('q') || '';
     if (labels.has(query.get('target'))) platform.value = query.get('target');
     stable.checked = query.has('stable');
+    if (query.has('package')) return showPackage(query.get('package'));
+    byId('explorer').hidden = results.hidden = false;
     for (const input of [search,platform,stable]) {
       input.disabled = false;
       input.addEventListener('input', filter);
@@ -165,9 +228,8 @@ byId('copy').onclick = async () => {
     byId('feedback').textContent = 'Copied install command';
   } catch { byId('feedback').textContent = 'Select the command and copy it manually.'; }
 };
-narrow.addEventListener('change', () => { if (packages.length) filter(); });
 document.addEventListener('keydown', e => {
-  if (e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey && e.target !== search) {
+  if (!search.disabled && e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey && e.target !== search) {
     e.preventDefault();
     search.focus();
   }

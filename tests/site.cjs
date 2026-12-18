@@ -16,55 +16,134 @@ const server = http.createServer((request, response) => {
   response.setHeader('content-type',types[name.split('.').pop()]+'; charset=utf-8');
   response.end(fs.readFileSync(file));
 });
-async function check(browser, url) {
-  const page = await browser.newPage({permissions:['clipboard-read','clipboard-write']});
-  page.setDefaultTimeout(7500);
-  const errors = [];
-  page.on('pageerror', err => errors.push(err.message));
-  page.on('console', line => {if (line.type() === 'error') errors.push(line.text());});
-  await page.goto(url);
-  await page.waitForSelector('.release', {timeout: 10000});
-  const count = await page.locator('.release').count();
-  assert(count > 0);
+async function layouts(page, name) {
   for (const width of [1440,1024,768,320,390]) {
     await page.setViewportSize({width,height:900});
-    await page.waitForTimeout(100);
-    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'overflow '+width);
-    if (process.env.PREVIEW_DIR) await page.screenshot({path:path.join(process.env.PREVIEW_DIR,width+'.png')});
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), name+' overflow '+width);
+    if (process.env.PREVIEW_DIR) await page.screenshot({path:path.join(process.env.PREVIEW_DIR,name+'-'+width+'.png')});
   }
-  await page.keyboard.press('/');
-  assert.equal(await page.evaluate(() => document.activeElement.type),'search');
-  await page.keyboard.type('zzzz-missing');
-  assert.equal(await page.locator('.release').count(),0);
-  await page.click('#reset');
-  await page.check('[type=checkbox]');
-  assert(await page.locator('.release').count() <= count);
-  assert(!await page.locator('#results').innerText().then(s => s.includes('-preview.')));
-  await page.selectOption('select','android-arm64-v8a');
-  await page.fill('input[type=search]','moi-test');
-  await page.locator('.release').first().focus();
-  await page.keyboard.press('Enter');
-  assert.equal(await page.textContent('#command'),
-    'moi add moi-test@' + (await page.textContent('#package small')).slice(1) +
-    ' --dev --registry https://moi-meta.github.io/moi-registry/registry-v1.json');
-  assert.match(await page.getAttribute('#source','href'), /^https:\/\/github\.com\/moi-meta\/moi-test\//);
-  await page.click('#copy');
-  assert.equal(await page.evaluate(() => navigator.clipboard.readText()),await page.textContent('#command'));
-  await page.reload();
-  await page.waitForSelector('#package');
-  assert.match(await page.textContent('#package'),/moi-test/);
   await page.addScriptTag({content:axe.source});
   const issues = await page.evaluate(async () => (await axe.run()).violations.map(v => [v.id,v.nodes.map(n => n.target)]));
   assert.deepEqual(issues,[]);
+}
+async function check(browser, url) {
+  const page = await browser.newPage({permissions:['clipboard-read','clipboard-write']});
+  page.setDefaultTimeout(10000);
+  const errors = [];
+  page.on('pageerror', err => errors.push(err.message));
+  page.on('console', line => {if (line.type() === 'error') errors.push(line.text());});
+  const index = page.waitForResponse(resp => resp.url().endsWith('/registry-v1.json'));
+  await page.goto(url);
+  const {packages} = await (await index).json();
+  const stableVersions = name => packages.filter(p => p.name===name && !p.version.includes('-'))
+    .map(p => p.version).sort((a,b) => b.localeCompare(a,'en',{numeric:true}));
+  const testVersion = stableVersions('moi-test')[0];
+  const billing = stableVersions('moi-google-billing');
+  const names = [...new Set(packages.map(p => p.name))].filter(n => !['spectrum','mpv','swatches'].includes(n)).sort();
+  const cards = page.locator('.card');
+  const search = page.locator('[type=search]');
+  const command = page.locator('#command');
+  const active = page.locator('#versions [aria-current=page]');
+  await page.waitForSelector('.card');
+  assert.deepEqual(await cards.locator('strong').allTextContents(),names);
+  assert.equal(await page.textContent('#status'), names.length+' packages');
+  assert.equal(await page.locator('#details').isVisible(),false);
+  await layouts(page, 'home');
+  await page.keyboard.press('/');
+  assert.equal(await page.evaluate(() => document.activeElement.type),'search');
+  await page.keyboard.type('zzzz-missing');
+  assert.equal(await cards.count(),0);
+  await page.click('#reset');
+  await page.check('[type=checkbox]');
+  assert(!(await page.innerText('#results')).includes('-preview.'));
+  await page.selectOption('select','android-arm64-v8a');
+  await search.fill('moi-test');
+  assert.equal(await cards.count(),1);
+  assert.equal(await cards.locator('small').innerText(),'v'+testVersion);
+  await cards.focus();
+  await page.keyboard.press('Enter');
+  await active.waitFor();
+  assert.equal(await search.isVisible(),false);
+  assert.equal(await cards.count(),0);
+  assert.equal(await command.innerText(),
+    'moi add moi-test@'+testVersion+' --dev --registry https://moi-meta.github.io/moi-registry/registry-v1.json');
+  assert.match(await page.getAttribute('#source','href'), /^https:\/\/github\.com\/moi-meta\/moi-test\//);
+  await page.click('#copy');
+  await page.waitForSelector('#feedback:not(:empty)');
+  assert.equal(await page.evaluate(() => navigator.clipboard.readText()),await command.innerText());
+  await page.reload();
+  await active.waitFor();
+  assert((await page.title()).includes('moi-test v'+testVersion));
+  await page.click('#back');
+  await cards.first().waitFor();
+  assert.equal(await search.inputValue(),'moi-test');
+  assert(await page.isChecked('[type=checkbox]'));
+  assert.equal(await page.inputValue('select'),'android-arm64-v8a');
+  await search.fill('moi-google-billing');
+  await cards.click();
+  await active.waitFor();
+  const versionLinks = await page.locator('#versions a').evaluateAll(links =>
+    links.map(a => new URL(a.href).searchParams.get('package')));
+  assert.deepEqual(versionLinks.slice(0,billing.length),billing.map(v => 'moi-google-billing@'+v));
+  await layouts(page, 'package');
+  await page.getByRole('link',{name:'v0.1.0',exact:true}).click();
+  await page.waitForURL(u => u.searchParams.get('package')==='moi-google-billing@0.1.0');
+  await active.waitFor();
+  assert.match(await command.innerText(),/moi-google-billing@0\.1\.0 --flavor play /);
+  await page.goBack();
+  await active.waitFor();
+  assert((await command.innerText()).includes('moi-google-billing@'+billing[0]+' '));
+  await page.goto(url+'?q=swatches%402.0.0');
+  await cards.click();
+  await active.waitFor();
+  assert.match(await page.textContent('#category'), /Legacy release/);
+  assert.equal(await page.textContent('#versions a[aria-current]'),'v2.0.0Latest');
+  await page.goto(url+'?package=moi-forms%4099.0.0');
+  await page.waitForSelector('#status a');
+  assert.equal(await command.isVisible(),false);
+  await page.goto(url+'?package=moi-swatches%403.0.0');
+  await page.click('dd a');
+  await active.waitFor();
+  assert.match(await page.title(),/moi-spectrum v2\.0\.0/);
+  if (!process.argv[2]) {
+    // Every existing pin, including the former names, must still be addressable.
+    for (const pkg of packages) {
+      const pin = pkg.name+'@'+pkg.version;
+      await page.goto(url+'?package='+encodeURIComponent(pin));
+      await active.waitFor();
+      assert.equal(await page.textContent('#digest'),pkg.sha256,pin);
+      assert.equal(await page.getAttribute('#docs','href'),pkg.documentation,pin);
+      assert((await command.innerText()).startsWith('moi add '+pin+' '),pin);
+      assert.equal(await page.locator('#versions a').count(),packages.filter(p => p.name===pkg.name).length);
+      assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),pin);
+    }
+    const sample = ['1.2.1','2.0.0-rc.2','1.10.0','2.0.0-rc.10','1.9.9'].map((version,i) =>
+      ({...packages[0],name:'demo',version,targets:[i===0?'windows-x64':'linux-x64']}));
+    await page.route('**/registry-v1.json',r => r.fulfill({json:{schema:1,packages:sample}}));
+    await page.goto(url);
+    assert.equal(await cards.locator('small').innerText(),'v1.10.0');
+    await page.selectOption('select','windows-x64');
+    assert.equal(await cards.locator('small').innerText(),'v1.2.1');
+    await cards.click();
+    await active.waitFor();
+    assert.equal(await active.innerText(),'v1.2.1');
+    assert.deepEqual(await page.locator('#versions a').allTextContents(),
+      ['v1.10.0Latest','v1.9.9','v1.2.1','v2.0.0-rc.10','v2.0.0-rc.2']);
+    await page.goto(url+'?q=demo%402.0.0-rc.10');
+    assert.equal(await cards.locator('small').innerText(),'v2.0.0-rc.10');
+    await page.check('[type=checkbox]');
+    assert.equal(await cards.count(),0);
+    await page.unroute('**/registry-v1.json');
+  }
   assert.deepEqual(errors,[]);
-  console.log('Passed search, filters, keyboard, copy, deep links, accessibility and five widths',url);
+  console.log('Passed package grouping, history, filters, keyboard, copy, deep links, accessibility and five widths',url);
   if (!process.argv[2]) {
     await page.route('**/registry-v1.json', r => r.abort());
-    await page.reload();
+    await page.goto(url);
     await page.waitForSelector('#status button');
     await page.unroute('**/registry-v1.json');
     await page.click('#status button');
-    await page.waitForSelector('.release');
+    await page.waitForSelector('.card');
   }
   await page.close();
 }

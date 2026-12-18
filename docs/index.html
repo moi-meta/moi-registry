@@ -18,7 +18,7 @@
     </nav>
   </header>
   <main>
-    <section class="intro" aria-labelledby="heading">
+    <section id="explorer" class="intro" aria-labelledby="heading" hidden>
       <h1 id="heading">Package explorer<span>.</span></h1>
       <div class="filters">
         <label class="search">
@@ -41,22 +41,35 @@
     <p id="status" role="status">Reading the package index…</p>
     <noscript>Search needs JavaScript. <a href="registry-v1.json">Read the registry JSON</a></noscript>
     <button id="reset" hidden>Clear filters</button>
-    <div class="layout">
-      <div id="results" role="group" aria-label="Matching releases"></div>
-      <article id="details" aria-labelledby="package" hidden>
-        <div class="eyebrow" id="category"></div>
-        <h2 id="package"></h2>
-        <p id="summary"></p>
-        <div class="actions"><a id="docs">Documentation ↗</a><a id="source">Source ↗</a></div>
-        <h3>Install</h3>
-        <div class="command"><code id="command"></code><button id="copy">Copy</button></div>
-        <span id="feedback" role="status"></span>
-        <h3>Usage</h3>
-        <pre id="snippet"></pre>
-        <dl></dl>
-        <details><summary>Verify SHA-256</summary><code id="digest"></code></details>
-      </article>
-    </div>
+    <div id="results" role="group" aria-label="Matching packages" hidden></div>
+    <article id="details" aria-labelledby="package" hidden>
+      <a id="back" href="./">← All packages</a>
+      <div class="layout">
+        <div class="intro">
+          <div class="identity">
+            <div>
+              <div class="eyebrow" id="category"></div>
+              <h1 id="package"></h1>
+            </div>
+          </div>
+          <p id="summary"></p>
+          <div class="actions"><a id="docs">Documentation ↗</a><a id="source">Source ↗</a></div>
+        </div>
+        <nav class="versions" aria-labelledby="history">
+          <h2 id="history">Versions</h2>
+          <div id="versions"></div>
+        </nav>
+        <div class="instructions">
+          <h2>Install</h2>
+          <div class="command"><code id="command"></code><button id="copy">Copy</button></div>
+          <span id="feedback" role="status"></span>
+          <h2>Usage</h2>
+          <pre id="snippet"></pre>
+          <dl></dl>
+          <details><summary>Verify SHA-256</summary><code id="digest"></code></details>
+        </div>
+      </div>
+    </article>
   </main>
   <footer><a href="https://github.com/moi-meta/moi">moi SDK ↗</a><a href="registry-v1.json">Registry JSON</a></footer>
 </body>
