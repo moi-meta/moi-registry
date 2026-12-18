@@ -9,6 +9,7 @@ const examples = new Map(Object.entries({
   "moi-i18n": "(import moi-i18n:lang)\n(lang/plural 'fa 3 \"یادداشت\" \"یادداشت‌ها\")",
   "moi-icons": "(import moi-icons:icon)\n(icon/draw 'heart 48 48 28 #xe55673)",
   "moi-google-ads": "(import moi-google-ads:ads)\n(ads/dock :banner \"ca-app-pub-3940256099942544/6300978111\" #f)",
+  "moi-adivery": "(import moi-adivery:ads)\n(ads/dock :banner placement-id #f)",
   "moi-tapsell": "(import moi-tapsell:ads)\n(ads/dock :banner zone #f)",
   "moi-google-billing": "(import moi-google-billing:billing)\n(billing/session :store product public-key #f)",
   "moi-myket-billing": "(import moi-myket-billing:billing)\n(billing/session :store product public-key #f)",
@@ -30,6 +31,7 @@ const shapes = new Map(Object.entries({
   'moi-metadata': 'M4 4h11l10 10-11 11L4 15z M10 8a2 2 0 1 1 0 4 2 2 0 1 1 0-4',
   'moi-myket-billing': 'M5 9h18l1 15H4z M10 12V8a4 4 0 0 1 8 0v4',
   'moi-playback': 'M25 14a11 11 0 1 1-22 0 11 11 0 1 1 22 0 M11 9l8 5-8 5z',
+  'moi-adivery': 'M4 5h20v18H4z M4 17h20 M9 13l3-5 3 5 M10 11h4',
   'moi-tapsell': 'M4 5h20v18H4z M4 16h20 M8 20h5',
   'moi-mpv': 'M4 14v-2m5 7V8m5 16V4m5 16V9m5 7v-4',
   'moi-spectrum': 'M14 4Q4 14 6 19a9 9 0 0 0 16 0Q24 14 14 4 M10 16q0 3 3 4',
@@ -46,7 +48,7 @@ const key = pkg => pkg.name + '@' + pkg.version;
 const labels = new Map([...platform.options].map(opt => [opt.value, opt.text]));
 const packages = new Map();
 const flavors = new Map([['moi-google-ads','play'], ['moi-google-billing','play'],
-  ['moi-tapsell','myket'], ['moi-myket-billing','myket']]);
+  ['moi-adivery','myket'], ['moi-tapsell','myket'], ['moi-myket-billing','myket']]);
 
 function el(tag, text) {
   const item = document.createElement(tag);
