@@ -1,6 +1,6 @@
 ;; Run from the pinned SDK checkout. Use the same parsers and digest
 ;; checks as moi add, without compiling or importing any archive source.
-(import (chezscheme) (prefix (moi json) json:)
+(import (chezscheme) (only (moi test) expect test) (prefix (moi json) json:)
         (prefix (moi private capabilities) capabilities:))
 (define caller (current-directory))
 (include "tools/cli/modules.ss")
@@ -64,11 +64,11 @@
 (for-each
   (lambda (entry)
     (let ([id (coordinate entry)] [source (ref entry "source")])
-      (ensure (starts? source "https://") "Non-public source ~a" id)
-      (check-dependencies! entry '() (make-hashtable string-hash string=?))
-      (let* ([pin (apply obj (map (lambda (key) (cons key (ref entry key))) '("version" "source" "sha256")))]
-             [spec (check-package (package-entries repo pin) #f)])
-        (ensure (equal? (coordinate spec) id) "Wrong identity for ~a" id)
-        (match-registry! entry spec)
-        (printf "Verified ~a\n" id))))
+      (test (cat "Registry " id)
+        (expect (starts? source "https://"))
+        (check-dependencies! entry '() (make-hashtable string-hash string=?))
+        (let* ([pin (apply obj (map (lambda (key) (cons key (ref entry key))) '("version" "source" "sha256")))]
+               [spec (check-package (package-entries repo pin) #f)])
+          (expect (coordinate spec) => id)
+          (match-registry! entry spec)))))
   entries)
