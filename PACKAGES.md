@@ -38,7 +38,7 @@ Review the [Maven locks](https://github.com/moi-meta/moi/blob/v0.60.1/docs/distr
 | [moi-metadata 0.2.0](https://github.com/moi-meta/moi-metadata/tree/v0.2.0) | Media tags and embedded artwork | Metadata plugin | [Sona](https://github.com/moi-meta/moi/tree/main/examples/sona) |
 | [moi-sound 0.1.0](https://github.com/moi-meta/moi-sound/tree/v0.1.0) | Short WAV effects, overlapping voices, stereo panning and fades | moi 0.51.0 or later in 0.x, native ABI 2 | [Daybreak](https://github.com/moi-meta/moi/tree/main/examples/daybreak) |
 | [moi-channels 0.1.0](https://github.com/moi-meta/moi-channels/tree/v0.1.0) | Channels, tasks and publish/subscribe | moi 0.52.0 or later in 0.x | [Relay](https://github.com/moi-meta/moi/tree/main/examples/relay) |
-| [moi-mpv 3.1.0](https://github.com/moi-meta/moi-mpv/tree/v3.1.0) | Music, video, audio tracks and subtitles via libmpv 0.41.0 on Windows, Linux, macOS and Android | moi 0.54.0 or later in 0.x, native ABI 2 | [Sona](https://github.com/moi-meta/moi/tree/main/examples/sona) |
+| [moi-mpv 3.1.1](https://github.com/moi-meta/moi-mpv/tree/v3.1.1) | Music, video, audio tracks and subtitles via libmpv 0.41.0 on Windows, Linux, macOS and Android | moi 0.54.0 or later in 0.x, native ABI 2 | [Sona](https://github.com/moi-meta/moi/tree/main/examples/sona) |
 | [moi-spectrum 2.1.0](https://github.com/moi-meta/moi-spectrum/tree/v2.1.0) | Convert HSV to packed RGB | moi 0.24.0 or later in 0.x, native ABI 1 | [Palette](https://github.com/moi-meta/moi/tree/main/examples/palette) |
 | [moi-swatches 4.0.0](https://github.com/moi-meta/moi-swatches/tree/v4.0.0) | Five-shade ramps and accessible color buttons | moi 0.38.0 or later in 0.x, moi-spectrum 2.1.0 | [Palette](https://github.com/moi-meta/moi/tree/main/examples/palette) |
 
@@ -83,7 +83,7 @@ Set `MOI_REGISTRY` to the same URL for new releases between SDK versions. Builds
 
 Starting with moi 0.61.0, use the built-in [testing toolkit](https://github.com/moi-meta/moi/blob/main/docs/testing.md#testing-an-app). For old media and color pins, [migrate to the current names](https://github.com/moi-meta/moi/blob/main/docs/libraries.md#migrating-media-projects). Historical releases remain on GitHub.
 
-Read the terms for [moi-mpv](https://github.com/moi-meta/moi-mpv/blob/v3.1.0/LICENSE), [moi-spectrum](https://github.com/moi-meta/moi-spectrum/blob/v2.1.0/LICENSE) and [moi-swatches](https://github.com/moi-meta/moi-swatches/blob/v4.0.0/LICENSE). Media builds also carry third-party notices and terms. A registry listing makes no grant of rights.
+Read the terms for [moi-mpv](https://github.com/moi-meta/moi-mpv/blob/v3.1.1/LICENSE), [moi-spectrum](https://github.com/moi-meta/moi-spectrum/blob/v2.1.0/LICENSE) and [moi-swatches](https://github.com/moi-meta/moi-swatches/blob/v4.0.0/LICENSE). Media builds also carry third-party notices and terms. A registry listing makes no grant of rights.
 
 See [Authoring](https://github.com/moi-meta/moi/blob/main/docs/plugins.md) and [Contributing and running a registry](CONTRIBUTING.md).
 
