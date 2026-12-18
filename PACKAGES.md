@@ -14,11 +14,11 @@ On Linux and macOS, use [moi-mpv](https://github.com/moi-meta/moi-mpv) with `moi
 
 ## Android purchases and banners
 
-These packages support arm64-v8a and x86_64. Adivery requires moi 0.64.0 or later. The other adapters require 0.60.1 or later. Choose the features your app needs. The commands below assume an existing `play` or `myket` flavor. Each example includes its project settings.
+These packages support arm64-v8a and x86_64. Adivery 0.2.0 requires moi 0.65.0 or later. Use Adivery 0.1.0 on moi 0.64.0. The other adapters require 0.60.1 or later. Choose the features your app needs. The commands below assume an existing `play` or `myket` flavor. Each example includes its project settings.
 
 | Install | Example | Capability |
 | --- | --- | --- |
-| `moi add moi-adivery@0.1.0 --flavor myket` | [moi-adivery](https://github.com/moi-meta/moi-adivery/tree/v0.1.0/example) | Standard inline and bottom-docked Adivery banners. Supply separate app and placement IDs. |
+| `moi add moi-adivery@0.2.0 --flavor myket` | [moi-adivery](https://github.com/moi-meta/moi-adivery/tree/v0.2.0/example) | Standard inline and bottom-docked Adivery banners. Supply separate app and placement IDs. |
 | `moi add moi-google-ads@0.1.1 --flavor play` | [moi-google-ads](https://github.com/moi-meta/moi-google-ads/tree/v0.1.1/example) | AdMob banners with Google UMP consent and privacy options for moi Android apps. |
 | `moi add moi-google-billing@0.1.2 --flavor play` | [moi-google-billing](https://github.com/moi-meta/moi-google-billing/tree/v0.1.2/example) | One-time Google Play purchases, restoration and explicit acknowledgement for moi Android apps. |
 | `moi add moi-myket-billing@0.1.2 --flavor myket` | [moi-myket-billing](https://github.com/moi-meta/moi-myket-billing/tree/v0.1.2/example) | One-time Myket purchases and inventory restoration for moi Android apps. |

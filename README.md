@@ -6,7 +6,7 @@ Choose from 17 packages for UI, localization, concurrency, media, advertising an
 
 The explorer shows each package once and prefers the newest matching stable release. Open [moi-forms](https://moi-meta.github.io/moi-registry/?package=moi-forms) to browse all its versions, or link directly to [moi-forms 0.1.0](https://moi-meta.github.io/moi-registry/?package=moi-forms%400.1.0). Each version has its own install command, documentation, targets, SDK range, dependency pins and checksum. Returning to the results keeps your search and filters.
 
-Install [billing and banner providers](PACKAGES.md#android-purchases-and-banners) individually. Adivery requires moi 0.64.0 or later. Google Play, Myket Billing and Tapsell require 0.60.1 or later. Each package includes a sample project with the required flavor settings.
+Install [billing and banner providers](PACKAGES.md#android-purchases-and-banners) individually. Adivery 0.2.0 requires moi 0.65.0 or later. Use Adivery 0.1.0 on moi 0.64.0. Google Play, Myket Billing and Tapsell require 0.60.1 or later. Each package includes a sample project with the required flavor settings.
 
 ## Install from a project
 
