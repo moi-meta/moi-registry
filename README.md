@@ -6,7 +6,9 @@ Choose from 17 packages for UI, localization, concurrency, media, advertising an
 
 The explorer shows each package once and prefers the newest matching stable release. Open [moi-forms](https://moi-meta.github.io/moi-registry/?package=moi-forms) to browse all its versions, or link directly to [moi-forms 0.1.0](https://moi-meta.github.io/moi-registry/?package=moi-forms%400.1.0). Each version has its own install command, documentation, targets, SDK range, dependency pins and checksum. Returning to the results keeps your search and filters.
 
-Install [billing and banner providers](PACKAGES.md#android-purchases-and-banners) individually. Adivery 0.2.0 requires moi 0.65.0 or later. Use Adivery 0.1.0 on moi 0.64.0. Google Play, Myket Billing and Tapsell require 0.60.1 or later. Each package includes a sample project with the required flavor settings.
+Install [billing and banner providers](PACKAGES.md#android-purchases-and-banners) individually. Use SDK 0.71.0 for the latest releases. Earlier SDKs can select a compatible version on each package page. Each package includes a sample project with the required flavor settings.
+
+The latest releases of all 17 packages include `moi-editor.json` for VS Code and Zed. Use SDK 0.71.0 or later in the 0.x series, then run `moi deps .` in your project. [See how package-defined forms work](https://github.com/moi-meta/moi/blob/main/docs/extensions.md). Existing projects can keep their previous pins.
 
 ## Install from a project
 
@@ -15,7 +17,7 @@ The [SDK](https://github.com/moi-meta/moi#installation) ships a snapshot of the 
 ```sh
 moi search sound
 moi info moi-sound
-moi add moi-sound@0.1.0
+moi add moi-sound@0.1.1
 moi deps
 ```
 
@@ -27,7 +29,7 @@ GitHub Pages serves [docs](docs/) directly. Search runs in the browser. The inde
 
 ```sh
 moi search --registry https://moi-meta.github.io/moi-registry/registry-v1.json
-moi add moi-forms@0.2.0 --registry https://moi-meta.github.io/moi-registry/registry-v1.json
+moi add moi-forms@0.3.0 --registry https://moi-meta.github.io/moi-registry/registry-v1.json
 ```
 
 The index format includes Mac targets and needs SDK 0.41.0 or later. Each package declares its own minimum SDK. Use the bundled index on earlier SDKs. The directory uses `moi-spectrum`, `moi-swatches` and `moi-mpv` for new projects. The [testing toolkit](https://github.com/moi-meta/moi/blob/main/docs/testing.md#testing-an-app) ships with SDK 0.61.0.

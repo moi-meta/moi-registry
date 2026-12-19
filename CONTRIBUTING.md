@@ -4,7 +4,7 @@ An author can [publish a package](https://github.com/moi-meta/moi/blob/main/docs
 
 ## Submit a package
 
-1. Choose an unused namespace. Include the manifest, README, license and trusted source. Specify exact versions for requirements. Document the imports, available targets, SDK range, lifecycle, permission use and third-party terms.
+1. Choose an unused namespace. Include the manifest, README, license and trusted source. For [package-defined forms](https://github.com/moi-meta/moi/blob/main/docs/extensions.md), add `moi-editor.json` and require SDK 0.71.0 or later. Specify exact versions for requirements. Document the imports, available targets, SDK range, lifecycle, permission use and third-party terms.
 2. Run `moi publish my-package --output out` and test the resulting ZIP in a fresh project on every advertised target. Check the digest in the sidecar. Upload the archive to a versioned HTTPS URL. Keep an existing release immutable.
 3. Submit an entry to the [public registry](https://github.com/moi-meta/moi-registry#contribute) in a pull request. The SDK refreshes its local snapshot at release time. Include source and documentation links that identify the exact revision. For third-party submissions use the public archive URL and SHA-256. An independent registry can list your release immediately.
 4. Include platform test results and describe compatibility changes. Never reuse a name and version for different bytes. For a new release, retain the previous entries, pins and artifacts. Reviewers should reproduce the archive, inspect the source and verify the license and any binary dependencies before merging.
