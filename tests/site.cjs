@@ -104,10 +104,10 @@ async function check(browser, url) {
   await page.goto(url+'?package=moi-forms%4099.0.0');
   await page.waitForSelector('#status a');
   assert.equal(await command.isVisible(),false);
-  await page.goto(url+'?package=moi-swatches%403.0.0');
+  await page.goto(url+'?package=moi-swatches%404.1.0');
   await page.click('dd a');
   await active.waitFor();
-  assert.match(await page.title(),/moi-spectrum v2\.0\.0/);
+  assert.match(await page.title(),/moi-spectrum v2\.2\.0/);
   if (!process.argv[2]) {
     // Every existing pin must still be addressable.
     for (const pkg of packages) {

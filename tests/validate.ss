@@ -54,11 +54,12 @@
                         "Release pin changed for ~a" id)))
             (filter (lambda (item)
               ;; Removal is restricted to this reviewed transition. No published ZIP is edited.
-              (not (and (equal? base "6d3235ad03495bf2c83a6c91bd4974a2cdd1bf93")
+              (not (and (equal? base "3ba89ef4e50ec6ceeeb5346d89d420f137ab44fc")
+                        (not (exists (lambda (e) (equal? (coordinate e) (coordinate item))) entries))
                         (member (coordinate item)
-                          '("mpv@1.0.0" "mpv@2.0.0" "mpv@2.1.0" "mpv@2.2.0"
-                            "spectrum@1.0.0" "spectrum@1.0.1" "swatches@1.0.0" "swatches@2.0.0"
-                            "moi-test@0.1.0" "moi-test@0.2.0")))))
+                          '("moi-spectrum@2.0.0" "moi-spectrum@2.1.0" "moi-spectrum@2.1.1"
+                            "moi-swatches@3.0.0" "moi-swatches@3.1.0"
+                            "moi-swatches@4.0.0" "moi-swatches@4.0.1")))))
               (array (read-json previous) "packages"))))))))
 
 (for-each
@@ -70,5 +71,6 @@
         (let* ([pin (apply obj (map (lambda (key) (cons key (ref entry key))) '("version" "source" "sha256")))]
                [spec (check-package (package-entries repo pin) #f)])
           (expect (coordinate spec) => id)
+          (when (ref spec "native") (expect (ref (ref spec "native") "abi") => 2))
           (match-registry! entry spec)))))
   entries)
