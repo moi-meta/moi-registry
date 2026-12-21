@@ -1,5 +1,8 @@
 'use strict';
 const examples = new Map(Object.entries({
+  "moi-csv": "(import moi-csv:csv)\n(def next (csv/reader\n  (open-string-input-port \"volts,3.3\\n\")))\n(next)",
+  "moi-datetime": "(import moi-datetime:dt)\n(def day (dt/date :gregorian 2024 3 20))\n(dt/format-date (dt/convert day :jalali) :fa :long)",
+  "moi-pdf": "(import\n  moi-pdf:pdf\n  moi-pdf/bundled:fonts)\n(pdf/write-report port (fonts/load-font)\n  \"Invoice\" '(\"Item\" \"Total\") next-row)",
   "moi-settings": "(import moi-settings:prefs)\n(prefs/defsettings Options\n  [theme 'system])\n(def options (prefs/open Options))\n(prefs/set! options :theme :dark)",
   "moi-crypto": "(import moi-crypto:crypto)\n(crypto/hash (string->utf8 \"hello\"))",
   "moi-secure-storage": "(import moi-secure-storage:vault)\n(defn sign-out []\n  (vault/perform :logout\n    (fn [] (vault/delete! \"org.example.notes\" \"token\"))))",
@@ -22,6 +25,9 @@ const examples = new Map(Object.entries({
   "moi-markdown": "(import moi-markdown:markdown)\n(markdown/blocks \"# Notes\\n\\n- First idea\")"
 }));
 const shapes = new Map(Object.entries({
+  'moi-csv': 'M4 5h20v18H4z M4 11h20 M4 17h20 M11 11v12',
+  'moi-datetime': 'M4 6h20v18H4z M9 3v6 M19 3v6 M4 12h20 M9 17h2 M16 17h2',
+  'moi-pdf': 'M6 3h10l6 6v16H6z M16 3v6h6 M10 14h8 M10 19h6',
   'moi-settings': 'M4 7h3m5 0h12M4 14h12m5 0h3M4 21h7m5 0h8M7 5h5v4H7zM16 12h5v4h-5zM11 19h5v4h-5z',
   'moi-crypto': 'M14 3l10 4v6q0 8-10 12Q4 21 4 13V7z M10 14l3 3 6-7',
   'moi-secure-storage': 'M5 11h18v13H5z M9 11V8a5 5 0 0 1 10 0v3 M14 16v3',

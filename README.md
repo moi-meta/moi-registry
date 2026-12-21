@@ -2,13 +2,13 @@
 
 [Browse the catalog](https://moi-meta.github.io/moi-registry/) · [Registry JSON](docs/registry-v1.json) · [Package guide](PACKAGES.md) · [SDK](https://github.com/moi-meta/moi)
 
-Choose from 20 packages for data protection, preferences, UI, localization, concurrency, media, advertising and purchases. [The directory](PACKAGES.md) lists working examples and supported targets. Thirteen stable packages cover all six targets. Five Android packages support both Android ABIs, and the two previews target Windows and Android.
+Choose from 23 packages for CSV, dates, PDF reports, data protection, preferences, UI, localization, concurrency, media, advertising and purchases. [The directory](PACKAGES.md) lists working examples and supported targets. Sixteen stable packages cover all six targets. Five Android packages support both Android ABIs, and the two previews target Windows and Android.
 
 The explorer shows each package once and prefers the newest matching stable release. Open [moi-forms](https://moi-meta.github.io/moi-registry/?package=moi-forms) to browse all its versions, or link directly to [moi-forms 0.1.0](https://moi-meta.github.io/moi-registry/?package=moi-forms%400.1.0). Each version has its own install command, documentation, targets, SDK range, dependency pins and checksum. Returning to the results keeps your search and filters.
 
 Install [billing and banner providers](PACKAGES.md#android-purchases-and-banners) individually. Use SDK 0.71.0 for the latest releases. Earlier SDKs can select a compatible version on each package page. Each package includes a sample project with the required flavor settings.
 
-The latest releases of all 20 packages include `moi-editor.json` for VS Code and Zed. Use SDK 0.82.0 or later in the 0.x series, then run `moi deps .` in your project. [See how package-defined forms work](https://github.com/moi-meta/moi/blob/main/docs/extensions.md). Existing projects can keep their previous pins.
+The latest releases of all 23 packages include `moi-editor.json` for VS Code and Zed. Use SDK 0.84.0 or later in the 0.x series, then run `moi deps .` in your project. [See how package-defined forms work](https://github.com/moi-meta/moi/blob/main/docs/extensions.md). Existing projects can keep their previous pins.
 
 ## Install from a project
 

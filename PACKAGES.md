@@ -6,11 +6,11 @@ The live catalog requires moi 0.41.0 or later for macOS target support. Older SD
 
 If you set `MOI_REGISTRY` or pass `--registry`, use `https://moi-meta.github.io/moi-registry/registry-v1.json` for the public catalog. Existing projects keep working with their original download URLs and checksums. GitHub redirects the six original package downloads to `moi-meta`.
 
-The latest releases of all 20 packages include `moi-editor.json` for VS Code and Zed. Use SDK 0.82.0 or later in the 0.x series, then run `moi deps .` in your project. [See how package-defined forms work](https://github.com/moi-meta/moi/blob/main/docs/extensions.md). Existing projects can keep their previous pins.
+The latest releases of all 23 packages include `moi-editor.json` for VS Code and Zed. Use SDK 0.84.0 or later in the 0.x series, then run `moi deps .` in your project. [See how package-defined forms work](https://github.com/moi-meta/moi/blob/main/docs/extensions.md). Existing projects can keep their previous pins.
 
 ## Target support
 
-Thirteen stable packages support Windows x64, Linux x64, Apple silicon, Intel Macs and both Android ABIs. The five purchase and banner adapters target Android. The charts and Markdown previews target Windows and Android. Check the version and SDK constraints when upgrading an existing lock.
+Sixteen stable packages support Windows x64, Linux x64, Apple silicon, Intel Macs and both Android ABIs. The five purchase and banner adapters target Android. The charts and Markdown previews target Windows and Android. Check the version and SDK constraints when upgrading an existing lock.
 
 On Linux and macOS, use [moi-mpv](https://github.com/moi-meta/moi-mpv) with `moi-playback`. On Windows and Android the system player is available without a decoder package. For a UI cue, `moi-sound` mixes short WAV clips independently of the media player.
 
@@ -40,6 +40,9 @@ Review the [Maven locks](https://github.com/moi-meta/moi/blob/v0.60.1/docs/distr
 | [moi-playback 0.3.0](https://github.com/moi-meta/moi-playback/tree/v0.3.0) | Audio and video control | OS player or decoder | [Sona](https://github.com/moi-meta/moi/tree/main/examples/sona) |
 | [moi-metadata 0.2.1](https://github.com/moi-meta/moi-metadata/tree/v0.2.1) | Media tags and embedded artwork | Metadata plugin | [Sona](https://github.com/moi-meta/moi/tree/main/examples/sona) |
 | [moi-sound 0.1.1](https://github.com/moi-meta/moi-sound/tree/v0.1.1) | Short WAV effects, overlapping voices, stereo panning and fades | moi 0.71.0 or later in 0.x, native ABI 2 | [Daybreak](https://github.com/moi-meta/moi/tree/main/examples/daybreak) |
+| [moi-csv 0.1.0](https://github.com/moi-meta/moi-csv/tree/v0.1.0) | Bounded UTF-8 records and spreadsheet export | Scheme, SDK 0.84+ | [Tally](https://github.com/moi-meta/moi/blob/main/examples/tally/tally/exports.moi) |
+| [moi-datetime 0.1.0](https://github.com/moi-meta/moi-datetime/tree/v0.1.0) | Gregorian and Jalali dates with IANA time zones | Scheme, SDK 0.84+ | [Tally](https://github.com/moi-meta/moi/blob/main/examples/tally/tally/exports.moi) |
+| [moi-pdf 0.1.0](https://github.com/moi-meta/moi-pdf/tree/v0.1.0) | A4 tables with selectable Persian and English text | Scheme, SDK 0.84+ | [Tally](https://github.com/moi-meta/moi/blob/main/examples/tally/tally/exports.moi) |
 | [moi-settings 0.1.0](https://github.com/moi-meta/moi-settings/tree/v0.1.0) | Reactive fields and versioned, recoverable preferences | Scheme, SDK 0.82+ | [Sona](https://github.com/moi-meta/moi/blob/main/examples/sona/sona/settings.moi) |
 | [moi-secure-storage 0.1.0](https://github.com/moi-meta/moi-secure-storage/tree/v0.1.0) | Scoped credentials in OS stores | Native, SDK 0.82+ | [Store and retrieve](https://github.com/moi-meta/moi-secure-storage/blob/v0.1.0/tests/probe/main.moi) |
 | [moi-crypto 0.1.0](https://github.com/moi-meta/moi-crypto/tree/v0.1.0) | Random bytes, BLAKE2b-256 and authenticated encryption | Native, SDK 0.82+ | [Interoperability tests](https://github.com/moi-meta/moi-crypto/blob/v0.1.0/tests/probe/main.moi) |
