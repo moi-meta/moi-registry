@@ -3,6 +3,8 @@
 (import (chezscheme) (only (moi test) expect test) (prefix (moi json) json:)
         (prefix (moi private capabilities) capabilities:))
 (define caller (current-directory))
+(include "tools/cli/base.ss")
+(include "tools/cli/clean.ss")
 (include "tools/cli/modules.ss")
 
 (define repo (parent (parent (absolute (car (command-line))))))
