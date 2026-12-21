@@ -34,7 +34,7 @@ Review the [Maven locks](https://github.com/moi-meta/moi/blob/v0.60.1/docs/distr
 | --- | --- | --- | --- |
 | [moi-icons 0.2.1](https://github.com/moi-meta/moi-icons/tree/v0.2.1) | 32 tintable SVG masks and an animated pulse | Canvas | [Sona](https://github.com/moi-meta/moi/tree/main/examples/sona) |
 | [moi-forms 0.3.0](https://github.com/moi-meta/moi-forms/tree/v0.3.0) | Ordered field validation with `validate-fields`, submission and dirty checks | Scheme | [Daybreak](https://github.com/moi-meta/moi/tree/main/examples/daybreak) |
-| [moi-i18n 0.2.1](https://github.com/moi-meta/moi-i18n/tree/v0.2.1) | English and Persian messages, integer plurals and reading direction | Scheme | [Folio](https://github.com/moi-meta/moi/tree/main/examples/folio) |
+| [moi-i18n 0.3.0](https://github.com/moi-meta/moi-i18n/tree/v0.3.0) | Regional fallback, integer plurals, numbers, Gregorian dates and direction | Scheme | [Folio](https://github.com/moi-meta/moi/tree/main/examples/folio) |
 | [moi-charts 0.1.0-preview.2](https://github.com/moi-meta/moi-charts/tree/v0.1.0-preview.2) | Animated bars and lines | Canvas | [Report](https://github.com/moi-meta/moi/blob/main/tests/ecosystem/main.moi) |
 | [moi-markdown 0.1.0-preview.3](https://github.com/moi-meta/moi-markdown/tree/v0.1.0-preview.3) | Headings, paragraphs, lists and fenced code | moi 0.71.0 or later in 0.x | [Report](https://github.com/moi-meta/moi/blob/main/tests/ecosystem/main.moi) |
 | [moi-playback 0.3.0](https://github.com/moi-meta/moi-playback/tree/v0.3.0) | Audio and video control | OS player or decoder | [Sona](https://github.com/moi-meta/moi/tree/main/examples/sona) |
