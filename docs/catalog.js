@@ -178,7 +178,7 @@ function showPackage(id) {
   byId('docs').href = pkg.documentation;
   const option = flavors.has(name) ? ' --flavor ' + flavors.get(name) : '';
   byId('command').textContent = 'moi add ' + key(pkg) + option +
-    ' --registry https://moi-meta.github.io/moi-registry/registry-v1.json';
+    ' --registry https://moi-meta.github.io/moi-registry/registry-v2.json';
   byId('snippet').textContent = examples.get(name) || '(import ' + name + ')';
   byId('digest').textContent = pkg.sha256;
   const dependencies = el('dd', '');
@@ -189,16 +189,17 @@ function showPackage(id) {
   if (!dependencies.childNodes.length) dependencies.textContent = 'No other packages';
   detail.querySelector('dl').append(
     el('dt','Platforms'), el('dd',pkg.targets.map(t => labels.get(t)).join(' · ')),
-    el('dt','SDK'), el('dd','≥ ' + pkg.sdk.min + ' and < ' + pkg.sdk.before),
+    el('dt','SDK'), el('dd','≥ ' + pkg.sdk.min + ' and < ' + pkg.sdk.before +
+      (pkg.sdk.candidates?.length ? ' · Candidate pins ' + pkg.sdk.candidates.join(', ') : '')),
     el('dt','Requires'), dependencies, el('dt','License'), el('dd',pkg.license));
   detail.hidden = false;
 }
 async function load() {
   try {
-    const response = await fetch('registry-v1.json');
+    const response = await fetch('registry-v2.json');
     if (!response.ok) throw Error();
     const data = await response.json();
-    if (data.schema !== 1 || !data.packages.every(p =>
+    if (data.schema !== 2 || !data.packages.every(p =>
       [p.repository,p.documentation].every(url => new URL(url).protocol === 'https:'))) throw Error();
     for (const pkg of data.packages.sort((a,b) => a.name.localeCompare(b.name, 'en'))) {
       if (!packages.has(pkg.name)) packages.set(pkg.name, []);

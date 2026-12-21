@@ -32,7 +32,7 @@ async function check(browser, url) {
   const errors = [];
   page.on('pageerror', err => errors.push(err.message));
   page.on('console', line => {if (line.type() === 'error') errors.push(line.text());});
-  const index = page.waitForResponse(resp => resp.url().endsWith('/registry-v1.json'));
+  const index = page.waitForResponse(resp => resp.url().endsWith('/registry-v2.json'));
   await page.goto(url);
   const {packages} = await (await index).json();
   const stableVersions = name => packages.filter(p => p.name===name && !p.version.includes('-'))
@@ -66,13 +66,14 @@ async function check(browser, url) {
   assert.equal(await search.isVisible(),false);
   assert.equal(await cards.count(),0);
   assert.equal(await command.innerText(),
-    'moi add moi-forms@'+testVersion+' --registry https://moi-meta.github.io/moi-registry/registry-v1.json');
+    'moi add moi-forms@'+testVersion+' --registry https://moi-meta.github.io/moi-registry/registry-v2.json');
   assert.match(await page.getAttribute('#source','href'), /^https:\/\/github\.com\/moi-meta\/moi-forms\//);
   await page.click('#copy');
   await page.waitForSelector('#feedback:not(:empty)');
   assert.equal(await page.evaluate(() => navigator.clipboard.readText()),await command.innerText());
   await page.reload();
   await active.waitFor();
+  assert((await page.locator('#details').innerText()).includes('1.0.0-rc.1, 1.0.0-rc.2'));
   assert((await page.title()).includes('moi-forms v'+testVersion));
   await page.click('#back');
   await cards.first().waitFor();
@@ -122,7 +123,7 @@ async function check(browser, url) {
     }
     const sample = ['1.2.1','2.0.0-rc.2','1.10.0','2.0.0-rc.10','1.9.9'].map((version,i) =>
       ({...packages[0],name:'demo',version,targets:[i===0?'windows-x64':'linux-x64']}));
-    await page.route('**/registry-v1.json',r => r.fulfill({json:{schema:1,packages:sample}}));
+    await page.route('**/registry-v2.json',r => r.fulfill({json:{schema:2,packages:sample}}));
     await page.goto(url);
     assert.equal(await cards.locator('small').innerText(),'v1.10.0');
     await page.selectOption('select','windows-x64');
@@ -136,15 +137,15 @@ async function check(browser, url) {
     assert.equal(await cards.locator('small').innerText(),'v2.0.0-rc.10');
     await page.check('[type=checkbox]');
     assert.equal(await cards.count(),0);
-    await page.unroute('**/registry-v1.json');
+    await page.unroute('**/registry-v2.json');
   }
   assert.deepEqual(errors,[]);
   console.log('Passed package grouping, history, filters, keyboard, copy, deep links, accessibility and five widths',url);
   if (!process.argv[2]) {
-    await page.route('**/registry-v1.json', r => r.abort());
+    await page.route('**/registry-v2.json', r => r.abort());
     await page.goto(url);
     await page.waitForSelector('#status button');
-    await page.unroute('**/registry-v1.json');
+    await page.unroute('**/registry-v2.json');
     await page.click('#status button');
     await page.waitForSelector('.card');
   }

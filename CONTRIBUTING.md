@@ -4,7 +4,7 @@ An author can [publish a package](https://github.com/moi-meta/moi/blob/main/docs
 
 ## Submit a package
 
-All native plugins must use [ABI 2](https://github.com/moi-meta/moi/blob/main/docs/plugins.md#native-interface). The SDK 0.73.0 transition retired seven Spectrum and Swatches releases that require plugin ABI 1. Their original URLs and hashes remain in the [0.72.0 catalog](https://github.com/moi-meta/moi/blob/v0.72.0/registry/registry-v1.json).
+All native plugins must use [ABI 2](https://github.com/moi-meta/moi/blob/main/docs/plugins.md#native-interface). The SDK 0.73.0 transition retired seven Spectrum and Swatches releases that require plugin ABI 1. Their original URLs and hashes remain in the [0.72.0 catalog](https://github.com/moi-meta/moi/blob/v0.72.0/registry/registry-v2.json).
 
 1. Choose an unused namespace. Include the manifest, README, license and trusted source. For [package-defined forms](https://github.com/moi-meta/moi/blob/main/docs/extensions.md), add `moi-editor.json` and require SDK 0.71.0 or later. Specify exact versions for requirements. Document the imports, available targets, SDK range, lifecycle, permission use and third-party terms.
 2. Run `moi publish my-package --output out` and test the resulting ZIP in a fresh project on every advertised target. Check the digest in the sidecar. Upload the archive to a versioned HTTPS URL. Keep an existing release immutable.
@@ -19,14 +19,16 @@ Update the [directory](PACKAGES.md) with the current name and target support. Ke
 
 ## Schema 1
 
-Use `{"schema": 1, "packages": [...]}`. Each entry contains all fields shown in the [live example](docs/registry-v1.json).
+SDK 0.85.0 reads schema 2. Keep the v1 snapshot frozen. Use `sdk.candidates` for an explicit list of prerelease SDKs inside the supported range. Every dependency must support these versions too.
+
+Use `{"schema": 2, "packages": [...]}`. Each entry contains all fields shown in the [live example](docs/registry-v2.json).
 
 | Fields | Meaning |
 | --- | --- |
 | `name`, `version` | Package namespace and exact SemVer identity. Each pair is unique. |
 | `summary`, `license` | Short, plain description and license identifier or terms. |
 | `documentation`, `repository` | HTTPS links for users and reviewers. |
-| `sdk` | Numeric `min` inclusive and `before` exclusive. Both are three-component versions. |
+| `sdk` | Inclusive `min`, exclusive `before` and optional `candidates` with exact SDK prereleases. Use SemVer strings. |
 | `targets` | Nonempty subset of `windows-x64`, `linux-x64`, `macos-arm64`, `macos-x64`, `android-arm64-v8a`, `android-x86_64`. |
 | `requires` | Map of exact dependency versions matching the manifest, or `{}`. Include all dependencies in the same index. |
 | `source`, `sha256` | HTTPS ZIP and lowercase SHA-256 of that file. A local index can use an adjacent `name-version.zip`. |
@@ -36,13 +38,13 @@ The CLI limits the index to 4 MiB and dependency graphs to 256 packages and 64 l
 ## Test and host the index
 
 ```sh
-moi search --registry ./registry-v1.json
-moi info my-package@1.0.0 --registry ./registry-v1.json --json
+moi search --registry ./registry-v2.json
+moi info my-package@1.0.0 --registry ./registry-v2.json --json
 moi new TestApp
-moi add my-package --registry ./registry-v1.json --project TestApp
+moi add my-package --registry ./registry-v2.json --project TestApp
 moi deps TestApp --target arm64-v8a
 ```
 
-A local index can sit beside its ZIPs during testing. For remote use, provide HTTPS archive URLs and host the JSON at a stable HTTPS address. Pass `--registry https://example.org/registry-v1.json` to search, info, add and update, or set `MOI_REGISTRY`. The flag overrides the environment, which overrides the SDK catalog. The CLI uses one index per command. Use the same selection when updating. There is no implicit fallback to another registry.
+A local index can sit beside its ZIPs during testing. For remote use, provide HTTPS archive URLs and host the JSON at a stable HTTPS address. Pass `--registry https://example.org/registry-v2.json` to search, info, add and update, or set `MOI_REGISTRY`. The flag overrides the environment, which overrides the SDK catalog. The CLI uses one index per command. Use the same selection when updating. There is no implicit fallback to another registry.
 
 Treat an index like a source of executable code. A digest checks that the downloaded bytes match a pin. It cannot establish the trustworthiness of a new publisher. Inspect the changes to `moi.json`, including new indirect dependencies, before committing. Keep private credentials outside URLs and manifests.

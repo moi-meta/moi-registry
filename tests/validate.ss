@@ -8,7 +8,7 @@
 (include "tools/cli/modules.ss")
 
 (define repo (parent (parent (absolute (car (command-line))))))
-(define index-path "docs/registry-v1.json")
+(define index-path "docs/registry-v2.json")
 (define (read-index file)
   (set! location file)
   (registry))
@@ -33,8 +33,7 @@
        (lambda (requirement)
          (let* ([child (release (cat (car requirement) "@" (cdr requirement)))]
                 [bounds (ref entry "sdk")] [support (ref child "sdk")])
-           (ensure (and (not (version<? (ref bounds "min") (ref support "min")))
-                        (not (version<? (ref support "before") (ref bounds "before")))
+           (ensure (and (range-subset? bounds support)
                         (for-all (lambda (target) (member target (array child "targets")))
                                  (array entry "targets")))
                    "Incompatible dependency ~a for ~a" (coordinate child) id)
@@ -47,22 +46,14 @@
     (scratch (under root "build/scratch")
       (lambda (d)
         (let ([previous (path d "previous.json")])
-          (save previous (capture "git" "-C" repo "show" (cat base ":" index-path)))
+          (save previous (capture "git" "-C" repo "show" (cat base ":"
+            (if (equal? base "2abb36a0e5c52214764a72dd8bc233b198301d6a") "docs/registry-v1.json" index-path))))
           (for-each
             (lambda (old)
               (let* ([id (coordinate old)] [current (release id)])
-                (ensure (and (equal? (ref old "source") (ref current "source"))
-                             (equal? (ref old "sha256") (ref current "sha256")))
+                (ensure (equal? (json:stringify old) (json:stringify current))
                         "Release pin changed for ~a" id)))
-            (filter (lambda (item)
-              ;; Removal is restricted to this reviewed transition. No published ZIP is edited.
-              (not (and (equal? base "3ba89ef4e50ec6ceeeb5346d89d420f137ab44fc")
-                        (not (exists (lambda (e) (equal? (coordinate e) (coordinate item))) entries))
-                        (member (coordinate item)
-                          '("moi-spectrum@2.0.0" "moi-spectrum@2.1.0" "moi-spectrum@2.1.1"
-                            "moi-swatches@3.0.0" "moi-swatches@3.1.0"
-                            "moi-swatches@4.0.0" "moi-swatches@4.0.1")))))
-              (array (read-json previous) "packages"))))))))
+            (array (read-json previous) "packages")))))))
 
 (for-each
   (lambda (entry)
