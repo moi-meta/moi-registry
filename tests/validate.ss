@@ -19,7 +19,7 @@
 (define entries (read-index (path repo index-path)))
 ;; Historical native releases can predate the current SDK. Every coordinate
 ;; must be covered by at least one pinned job in check.yml.
-(define tested-sdks '("0.85.0" "1.0.1" "1.1.0" "2.0.0-beta.1"))
+(define tested-sdks '("0.85.0" "1.0.1" "1.1.0" "2.0.0-beta.1" "2.0.0-rc.1"))
 (when (env "EXPECTED_SDK")
   (ensure (equal? (sdk-version root) (env "EXPECTED_SDK")) "Unexpected SDK checkout"))
 (define (coordinate entry)
@@ -61,10 +61,7 @@
     (scratch (under root "build/scratch")
       (lambda (d)
         (let ([previous (path d "previous.json")])
-          (save previous (capture "git" "-C" repo "show" (cat base ":"
-            (cond [(equal? base "2abb36a0e5c52214764a72dd8bc233b198301d6a") "docs/registry-v1.json"]
-                  [(equal? base "1cc5195b185fadd90d74313abf79d3ffb6cc572a") previous-index]
-                  [else index-path]))))
+          (save previous (capture "git" "-C" repo "show" (cat base ":" index-path)))
           (for-each
             (lambda (old)
               (let* ([id (coordinate old)] [current (release id)])
