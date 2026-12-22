@@ -153,6 +153,46 @@ function filter() {
     'No matching packages. Try a different name or platform.';
   history.replaceState(null, '', address());
 }
+// A stale Pages cache must never attach another version's help to an install command.
+async function showReference(pkg) {
+  const section = byId('api');
+  try {
+    const response = await fetch('reference.json');
+    if (!response.ok) throw Error();
+    const record = (await response.json()).find(p => key(p) === key(pkg) && p.sha256 === pkg.sha256);
+    if (!record?.entries.length) throw Error();
+    const root = 'https://moi-meta.github.io/moi/v1.1.0/#' + key(pkg);
+    const rows = document.createDocumentFragment();
+    for (const entry of record.entries) {
+      const row = el('details', '');
+      const info = entry.details || {};
+      const label = el('summary', entry.name);
+      if (info.summary) label.append(el('span',info.summary));
+      row.append(label, el('pre',entry.signature));
+      const attributes = el('dl','');
+      for (const [name, arg] of Object.entries(info.parameters || {})) {
+        const fallback = arg.default == null ? '' : ' · default ' + arg.default;
+        attributes.append(el('dt',name), el('dd',arg.type + fallback + ' — ' + arg.description));
+      }
+      for (const [name, value] of [['Returns',info.returns],['Errors',info.errors],
+             ['Platforms',info.platforms],['Lifecycle',info.lifecycle],['Since',info.since],['Deprecated',info.deprecated]]) {
+        if (value) attributes.append(el('dt',name),el('dd',value));
+      }
+      if (attributes.childNodes.length) row.append(attributes);
+      if (info.example) row.append(el('pre',info.example.replaceAll('@', () => entry.name)));
+      const more = el('a','Full reference for ' + entry.symbol + ' ↗');
+      more.href = root + entry.module.slice(pkg.name.length) + '/' + encodeURIComponent(entry.symbol);
+      row.append(more);
+      rows.append(row);
+    }
+    const link = byId('reference');
+    link.href = root;
+    link.hidden = false;
+    section.replaceChildren(el('h2','Public API · ' + record.entries.length),rows);
+  } catch {
+    section.replaceChildren(el('p','API details are unavailable for this release. See the versioned README.'));
+  }
+}
 function showPackage(id) {
   const [name] = id.split('@');
   const releases = packages.get(name);
@@ -195,6 +235,7 @@ function showPackage(id) {
       (pkg.sdk.candidates?.length ? ' · Candidate pins ' + pkg.sdk.candidates.join(', ') : '')),
     el('dt','Requires'), dependencies, el('dt','License'), el('dd',pkg.license));
   detail.hidden = false;
+  showReference(pkg);
 }
 async function load() {
   try {

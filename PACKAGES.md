@@ -6,11 +6,13 @@ The live v2 catalog requires SDK 0.85.0. Older SDKs should use their bundled cat
 
 If you set `MOI_REGISTRY` or pass `--registry`, use `https://moi-meta.github.io/moi-registry/registry-v2.json` for the public catalog. Existing projects keep working with their original download URLs and checksums. GitHub redirects the six original package downloads to `moi-meta`.
 
-The latest releases of all 24 packages include `moi-editor.json` for VS Code and Zed. Use SDK 0.85.0 or a supported 1.0 release, then run `moi deps .` in your project. [See how package-defined forms work](https://github.com/moi-meta/moi/blob/main/docs/extensions.md). Existing projects can keep their previous pins.
+[Search the public API](https://moi-meta.github.io/moi/v1.1.0/) or browse [the six exports of moi-crypto](https://moi-meta.github.io/moi-registry/?package=moi-crypto%400.3.0). Run `moi api show moi-crypto/unseal` offline to see both signatures, parameter types, failure behavior and examples before installing.
+
+The latest releases of all 24 packages include `moi-editor.json` for VS Code and Zed. Use SDK 1.1 or later and run `moi deps .` in your project. [See how package-defined forms work](https://github.com/moi-meta/moi/blob/main/docs/extensions.md). Existing projects can keep their previous pins.
 
 ## Target support
 
-Café Bazaar billing supports SDK 1.0.1 through 1.0.x. The other versions below support stable SDKs from 0.85.0 up to, but excluding, 1.1.0, plus 1.0.0-rc.1 and 1.0.0-rc.2. The [upgrade guide](https://github.com/moi-meta/moi/blob/main/docs/sdk-upgrades.md) distinguishes resolver rehearsals from released binaries.
+These versions support moi 1.1.0 through 1.x. Older projects can choose an earlier version in the explorer and check the SDK range before upgrading. The [upgrade guide](https://github.com/moi-meta/moi/blob/main/docs/sdk-upgrades.md) distinguishes resolver rehearsals from released binaries.
 
 Sixteen stable packages support Windows x64, Linux x64, Apple silicon, Intel Macs and both Android ABIs. The six purchase and banner adapters target Android. The charts and Markdown previews target Windows and Android. Check the version and SDK constraints when upgrading an existing lock.
 
@@ -18,16 +20,16 @@ On Linux and macOS, use [moi-mpv](https://github.com/moi-meta/moi-mpv) with `moi
 
 ## Android purchases and banners
 
-These packages support arm64-v8a and x86_64. Use SDK 1.0.1 for Café Bazaar billing and SDK 0.85.0 or later for the other adapters. Earlier SDKs can select a compatible version on each package page. Choose the features your app needs. The commands below assume an existing `play`, `bazaar` or `myket` flavor. Each example includes its project settings.
+These packages support arm64-v8a and x86_64. The versions shown here require SDK 1.1. Earlier SDKs can select a compatible version on each package page. Choose the features your app needs. The commands below assume an existing `play`, `bazaar` or `myket` flavor. Each example includes its project settings.
 
 | Install | Example | Capability |
 | --- | --- | --- |
-| `moi add moi-adivery@0.3.0 --flavor myket` | [moi-adivery](https://github.com/moi-meta/moi-adivery/tree/v0.3.0/example) | Standard inline and bottom-docked Adivery banners. Supply separate app and placement IDs. |
-| `moi add moi-cafebazaar-billing@0.1.0 --flavor bazaar` | [moi-cafebazaar-billing](https://github.com/moi-meta/moi-cafebazaar-billing/tree/v0.1.0/example) | One-time Café Bazaar purchases, localized prices and inventory restoration with Poolakey. |
-| `moi add moi-google-ads@0.2.0 --flavor play` | [moi-google-ads](https://github.com/moi-meta/moi-google-ads/tree/v0.2.0/example) | AdMob banners with Google UMP consent and privacy options for moi Android apps. |
-| `moi add moi-google-billing@0.2.0 --flavor play` | [moi-google-billing](https://github.com/moi-meta/moi-google-billing/tree/v0.2.0/example) | One-time Google Play purchases, restoration and explicit acknowledgement for moi Android apps. |
-| `moi add moi-myket-billing@0.2.0 --flavor myket` | [moi-myket-billing](https://github.com/moi-meta/moi-myket-billing/tree/v0.2.0/example) | One-time Myket purchases and inventory restoration for moi Android apps. |
-| `moi add moi-tapsell@0.2.0 --flavor myket` | [moi-tapsell](https://github.com/moi-meta/moi-tapsell/tree/v0.2.0/example) | Tapsell mediation banners for inline and docked placements in moi Android apps. |
+| `moi add moi-adivery@0.4.0 --flavor myket` | [moi-adivery](https://github.com/moi-meta/moi-adivery/tree/v0.4.0/example) | Standard inline and bottom-docked Adivery banners. Supply separate app and placement IDs. |
+| `moi add moi-cafebazaar-billing@0.2.0 --flavor bazaar` | [moi-cafebazaar-billing](https://github.com/moi-meta/moi-cafebazaar-billing/tree/v0.2.0/example) | One-time Café Bazaar purchases, localized prices and inventory restoration with Poolakey. |
+| `moi add moi-google-ads@0.3.0 --flavor play` | [moi-google-ads](https://github.com/moi-meta/moi-google-ads/tree/v0.3.0/example) | AdMob banners with Google UMP consent and privacy options for moi Android apps. |
+| `moi add moi-google-billing@0.3.0 --flavor play` | [moi-google-billing](https://github.com/moi-meta/moi-google-billing/tree/v0.3.0/example) | One-time Google Play purchases, restoration and explicit acknowledgement for moi Android apps. |
+| `moi add moi-myket-billing@0.3.0 --flavor myket` | [moi-myket-billing](https://github.com/moi-meta/moi-myket-billing/tree/v0.3.0/example) | One-time Myket purchases and inventory restoration for moi Android apps. |
+| `moi add moi-tapsell@0.3.0 --flavor myket` | [moi-tapsell](https://github.com/moi-meta/moi-tapsell/tree/v0.3.0/example) | Tapsell mediation banners for inline and docked placements in moi Android apps. |
 
 Review the [Maven locks](https://github.com/moi-meta/moi/blob/v0.60.1/docs/distribution.md#android-dependency-locks) and merged permissions before distribution. Café Bazaar billing requires approval for `com.github.cafebazaar.Poolakey` at `https://jitpack.io`. Myket Billing requires explicit approval for the `ir.myket` group at `https://maven.myket.ir`. Keep the stores in separate flavors. Use sandbox accounts and test placements to validate purchase and ad behavior.
 
@@ -35,24 +37,24 @@ Review the [Maven locks](https://github.com/moi-meta/moi/blob/v0.60.1/docs/distr
 
 | Package | Use | Requires | Example |
 | --- | --- | --- | --- |
-| [moi-icons 0.3.0](https://github.com/moi-meta/moi-icons/tree/v0.3.0) | 32 tintable SVG masks and an animated pulse | Canvas | [Sona](https://github.com/moi-meta/moi/tree/main/examples/sona) |
-| [moi-forms 0.4.0](https://github.com/moi-meta/moi-forms/tree/v0.4.0) | Ordered field validation with `validate-fields`, submission and dirty checks | Scheme | [Daybreak](https://github.com/moi-meta/moi/tree/main/examples/daybreak) |
-| [moi-i18n 0.4.0](https://github.com/moi-meta/moi-i18n/tree/v0.4.0) | Regional fallback, integer plurals, numbers, Gregorian dates and direction | Scheme | [Folio](https://github.com/moi-meta/moi/tree/main/examples/folio) |
-| [moi-charts 0.1.0-preview.3](https://github.com/moi-meta/moi-charts/tree/v0.1.0-preview.3) | Animated bars and lines | Canvas | [Report](https://github.com/moi-meta/moi/blob/main/tests/ecosystem/main.moi) |
-| [moi-markdown 0.1.0-preview.4](https://github.com/moi-meta/moi-markdown/tree/v0.1.0-preview.4) | Headings, paragraphs, lists and fenced code | SDK 0.85.0 | [Report](https://github.com/moi-meta/moi/blob/main/tests/ecosystem/main.moi) |
-| [moi-playback 0.4.0](https://github.com/moi-meta/moi-playback/tree/v0.4.0) | Audio and video control | OS player or decoder | [Sona](https://github.com/moi-meta/moi/tree/main/examples/sona) |
-| [moi-metadata 0.3.0](https://github.com/moi-meta/moi-metadata/tree/v0.3.0) | Media tags and embedded artwork | Metadata plugin | [Sona](https://github.com/moi-meta/moi/tree/main/examples/sona) |
-| [moi-sound 0.2.0](https://github.com/moi-meta/moi-sound/tree/v0.2.0) | Short WAV effects, overlapping voices, stereo panning and fades | SDK 0.85.0, native ABI 2 | [Daybreak](https://github.com/moi-meta/moi/tree/main/examples/daybreak) |
-| [moi-csv 0.2.0](https://github.com/moi-meta/moi-csv/tree/v0.2.0) | Bounded UTF-8 records and spreadsheet export | Scheme, SDK 0.85.0 | [Tally](https://github.com/moi-meta/moi/blob/main/examples/tally/tally/exports.moi) |
-| [moi-datetime 0.2.0](https://github.com/moi-meta/moi-datetime/tree/v0.2.0) | Gregorian and Jalali dates with IANA time zones | Scheme, SDK 0.85.0 | [Tally](https://github.com/moi-meta/moi/blob/main/examples/tally/tally/exports.moi) |
-| [moi-pdf 0.2.0](https://github.com/moi-meta/moi-pdf/tree/v0.2.0) | A4 tables with selectable Persian and English text | Scheme, SDK 0.85.0 | [Tally](https://github.com/moi-meta/moi/blob/main/examples/tally/tally/exports.moi) |
-| [moi-settings 0.2.0](https://github.com/moi-meta/moi-settings/tree/v0.2.0) | Reactive fields and versioned, recoverable preferences | Scheme, SDK 0.85.0 | [Sona](https://github.com/moi-meta/moi/blob/main/examples/sona/sona/settings.moi) |
-| [moi-secure-storage 0.2.0](https://github.com/moi-meta/moi-secure-storage/tree/v0.2.0) | Scoped credentials in OS stores | Native, SDK 0.85.0 | [Store and retrieve](https://github.com/moi-meta/moi-secure-storage/blob/v0.2.0/tests/probe/main.moi) |
-| [moi-crypto 0.2.0](https://github.com/moi-meta/moi-crypto/tree/v0.2.0) | Random bytes, BLAKE2b-256 and authenticated encryption | Native, SDK 0.85.0 | [Interoperability tests](https://github.com/moi-meta/moi-crypto/blob/v0.2.0/tests/probe/main.moi) |
-| [moi-channels 0.2.0](https://github.com/moi-meta/moi-channels/tree/v0.2.0) | Channels, tasks and publish/subscribe | SDK 0.85.0 | [Relay](https://github.com/moi-meta/moi/tree/main/examples/relay) |
-| [moi-mpv 4.0.0](https://github.com/moi-meta/moi-mpv/tree/v4.0.0) | Music, video, audio tracks and subtitles via libmpv 0.41.0 on Windows, Linux, macOS and Android | SDK 0.85.0, native ABI 2 | [Sona](https://github.com/moi-meta/moi/tree/main/examples/sona) |
-| [moi-spectrum 3.0.0](https://github.com/moi-meta/moi-spectrum/tree/v3.0.0) | Convert HSV to packed RGB | SDK 0.85.0, native ABI 2 | [Palette](https://github.com/moi-meta/moi/tree/main/examples/palette) |
-| [moi-swatches 5.0.0](https://github.com/moi-meta/moi-swatches/tree/v5.0.0) | Five-shade ramps and accessible color buttons | SDK 0.85.0, moi-spectrum 3.0.0 | [Palette](https://github.com/moi-meta/moi/tree/main/examples/palette) |
+| [moi-icons 0.4.0](https://github.com/moi-meta/moi-icons/tree/v0.4.0) | 32 tintable SVG masks and an animated pulse | Canvas | [Sona](https://github.com/moi-meta/moi/tree/main/examples/sona) |
+| [moi-forms 0.5.0](https://github.com/moi-meta/moi-forms/tree/v0.5.0) | Ordered field validation with `validate-fields`, submission and dirty checks | Scheme | [Daybreak](https://github.com/moi-meta/moi/tree/main/examples/daybreak) |
+| [moi-i18n 0.5.0](https://github.com/moi-meta/moi-i18n/tree/v0.5.0) | Regional fallback, integer plurals, numbers, Gregorian dates and direction | Scheme | [Folio](https://github.com/moi-meta/moi/tree/main/examples/folio) |
+| [moi-charts 0.1.0-preview.4](https://github.com/moi-meta/moi-charts/tree/v0.1.0-preview.4) | Animated bars and lines | Canvas | [Report](https://github.com/moi-meta/moi/blob/main/tests/ecosystem/main.moi) |
+| [moi-markdown 0.1.0-preview.5](https://github.com/moi-meta/moi-markdown/tree/v0.1.0-preview.5) | Headings, paragraphs, lists and fenced code | SDK 1.1.0 | [Report](https://github.com/moi-meta/moi/blob/main/tests/ecosystem/main.moi) |
+| [moi-playback 0.5.0](https://github.com/moi-meta/moi-playback/tree/v0.5.0) | Audio and video control | OS player or decoder | [Sona](https://github.com/moi-meta/moi/tree/main/examples/sona) |
+| [moi-metadata 0.4.0](https://github.com/moi-meta/moi-metadata/tree/v0.4.0) | Media tags and embedded artwork | Metadata plugin | [Sona](https://github.com/moi-meta/moi/tree/main/examples/sona) |
+| [moi-sound 0.3.0](https://github.com/moi-meta/moi-sound/tree/v0.3.0) | Short WAV effects, overlapping voices, stereo panning and fades | SDK 1.1.0, native ABI 2 | [Daybreak](https://github.com/moi-meta/moi/tree/main/examples/daybreak) |
+| [moi-csv 0.3.0](https://github.com/moi-meta/moi-csv/tree/v0.3.0) | Bounded UTF-8 records and spreadsheet export | Scheme, SDK 1.1.0 | [Tally](https://github.com/moi-meta/moi/blob/main/examples/tally/tally/exports.moi) |
+| [moi-datetime 0.3.0](https://github.com/moi-meta/moi-datetime/tree/v0.3.0) | Gregorian and Jalali dates with IANA time zones | Scheme, SDK 1.1.0 | [Tally](https://github.com/moi-meta/moi/blob/main/examples/tally/tally/exports.moi) |
+| [moi-pdf 0.3.0](https://github.com/moi-meta/moi-pdf/tree/v0.3.0) | A4 tables with selectable Persian and English text | Scheme, SDK 1.1.0 | [Tally](https://github.com/moi-meta/moi/blob/main/examples/tally/tally/exports.moi) |
+| [moi-settings 0.3.0](https://github.com/moi-meta/moi-settings/tree/v0.3.0) | Reactive fields and versioned, recoverable preferences | Scheme, SDK 1.1.0 | [Sona](https://github.com/moi-meta/moi/blob/main/examples/sona/sona/settings.moi) |
+| [moi-secure-storage 0.3.0](https://github.com/moi-meta/moi-secure-storage/tree/v0.3.0) | Scoped credentials in OS stores | Native, SDK 1.1.0 | [Store and retrieve](https://github.com/moi-meta/moi-secure-storage/blob/v0.3.0/tests/probe/main.moi) |
+| [moi-crypto 0.3.0](https://github.com/moi-meta/moi-crypto/tree/v0.3.0) | Random bytes, BLAKE2b-256 and authenticated encryption | Native, SDK 1.1.0 | [Interoperability tests](https://github.com/moi-meta/moi-crypto/blob/v0.3.0/tests/probe/main.moi) |
+| [moi-channels 0.3.0](https://github.com/moi-meta/moi-channels/tree/v0.3.0) | Channels, tasks and publish/subscribe | SDK 1.1.0 | [Relay](https://github.com/moi-meta/moi/tree/main/examples/relay) |
+| [moi-mpv 5.0.0](https://github.com/moi-meta/moi-mpv/tree/v5.0.0) | Music, video, audio tracks and subtitles via libmpv 0.41.0 on Windows, Linux, macOS and Android | SDK 1.1.0, native ABI 2 | [Sona](https://github.com/moi-meta/moi/tree/main/examples/sona) |
+| [moi-spectrum 4.0.0](https://github.com/moi-meta/moi-spectrum/tree/v4.0.0) | Convert HSV to packed RGB | SDK 1.1.0, native ABI 2 | [Palette](https://github.com/moi-meta/moi/tree/main/examples/palette) |
+| [moi-swatches 6.0.0](https://github.com/moi-meta/moi-swatches/tree/v6.0.0) | Five-shade ramps and accessible color buttons | SDK 1.1.0, moi-spectrum 4.0.0 | [Palette](https://github.com/moi-meta/moi/tree/main/examples/palette) |
 
 ## Use a package
 
@@ -61,7 +63,7 @@ Start in a project directory. The example uses the SDK's default catalog.
 ```sh
 moi search color
 moi info moi-swatches
-moi add moi-swatches@5.0.0
+moi add moi-swatches@6.0.0
 moi deps . --target windows
 ```
 
@@ -78,7 +80,7 @@ Packages download on demand from GitHub Releases. A fresh SDK installation and d
 ```sh
 moi add moi-icons
 moi test .
-moi add moi-charts@0.1.0-preview.3
+moi add moi-charts@0.1.0-preview.4
 moi search --registry https://moi-meta.github.io/moi-registry/registry-v2.json
 ```
 
@@ -97,7 +99,7 @@ Set `MOI_REGISTRY` to the same URL for new releases between SDK versions. Builds
 
 Starting with moi 0.61.0, use the built-in [testing toolkit](https://github.com/moi-meta/moi/blob/main/docs/testing.md#testing-an-app). For old media and color pins, [migrate to the current names](https://github.com/moi-meta/moi/blob/main/docs/libraries.md#migrating-media-projects). Historical releases remain on GitHub.
 
-Read the terms for [moi-mpv](https://github.com/moi-meta/moi-mpv/blob/v4.0.0/LICENSE), [moi-spectrum](https://github.com/moi-meta/moi-spectrum/blob/v3.0.0/LICENSE) and [moi-swatches](https://github.com/moi-meta/moi-swatches/blob/v5.0.0/LICENSE). Media builds also carry third-party notices and terms. A registry listing makes no grant of rights.
+Read the terms for [moi-mpv](https://github.com/moi-meta/moi-mpv/blob/v5.0.0/LICENSE), [moi-spectrum](https://github.com/moi-meta/moi-spectrum/blob/v4.0.0/LICENSE) and [moi-swatches](https://github.com/moi-meta/moi-swatches/blob/v6.0.0/LICENSE). Media builds also carry third-party notices and terms. A registry listing makes no grant of rights.
 
 See [Authoring](https://github.com/moi-meta/moi/blob/main/docs/plugins.md) and [Contributing and running a registry](CONTRIBUTING.md).
 

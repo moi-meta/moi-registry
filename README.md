@@ -6,9 +6,11 @@ Choose from 24 packages for CSV, dates, PDF reports, data protection, preference
 
 The explorer shows each package once and prefers the newest matching stable release. Open [moi-forms](https://moi-meta.github.io/moi-registry/?package=moi-forms) to browse all its versions, or link directly to [moi-forms 0.1.0](https://moi-meta.github.io/moi-registry/?package=moi-forms%400.1.0). Each version has its own install command, documentation, targets, SDK range, dependency pins and checksum. Returning to the results keeps your search and filters.
 
-Install [billing and banner providers](PACKAGES.md#android-purchases-and-banners) individually. Use SDK 1.0.1 for Café Bazaar billing and SDK 0.85.0 or later for the other adapters. Earlier SDKs can select a compatible version on each package page. Each package includes a sample project with the required flavor settings.
+Install [billing and banner providers](PACKAGES.md#android-purchases-and-banners) individually. The versions shown here require SDK 1.1. Earlier SDKs can select a compatible version on each package page. Each package includes a sample project with the required flavor settings.
 
-The latest releases of all 24 packages include `moi-editor.json` for VS Code and Zed. Use SDK 0.85.0 or a supported 1.0 release, then run `moi deps .` in your project. [See how package-defined forms work](https://github.com/moi-meta/moi/blob/main/docs/extensions.md). Existing projects can keep their previous pins.
+[Search the public API](https://moi-meta.github.io/moi/v1.1.0/) or browse [the six exports of moi-crypto](https://moi-meta.github.io/moi-registry/?package=moi-crypto%400.3.0). Run `moi api show moi-crypto/unseal` offline to see both signatures, parameter types, failure behavior and examples before installing.
+
+The latest releases of all 24 packages include `moi-editor.json` for VS Code and Zed. Use SDK 1.1 or later and run `moi deps .` in your project. [See how package-defined forms work](https://github.com/moi-meta/moi/blob/main/docs/extensions.md). Existing projects can keep their previous pins.
 
 ## Install from a project
 
@@ -17,7 +19,7 @@ The [SDK](https://github.com/moi-meta/moi#installation) ships a snapshot of the 
 ```sh
 moi search sound
 moi info moi-sound
-moi add moi-sound@0.2.0
+moi add moi-sound@0.3.0
 moi deps
 ```
 
@@ -29,7 +31,7 @@ GitHub Pages serves [docs](docs/) directly. Search runs in the browser. The inde
 
 ```sh
 moi search --registry https://moi-meta.github.io/moi-registry/registry-v2.json
-moi add moi-forms@0.4.0 --registry https://moi-meta.github.io/moi-registry/registry-v2.json
+moi add moi-forms@0.5.0 --registry https://moi-meta.github.io/moi-registry/registry-v2.json
 ```
 
 SDK 0.85.0 reads the v2 catalog. The [frozen v1 index](docs/registry-v1.json) remains available for earlier clients. Each package declares its own minimum SDK. Use the bundled index on earlier SDKs. The directory uses `moi-spectrum`, `moi-swatches` and `moi-mpv` for new projects. The [testing toolkit](https://github.com/moi-meta/moi/blob/main/docs/testing.md#testing-an-app) ships with SDK 0.61.0.
@@ -43,6 +45,6 @@ SDK 0.85.0 reads the v2 catalog. The [frozen v1 index](docs/registry-v1.json) re
 
 ## Verify the site
 
-Run the validator from each pinned SDK checkout (0.85.0 and 1.0.1). Each run checks the releases compatible with its SDK. Every entry must be covered by at least one job. From an adjacent moi checkout, run `./moi help` to bootstrap Chez, then `scheme --libdirs scheme --script ../moi-registry/tests/validate.ss` with the SDK’s Chez executable. Set `BASE` to the previous registry commit for the immutable pin check. See [the workflow](.github/workflows/check.yml) for the exact Linux commands. CI checks the JSON, compatibility, manifest identities, dependency graph, archive digests and previous pins without executing submitted libraries.
+Run the validator from each pinned SDK checkout (0.85.0, 1.0.1 and 1.1.0). Each run checks the releases compatible with its SDK. Every entry must be covered by at least one job. From an adjacent moi checkout, run `./moi help` to bootstrap Chez, then `scheme --libdirs scheme --script ../moi-registry/tests/validate.ss` with the SDK’s Chez executable. Set `BASE` to the previous registry commit for the immutable pin check. See [the workflow](.github/workflows/check.yml) for the exact Linux commands. CI checks the JSON, compatibility, manifest identities, dependency graph, archive digests and previous pins without executing submitted libraries.
 
 To test the responsive catalog locally, install Node, playwright-core and axe-core for development. Set `CHROME_PATH` to a Chromium executable, then run `node tests/site.cjs`. Pass the public site URL as an optional argument to verify a deployment. The published site needs no dependencies or build step.

@@ -13,6 +13,17 @@ All native plugins must use [ABI 2](https://github.com/moi-meta/moi/blob/main/do
 
 ## Document the release
 
+For moi 1.1 and later, use [editor metadata schema 2](https://github.com/moi-meta/moi/blob/v1.1.0/docs/extensions.md#public-reference-metadata-in-moi-11) to document every export. Include call shapes, parameter types, defaults, errors, examples and any lifecycle requirements. The SDK reads the source as data during publication. It rejects missing and stale guides.
+
+After adding a verified archive to the index, run these commands from a sibling SDK checkout. Review the generated file before copying it to `docs/reference.json` in this repository. Leave the file generated. The explorer checks the package name, version and SHA-256 before showing any entries.
+
+```sh
+./moi tools reference --source ../moi-registry/docs/registry-v2.json --output build/registry-review
+git diff --no-index ../moi-registry/docs/reference.json build/registry-review/packages.json
+```
+
+Test a direct link such as [moi-crypto 0.3.0](https://moi-meta.github.io/moi-registry/?package=moi-crypto%400.3.0) and its previous version. The versioned README stays available when public API data has yet to reach Pages.
+
 Include the exact `moi add` command, a short `.moi` import and a working example in the package README. Check that the release link, SDK range, target list and license agree with the tagged manifest. A package that uses only Scheme can still depend on a host feature. Verify each listed target, including both Mac architectures or Android ABIs when you advertise both.
 
 Update the [directory](PACKAGES.md) with the current name and target support. Keep old archive URLs and hashes intact during a rename. Point new users at the new name and show existing users which imports and pins change.

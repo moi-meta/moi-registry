@@ -5,7 +5,7 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 20
     strategy:
       matrix:
         include:
@@ -13,6 +13,8 @@ jobs:
             revision: 87f04a1fb06d4f02a8aad721317765c1a97ec68d
           - version: '1.0.1'
             revision: d679fc5130a0f06ab71b06c2f70513ac5205f45a
+          - version: '1.1.0'
+            revision: 8c583f3ec181a4d0f88b8d873a5cc2b0bf981721
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -36,3 +38,9 @@ jobs:
         run: |
           export SCHEMEHEAPDIRS="$HOME/.moi/sdk/csv10.4.1/ta6le/boot/ta6le"
           "$HOME/.moi/sdk/csv10.4.1/ta6le/bin/ta6le/scheme" --libdirs scheme --script ../tests/validate.ss
+      - name: Reproduce the public API from verified archives
+        if: matrix.version == '1.1.0'
+        working-directory: sdk
+        run: |
+          ./moi tools reference --source ../docs/registry-v2.json --output build/registry-review
+          cmp build/registry-review/packages.json ../docs/reference.json

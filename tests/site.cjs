@@ -67,13 +67,13 @@ async function check(browser, url) {
   assert.equal(await cards.count(),0);
   assert.equal(await command.innerText(),
     'moi add moi-forms@'+testVersion+' --registry https://moi-meta.github.io/moi-registry/registry-v2.json');
-  assert.match(await page.getAttribute('#source','href'), /^https:\/\/github\.com\/moi-meta\/moi-forms\//);
+  assert.match(await page.getAttribute('#source','href'), /^https:\/\/github\.com\/moi-meta\/moi-forms(?:\/|$)/);
   await page.click('#copy');
   await page.waitForSelector('#feedback:not(:empty)');
   assert.equal(await page.evaluate(() => navigator.clipboard.readText()),await command.innerText());
   await page.reload();
   await active.waitFor();
-  assert((await page.locator('#details').innerText()).includes('1.0.0-rc.1, 1.0.0-rc.2'));
+  assert((await page.locator('#details').innerText()).includes('≥ 1.1.0 and < 2.0.0'));
   assert((await page.title()).includes('moi-forms v'+testVersion));
   await page.click('#back');
   await cards.first().waitFor();
@@ -117,13 +117,34 @@ async function check(browser, url) {
   await page.click('dd a');
   await active.waitFor();
   assert.match(await page.title(),/moi-spectrum v2\.2\.0/);
+  await page.goto(url+'?package=moi-crypto');
+  await page.locator('#api summary').filter({hasText:'moi-crypto/unseal'}).click();
+  assert.equal(await page.locator('#api details').count(),6);
+  const opened = page.locator('#api details[open]');
+  assert.match(await opened.innerText(),/default empty bytevector/);
+  assert.match(await opened.innerText(),/moi-crypto\/unseal key envelope context/);
+  assert.match(await opened.locator('a').getAttribute('href'),/#moi-crypto@0\.3\.0\/unseal$/);
+  await layouts(page, 'reference');
+  await page.getByRole('link',{name:'v0.2.0',exact:true}).click();
+  await page.locator('#reference').waitFor();
+  assert.match(await page.getAttribute('#reference','href'),/#moi-crypto@0\.2\.0$/);
+  assert((await page.locator('#details').innerText()).includes('1.0.0-rc.1, 1.0.0-rc.2'));
   if (!process.argv[2]) {
+    await page.route('**/reference.json',r => r.fulfill({json:[{name:'moi-crypto',version:'0.3.0',
+      sha256:'stale',entries:[{name:'invalid',symbol:'bad',module:'moi-crypto'}]}]}));
+    await page.goto(url+'?package=moi-crypto');
+    await page.waitForSelector('#api p');
+    assert.equal(await page.locator('#reference').isVisible(),false);
+    assert((await command.innerText()).startsWith('moi add moi-crypto@0.3.0 '));
+    await page.unroute('**/reference.json');
     // Every existing pin must still be addressable.
     for (const pkg of packages) {
       const pin = pkg.name+'@'+pkg.version;
       await page.goto(url+'?package='+encodeURIComponent(pin));
       await active.waitFor();
       assert.equal(await page.textContent('#digest'),pkg.sha256,pin);
+      await page.waitForSelector('#api summary');
+      assert((await page.getAttribute('#reference','href')).endsWith('#'+pin),pin);
       assert.equal(await page.getAttribute('#docs','href'),pkg.documentation,pin);
       assert((await command.innerText()).startsWith('moi add '+pin+' '),pin);
       assert.equal(await page.locator('#versions a').count(),packages.filter(p => p.name===pkg.name).length);
