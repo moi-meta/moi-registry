@@ -8,13 +8,13 @@ The explorer shows each package once and prefers the newest matching stable rele
 
 Install [billing and banner providers](PACKAGES.md#android-purchases-and-banners) individually. These versions require SDK 2.0.0-beta.1, 2.0.0-rc.1 or stable 2.x. Earlier SDKs can select a compatible version on each package page. Each package includes a sample project with the required flavor settings.
 
-[Search the public API](https://moi-meta.github.io/moi/v2.0.0-rc.1/) or browse [the six exports of moi-crypto](https://moi-meta.github.io/moi-registry/?package=moi-crypto%400.4.0). Run `moi api show moi-crypto/unseal` offline to see both signatures, parameter types, failure behavior and examples before installing.
+[Search the public API](https://moi-meta.github.io/moi/v2.0.0/) or browse [the six exports of moi-crypto](https://moi-meta.github.io/moi-registry/?package=moi-crypto%400.4.0). Run `moi api show moi-crypto/unseal` offline to see both signatures, parameter types, failure behavior and examples before installing.
 
-The latest releases of all 24 packages include `moi-editor.json` for VS Code and Zed. Use SDK 1.1 or later and run `moi deps .` in your project. [See how package-defined forms work](https://github.com/moi-meta/moi/blob/main/docs/extensions.md). Existing projects can keep their previous pins.
+The latest releases of all 24 packages include `moi-editor.json` for VS Code and Zed. Use SDK 2.0.0 and run `moi deps .` in your project. [See how package-defined forms work](https://github.com/moi-meta/moi/blob/main/docs/extensions.md). Existing projects can keep their previous pins.
 
 ## Install from a project
 
-The [SDK](https://github.com/moi-meta/moi#installation) ships a snapshot of the index. Use the explicit versions below with SDK 2.0.0-rc.1. For SDK 1.1.0, follow **For SDK 1.1** on the package page or omit the version for stable packages. The resolver selects a compatible release.
+The [SDK](https://github.com/moi-meta/moi#installation) ships a snapshot of the index. Use the explicit versions below with SDK 2.0.0. For SDK 1.1.0, follow **For SDK 1.1** on the package page or omit the version for stable packages. The resolver selects a compatible release.
 
 ```sh
 moi search sound
@@ -45,6 +45,6 @@ SDK 0.85.0 through 1.1.0 read the [previous schema 2 index](docs/registry-v2.jso
 
 ## Verify the site
 
-Run the validator from each pinned SDK checkout (0.85.0, 1.0.1, 1.1.0, 2.0.0-beta.1 and 2.0.0-rc.1). Each run checks the releases compatible with its SDK. Every entry must be covered by at least one job. From an adjacent moi checkout, run `./moi help` to bootstrap Chez, then `scheme --libdirs scheme --script ../moi-registry/tests/validate.ss` with the SDK’s Chez executable. Set `BASE` to the previous registry commit for the immutable pin check. See [the workflow](.github/workflows/check.yml) for the exact Linux commands. CI checks the JSON, compatibility, manifest identities, dependency graph, archive digests and previous pins without executing submitted libraries.
+Run the validator from each pinned SDK checkout (0.85.0, 1.0.1, 1.1.0, 2.0.0-beta.1, 2.0.0-rc.1 and 2.0.0). Each run checks the releases compatible with its SDK. Every entry must be covered by at least one job. From an adjacent moi checkout, run `./moi help` to bootstrap Chez, then `scheme --libdirs scheme --script ../moi-registry/tests/validate.ss` with the SDK’s Chez executable. Set `BASE` to the previous registry commit for the immutable pin check. See [the workflow](.github/workflows/check.yml) for the exact Linux commands. CI checks the JSON, compatibility, manifest identities, dependency graph, archive digests and previous pins without executing submitted libraries.
 
 To test the responsive catalog locally, install Node, playwright-core and axe-core for development. Set `CHROME_PATH` to a Chromium executable, then run `node tests/site.cjs`. Pass the public site URL as an optional argument to verify a deployment. The published site needs no dependencies or build step.
