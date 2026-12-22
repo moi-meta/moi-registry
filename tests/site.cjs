@@ -134,7 +134,7 @@ async function check(browser, url) {
   const opened = page.locator('#api details[open]');
   assert.match(await opened.innerText(),/default empty bytevector/);
   assert.match(await opened.innerText(),/moi-crypto\/unseal key envelope context/);
-  assert.match(await opened.locator('a').getAttribute('href'),/v2\.0\.0-beta\.1\/#moi-crypto@0\.4\.0\/unseal$/);
+  assert.match(await opened.locator('a').getAttribute('href'),/v2\.0\.0-rc\.1\/#moi-crypto@0\.4\.0\/unseal$/);
   await layouts(page, 'reference');
   await page.getByRole('link',{name:'v0.2.0',exact:true}).click();
   await page.locator('#reference').waitFor();
@@ -155,7 +155,8 @@ async function check(browser, url) {
       await active.waitFor();
       assert.equal(await page.textContent('#digest'),pkg.sha256,pin);
       await page.waitForSelector('#api summary');
-      assert((await page.getAttribute('#reference','href')).endsWith('#'+pin),pin);
+      const sdk = pkg.sdk.min.startsWith('2.') ? '2.0.0-rc.1' : '1.1.0';
+      assert.equal(await page.getAttribute('#reference','href'), 'https://moi-meta.github.io/moi/v'+sdk+'/#'+pin);
       assert.equal(await page.getAttribute('#docs','href'),pkg.documentation,pin);
       assert((await command.innerText()).startsWith('moi add '+pin+' '),pin);
       const index = pkg.sdk.min.startsWith('2.') ? 'registry-sdk2.json' : 'registry-v2.json';

@@ -6,13 +6,13 @@ The [SDK 2 catalog](docs/registry-sdk2.json) includes earlier pins. Use [the fro
 
 If you set `MOI_REGISTRY` or pass `--registry`, use `https://moi-meta.github.io/moi-registry/registry-sdk2.json` for the public catalog. Existing projects keep working with their original download URLs and checksums. GitHub redirects the six original package downloads to `moi-meta`.
 
-[Search the public API](https://moi-meta.github.io/moi/v2.0.0-beta.1/) or browse [the six exports of moi-crypto](https://moi-meta.github.io/moi-registry/?package=moi-crypto%400.4.0). Run `moi api show moi-crypto/unseal` offline to see both signatures, parameter types, failure behavior and examples before installing.
+[Search the public API](https://moi-meta.github.io/moi/v2.0.0-rc.1/) or browse [the six exports of moi-crypto](https://moi-meta.github.io/moi-registry/?package=moi-crypto%400.4.0). Run `moi api show moi-crypto/unseal` offline to see both signatures, parameter types, failure behavior and examples before installing.
 
 The latest releases of all 24 packages include `moi-editor.json` for VS Code and Zed. Use SDK 1.1 or later and run `moi deps .` in your project. [See how package-defined forms work](https://github.com/moi-meta/moi/blob/main/docs/extensions.md). Existing projects can keep their previous pins.
 
 ## Target support
 
-These versions support moi 2.0.0-beta.1, the named RC1 for release validation and stable 2.x. Select **For SDK 1.1** on a package page to find the previous pin. Older projects can choose an earlier version in the explorer and check the SDK range before upgrading. The [upgrade guide](https://github.com/moi-meta/moi/blob/main/docs/sdk-upgrades.md) distinguishes resolver rehearsals from released binaries.
+These versions support moi 2.0.0-beta.1, 2.0.0-rc.1 and stable 2.x. Select **For SDK 1.1** on a package page to find the previous pin. Older projects can choose an earlier version in the explorer and check the SDK range before upgrading. The [upgrade guide](https://github.com/moi-meta/moi/blob/main/docs/sdk-upgrades.md) distinguishes resolver rehearsals from released binaries.
 
 Sixteen stable packages support Windows x64, Linux x64, Apple silicon, Intel Macs and both Android ABIs. The six purchase and banner adapters target Android. The charts and Markdown previews target Windows and Android. Check the version and SDK constraints when upgrading an existing lock.
 
@@ -20,7 +20,7 @@ On Linux and macOS, use [moi-mpv](https://github.com/moi-meta/moi-mpv) with `moi
 
 ## Android purchases and banners
 
-These packages support arm64-v8a and x86_64. These versions require SDK 2.0.0-beta.1 or stable 2.x. Earlier SDKs can select a compatible version on each package page. Choose the features your app needs. The commands below assume an existing `play`, `bazaar` or `myket` flavor. Each example includes its project settings.
+These packages support arm64-v8a and x86_64. These versions require SDK 2.0.0-beta.1, 2.0.0-rc.1 or stable 2.x. Earlier SDKs can select a compatible version on each package page. Choose the features your app needs. The commands below assume an existing `play`, `bazaar` or `myket` flavor. Each example includes its project settings.
 
 | Install | Example | Capability |
 | --- | --- | --- |
