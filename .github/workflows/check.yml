@@ -16,7 +16,7 @@ jobs:
           - version: '1.1.0'
             revision: 8c583f3ec181a4d0f88b8d873a5cc2b0bf981721
           - version: '2.0.0-rc.1'
-            revision: 1b2311faafb0d4d930e53d0e5e349c7cd90d07be
+            revision: 7233ed6c3bf41c3112145b9a00c0696bbaac8685
           - version: '2.0.0-beta.1'
             revision: 114f3765449e5834d17bdaea48141f1827a15ce2
     steps:
