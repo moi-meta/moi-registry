@@ -161,7 +161,8 @@ async function showReference(pkg) {
     if (!response.ok) throw Error();
     const record = (await response.json()).find(p => key(p) === key(pkg) && p.sha256 === pkg.sha256);
     if (!record?.entries.length) throw Error();
-    const root = 'https://moi-meta.github.io/moi/v1.1.0/#' + key(pkg);
+    const sdk = pkg.sdk.min.startsWith('2.') ? '2.0.0-beta.1' : '1.1.0';
+    const root = 'https://moi-meta.github.io/moi/v' + sdk + '/#' + key(pkg);
     const rows = document.createDocumentFragment();
     for (const entry of record.entries) {
       const row = el('details', '');
@@ -212,15 +213,21 @@ function showPackage(id) {
     if (release === releases[0]) a.append(el('span',preview(release) ? 'Latest preview' : 'Latest'));
     byId('versions').append(a);
   }
-  byId('category').textContent = preview(pkg) ? 'Preview release' : 'Stable release';
+  byId('category').textContent = (preview(pkg) ? 'Preview release' : 'Stable release') +
+    ' · SDK ' + pkg.sdk.min + ' to < ' + pkg.sdk.before;
+  const previous = releases.find(p => p.sdk.min === '1.1.0');
+  if (pkg.sdk.min.startsWith('2.') && previous) {
+    byId('category').append(' · ', link('For SDK 1.1', key(previous)));
+  }
   detail.querySelector('.identity').prepend(icon(pkg.name));
   byId('package').replaceChildren(pkg.name, el('small', 'v' + pkg.version));
   byId('summary').textContent = pkg.summary;
   byId('source').href = pkg.repository;
   byId('docs').href = pkg.documentation;
+  const index = pkg.sdk.min.startsWith('2.') ? 'registry-sdk2.json' : 'registry-v2.json';
   const option = flavors.has(name) ? ' --flavor ' + flavors.get(name) : '';
   byId('command').textContent = 'moi add ' + key(pkg) + option +
-    ' --registry https://moi-meta.github.io/moi-registry/registry-v2.json';
+    ' --registry https://moi-meta.github.io/moi-registry/' + index;
   byId('snippet').textContent = examples.get(name) || '(import ' + name + ')';
   byId('digest').textContent = pkg.sha256;
   const dependencies = el('dd', '');
@@ -239,7 +246,7 @@ function showPackage(id) {
 }
 async function load() {
   try {
-    const response = await fetch('registry-v2.json');
+    const response = await fetch('registry-sdk2.json');
     if (!response.ok) throw Error();
     const data = await response.json();
     if (data.schema !== 2 || !data.packages.every(p =>

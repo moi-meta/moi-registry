@@ -1,25 +1,25 @@
 # moi package registry
 
-[Browse the catalog](https://moi-meta.github.io/moi-registry/) · [Registry JSON](docs/registry-v2.json) · [Package guide](PACKAGES.md) · [SDK](https://github.com/moi-meta/moi)
+[Browse the catalog](https://moi-meta.github.io/moi-registry/) · [Registry JSON](docs/registry-sdk2.json) · [Package guide](PACKAGES.md) · [SDK](https://github.com/moi-meta/moi)
 
 Choose from 24 packages for CSV, dates, PDF reports, data protection, preferences, UI, localization, concurrency, media, advertising and purchases. [The directory](PACKAGES.md) lists working examples and supported targets. Sixteen stable packages cover all six targets. Six Android packages support both Android ABIs, and the two previews target Windows and Android.
 
 The explorer shows each package once and prefers the newest matching stable release. Open [moi-forms](https://moi-meta.github.io/moi-registry/?package=moi-forms) to browse all its versions, or link directly to [moi-forms 0.1.0](https://moi-meta.github.io/moi-registry/?package=moi-forms%400.1.0). Each version has its own install command, documentation, targets, SDK range, dependency pins and checksum. Returning to the results keeps your search and filters.
 
-Install [billing and banner providers](PACKAGES.md#android-purchases-and-banners) individually. The versions shown here require SDK 1.1. Earlier SDKs can select a compatible version on each package page. Each package includes a sample project with the required flavor settings.
+Install [billing and banner providers](PACKAGES.md#android-purchases-and-banners) individually. These versions require SDK 2.0.0-beta.1 or stable 2.x. Earlier SDKs can select a compatible version on each package page. Each package includes a sample project with the required flavor settings.
 
-[Search the public API](https://moi-meta.github.io/moi/v1.1.0/) or browse [the six exports of moi-crypto](https://moi-meta.github.io/moi-registry/?package=moi-crypto%400.3.0). Run `moi api show moi-crypto/unseal` offline to see both signatures, parameter types, failure behavior and examples before installing.
+[Search the public API](https://moi-meta.github.io/moi/v2.0.0-beta.1/) or browse [the six exports of moi-crypto](https://moi-meta.github.io/moi-registry/?package=moi-crypto%400.4.0). Run `moi api show moi-crypto/unseal` offline to see both signatures, parameter types, failure behavior and examples before installing.
 
 The latest releases of all 24 packages include `moi-editor.json` for VS Code and Zed. Use SDK 1.1 or later and run `moi deps .` in your project. [See how package-defined forms work](https://github.com/moi-meta/moi/blob/main/docs/extensions.md). Existing projects can keep their previous pins.
 
 ## Install from a project
 
-The [SDK](https://github.com/moi-meta/moi#installation) ships a snapshot of the index. From a directory with `moi.json`, try the following.
+The [SDK](https://github.com/moi-meta/moi#installation) ships a snapshot of the index. Use the explicit versions below with SDK 2.0.0-beta.1. For SDK 1.1.0, follow **For SDK 1.1** on the package page or omit the version for stable packages. The resolver selects a compatible release.
 
 ```sh
 moi search sound
 moi info moi-sound
-moi add moi-sound@0.3.0
+moi add moi-sound@0.4.0
 moi deps
 ```
 
@@ -30,21 +30,21 @@ Import `moi-sound:sound` to play a [short effect](https://github.com/moi-meta/mo
 GitHub Pages serves [docs](docs/) directly. Search runs in the browser. The index contains metadata and exact digests. Authors keep the archives on their own GitHub Releases or HTTPS hosts. Choose the online index for a specific command with `--registry` or set `MOI_REGISTRY` for the session.
 
 ```sh
-moi search --registry https://moi-meta.github.io/moi-registry/registry-v2.json
-moi add moi-forms@0.5.0 --registry https://moi-meta.github.io/moi-registry/registry-v2.json
+moi search --registry https://moi-meta.github.io/moi-registry/registry-sdk2.json
+moi add moi-forms@0.6.0 --registry https://moi-meta.github.io/moi-registry/registry-sdk2.json
 ```
 
-SDK 0.85.0 reads the v2 catalog. The [frozen v1 index](docs/registry-v1.json) remains available for earlier clients. Each package declares its own minimum SDK. Use the bundled index on earlier SDKs. The directory uses `moi-spectrum`, `moi-swatches` and `moi-mpv` for new projects. The [testing toolkit](https://github.com/moi-meta/moi/blob/main/docs/testing.md#testing-an-app) ships with SDK 0.61.0.
+SDK 0.85.0 through 1.1.0 read the [previous schema 2 index](docs/registry-v2.json). The SDK 2 index also uses schema 2 and supports prerelease minimums combined with named candidates. The [frozen v1 index](docs/registry-v1.json) remains available for earlier clients. Each package declares its own minimum SDK. Use the bundled index on earlier SDKs. The directory uses `moi-spectrum`, `moi-swatches` and `moi-mpv` for new projects. The [testing toolkit](https://github.com/moi-meta/moi/blob/main/docs/testing.md#testing-an-app) ships with SDK 0.61.0.
 
 ## Contribute
 
 1. [Create and test a package](https://github.com/moi-meta/moi/blob/main/docs/plugins.md). Give your library its own namespace, documentation, examples, tested targets and license.
 2. Run `moi publish my-package --output out`. Upload the exact versioned ZIP and its checksum to your release. Share the signed checksum through a trusted channel.
-3. Append an entry to [the index](docs/registry-v2.json) in a pull request. Follow the [schema](CONTRIBUTING.md). Use a versioned HTTPS ZIP and its SHA-256. Keep every published pin immutable.
+3. Append an entry to [the index](docs/registry-sdk2.json) in a pull request. Follow the [schema](CONTRIBUTING.md). Use a versioned HTTPS ZIP and its SHA-256. Keep every published pin immutable.
 4. Include evidence for each target, transitive dependency, native binary and permission. Reviewers check source, notices and behavior before merging. Listing a package does not confer trust. You can also publish and install independently.
 
 ## Verify the site
 
-Run the validator from each pinned SDK checkout (0.85.0, 1.0.1 and 1.1.0). Each run checks the releases compatible with its SDK. Every entry must be covered by at least one job. From an adjacent moi checkout, run `./moi help` to bootstrap Chez, then `scheme --libdirs scheme --script ../moi-registry/tests/validate.ss` with the SDK’s Chez executable. Set `BASE` to the previous registry commit for the immutable pin check. See [the workflow](.github/workflows/check.yml) for the exact Linux commands. CI checks the JSON, compatibility, manifest identities, dependency graph, archive digests and previous pins without executing submitted libraries.
+Run the validator from each pinned SDK checkout (0.85.0, 1.0.1, 1.1.0 and 2.0.0-beta.1). Each run checks the releases compatible with its SDK. Every entry must be covered by at least one job. From an adjacent moi checkout, run `./moi help` to bootstrap Chez, then `scheme --libdirs scheme --script ../moi-registry/tests/validate.ss` with the SDK’s Chez executable. Set `BASE` to the previous registry commit for the immutable pin check. See [the workflow](.github/workflows/check.yml) for the exact Linux commands. CI checks the JSON, compatibility, manifest identities, dependency graph, archive digests and previous pins without executing submitted libraries.
 
 To test the responsive catalog locally, install Node, playwright-core and axe-core for development. Set `CHROME_PATH` to a Chromium executable, then run `node tests/site.cjs`. Pass the public site URL as an optional argument to verify a deployment. The published site needs no dependencies or build step.

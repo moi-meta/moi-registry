@@ -4,7 +4,7 @@ An author can [publish a package](https://github.com/moi-meta/moi/blob/main/docs
 
 ## Submit a package
 
-All native plugins must use [ABI 2](https://github.com/moi-meta/moi/blob/main/docs/plugins.md#native-interface). The SDK 0.73.0 transition retired seven Spectrum and Swatches releases that require plugin ABI 1. Their original URLs and hashes remain in the [0.72.0 catalog](https://github.com/moi-meta/moi/blob/v0.72.0/registry/registry-v2.json).
+All native plugins must use [ABI 2](https://github.com/moi-meta/moi/blob/main/docs/plugins.md#native-interface). The SDK 0.73.0 transition retired seven Spectrum and Swatches releases that require plugin ABI 1. Their original URLs and hashes remain in the [0.72.0 catalog](https://github.com/moi-meta/moi/blob/v0.72.0/registry/registry-v1.json).
 
 1. Choose an unused namespace. Include the manifest, README, license and trusted source. For [package-defined forms](https://github.com/moi-meta/moi/blob/main/docs/extensions.md), add `moi-editor.json` and require SDK 0.71.0 or later. Specify exact versions for requirements. Document the imports, available targets, SDK range, lifecycle, permission use and third-party terms.
 2. Run `moi publish my-package --output out` and test the resulting ZIP in a fresh project on every advertised target. Check the digest in the sidecar. Upload the archive to a versioned HTTPS URL. Keep an existing release immutable.
@@ -18,21 +18,21 @@ For moi 1.1 and later, use [editor metadata schema 2](https://github.com/moi-met
 After adding a verified archive to the index, run these commands from a sibling SDK checkout. Review the generated file before copying it to `docs/reference.json` in this repository. Leave the file generated. The explorer checks the package name, version and SHA-256 before showing any entries.
 
 ```sh
-./moi tools reference --source ../moi-registry/docs/registry-v2.json --output build/registry-review
+./moi tools reference --source ../moi-registry/docs/registry-sdk2.json --output build/registry-review
 git diff --no-index ../moi-registry/docs/reference.json build/registry-review/packages.json
 ```
 
-Test a direct link such as [moi-crypto 0.3.0](https://moi-meta.github.io/moi-registry/?package=moi-crypto%400.3.0) and its previous version. The versioned README stays available when public API data has yet to reach Pages.
+Test a direct link such as [moi-crypto 0.4.0](https://moi-meta.github.io/moi-registry/?package=moi-crypto%400.4.0) and its previous version. The versioned README stays available when public API data has yet to reach Pages.
 
 Include the exact `moi add` command, a short `.moi` import and a working example in the package README. Check that the release link, SDK range, target list and license agree with the tagged manifest. A package that uses only Scheme can still depend on a host feature. Verify each listed target, including both Mac architectures or Android ABIs when you advertise both.
 
 Update the [directory](PACKAGES.md) with the current name and target support. Keep old archive URLs and hashes intact during a rename. Point new users at the new name and show existing users which imports and pins change.
 
-## Schema 1
+## Schema 2
 
-SDK 0.85.0 reads schema 2. Keep the v1 snapshot frozen. Use `sdk.candidates` for an explicit list of prerelease SDKs inside the supported range. Every dependency must support these versions too.
+Append new records to `docs/registry-sdk2.json`. Keep `registry-v1.json` and `registry-v2.json` frozen for older resolvers. Use `sdk.candidates` for an explicit list of prerelease SDKs inside the supported range. Every dependency must support these versions too.
 
-Use `{"schema": 2, "packages": [...]}`. Each entry contains all fields shown in the [live example](docs/registry-v2.json).
+Use `{"schema": 2, "packages": [...]}`. Each entry contains all fields shown in the [live example](docs/registry-sdk2.json).
 
 | Fields | Meaning |
 | --- | --- |

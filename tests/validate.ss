@@ -8,14 +8,18 @@
 (include "tools/cli/modules.ss")
 
 (define repo (parent (parent (absolute (car (command-line))))))
-(define index-path "docs/registry-v2.json")
+;; Older SDKs reject a prerelease minimum combined with named candidates
+;; before selecting a package. Exercise their original URL without rewriting it.
+(define previous-index "docs/registry-v2.json")
+(define modern? (not (version<? (sdk-version root) "2.0.0-beta.1")))
+(define index-path (if modern? "docs/registry-sdk2.json" previous-index))
 (define (read-index file)
   (set! location file)
   (registry))
 (define entries (read-index (path repo index-path)))
 ;; Historical native releases can predate the current SDK. Every coordinate
 ;; must be covered by at least one pinned job in check.yml.
-(define tested-sdks '("0.85.0" "1.0.1" "1.1.0"))
+(define tested-sdks '("0.85.0" "1.0.1" "1.1.0" "2.0.0-beta.1"))
 (when (env "EXPECTED_SDK")
   (ensure (equal? (sdk-version root) (env "EXPECTED_SDK")) "Unexpected SDK checkout"))
 (define (coordinate entry)
@@ -45,6 +49,12 @@
            (check-dependencies! child (cons id ancestors) versions)))
        (json:members (ref entry "requires")))]))
 
+(when modern?
+  (for-each (lambda (old)
+    (ensure (equal? (json:stringify old) (json:stringify (release (coordinate old))))
+            "SDK 2 index must retain ~a unchanged" (coordinate old)))
+    (array (read-json (path repo previous-index)) "packages")))
+
 (let ([base (env "BASE")])
   (when (and base (not (equal? base (make-string 40 #\0))))
     (ensure (hex? base 40) "Invalid previous commit")
@@ -52,7 +62,9 @@
       (lambda (d)
         (let ([previous (path d "previous.json")])
           (save previous (capture "git" "-C" repo "show" (cat base ":"
-            (if (equal? base "2abb36a0e5c52214764a72dd8bc233b198301d6a") "docs/registry-v1.json" index-path))))
+            (cond [(equal? base "2abb36a0e5c52214764a72dd8bc233b198301d6a") "docs/registry-v1.json"]
+                  [(equal? base "1cc5195b185fadd90d74313abf79d3ffb6cc572a") previous-index]
+                  [else index-path]))))
           (for-each
             (lambda (old)
               (let* ([id (coordinate old)] [current (release id)])
