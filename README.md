@@ -43,6 +43,6 @@ SDK 0.85.0 reads the v2 catalog. The [frozen v1 index](docs/registry-v1.json) re
 
 ## Verify the site
 
-From an adjacent moi checkout, run `./moi help` to bootstrap Chez, then `scheme --libdirs scheme --script ../moi-registry/tests/validate.ss` with the SDK’s Chez executable. Set `BASE` to the previous registry commit for the immutable pin check. See [the workflow](.github/workflows/check.yml) for the exact Linux commands. CI checks the JSON, compatibility, manifest identities, dependency graph, archive digests and previous pins without executing submitted libraries.
+Run the validator from each pinned SDK checkout (0.85.0 and 1.0.1). Each run checks the releases compatible with its SDK. Every entry must be covered by at least one job. From an adjacent moi checkout, run `./moi help` to bootstrap Chez, then `scheme --libdirs scheme --script ../moi-registry/tests/validate.ss` with the SDK’s Chez executable. Set `BASE` to the previous registry commit for the immutable pin check. See [the workflow](.github/workflows/check.yml) for the exact Linux commands. CI checks the JSON, compatibility, manifest identities, dependency graph, archive digests and previous pins without executing submitted libraries.
 
 To test the responsive catalog locally, install Node, playwright-core and axe-core for development. Set `CHROME_PATH` to a Chromium executable, then run `node tests/site.cjs`. Pass the public site URL as an optional argument to verify a deployment. The published site needs no dependencies or build step.

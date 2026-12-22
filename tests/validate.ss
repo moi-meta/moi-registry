@@ -13,6 +13,11 @@
   (set! location file)
   (registry))
 (define entries (read-index (path repo index-path)))
+;; Historical native releases can predate the current SDK. Every coordinate
+;; must be covered by at least one pinned job in check.yml.
+(define tested-sdks '("0.85.0" "1.0.1"))
+(when (env "EXPECTED_SDK")
+  (ensure (equal? (sdk-version root) (env "EXPECTED_SDK")) "Unexpected SDK checkout"))
 (define (coordinate entry)
   (cat (ref entry "name") "@" (ref entry "version")))
 (define (release id)
@@ -57,13 +62,16 @@
 
 (for-each
   (lambda (entry)
-    (let ([id (coordinate entry)] [source (ref entry "source")])
-      (test (cat "Registry " id)
-        (expect (starts? source "https://"))
-        (check-dependencies! entry '() (make-hashtable string-hash string=?))
-        (let* ([pin (apply obj (map (lambda (key) (cons key (ref entry key))) '("version" "source" "sha256")))]
-               [spec (check-package (package-entries repo pin) #f)])
-          (expect (coordinate spec) => id)
-          (when (ref spec "native") (expect (ref (ref spec "native") "abi") => 2))
-          (match-registry! entry spec)))))
+    (let ([id (coordinate entry)] [source (ref entry "source")] [range (ref entry "sdk")])
+      (ensure (exists (lambda (version) (in-sdk-range? range version)) tested-sdks)
+              "No validation SDK covers ~a" id)
+      (when (compatible? range)
+        (test (cat "Registry " id)
+          (expect (starts? source "https://"))
+          (check-dependencies! entry '() (make-hashtable string-hash string=?))
+          (let* ([pin (apply obj (map (lambda (key) (cons key (ref entry key))) '("version" "source" "sha256")))]
+                 [spec (check-package (package-entries repo pin) #f)])
+            (expect (coordinate spec) => id)
+            (when (ref spec "native") (expect (ref (ref spec "native") "abi") => 2))
+            (match-registry! entry spec))))))
   entries)
