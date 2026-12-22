@@ -80,6 +80,14 @@ async function check(browser, url) {
   assert.equal(await search.inputValue(),'moi-forms');
   assert(await page.isChecked('[type=checkbox]'));
   assert.equal(await page.inputValue('select'),'android-arm64-v8a');
+  await search.fill('moi-cafebazaar-billing');
+  assert.equal(await cards.count(),1);
+  await cards.click();
+  await active.waitFor();
+  assert((await command.innerText()).includes('moi-cafebazaar-billing@'+stableVersions('moi-cafebazaar-billing')[0]+' --flavor bazaar '));
+  assert((await page.locator('#snippet').innerText()).includes('billing/session'));
+  await page.click('#back');
+  await cards.first().waitFor();
   await search.fill('moi-adivery');
   assert.equal(await cards.count(),1);
   await cards.click();

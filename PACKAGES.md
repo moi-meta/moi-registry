@@ -6,29 +6,30 @@ The live v2 catalog requires SDK 0.85.0. Older SDKs should use their bundled cat
 
 If you set `MOI_REGISTRY` or pass `--registry`, use `https://moi-meta.github.io/moi-registry/registry-v2.json` for the public catalog. Existing projects keep working with their original download URLs and checksums. GitHub redirects the six original package downloads to `moi-meta`.
 
-The latest releases of all 23 packages include `moi-editor.json` for VS Code and Zed. Use SDK 0.85.0 or a supported 1.0 release, then run `moi deps .` in your project. [See how package-defined forms work](https://github.com/moi-meta/moi/blob/main/docs/extensions.md). Existing projects can keep their previous pins.
+The latest releases of all 24 packages include `moi-editor.json` for VS Code and Zed. Use SDK 0.85.0 or a supported 1.0 release, then run `moi deps .` in your project. [See how package-defined forms work](https://github.com/moi-meta/moi/blob/main/docs/extensions.md). Existing projects can keep their previous pins.
 
 ## Target support
 
-Every version shown below supports stable SDKs from 0.85.0 up to, but excluding, 1.1.0. The catalog also admits 1.0.0-rc.1 and 1.0.0-rc.2 explicitly. The [upgrade guide](https://github.com/moi-meta/moi/blob/main/docs/sdk-upgrades.md) distinguishes resolver rehearsals from released binaries.
+Café Bazaar billing supports SDK 1.0.1 through 1.0.x. The other versions below support stable SDKs from 0.85.0 up to, but excluding, 1.1.0, plus 1.0.0-rc.1 and 1.0.0-rc.2. The [upgrade guide](https://github.com/moi-meta/moi/blob/main/docs/sdk-upgrades.md) distinguishes resolver rehearsals from released binaries.
 
-Sixteen stable packages support Windows x64, Linux x64, Apple silicon, Intel Macs and both Android ABIs. The five purchase and banner adapters target Android. The charts and Markdown previews target Windows and Android. Check the version and SDK constraints when upgrading an existing lock.
+Sixteen stable packages support Windows x64, Linux x64, Apple silicon, Intel Macs and both Android ABIs. The six purchase and banner adapters target Android. The charts and Markdown previews target Windows and Android. Check the version and SDK constraints when upgrading an existing lock.
 
 On Linux and macOS, use [moi-mpv](https://github.com/moi-meta/moi-mpv) with `moi-playback`. On Windows and Android the system player is available without a decoder package. For a UI cue, `moi-sound` mixes short WAV clips independently of the media player.
 
 ## Android purchases and banners
 
-These packages support arm64-v8a and x86_64. Use SDK 0.85.0 for the latest releases. Earlier SDKs can select a compatible version on each package page. Choose the features your app needs. The commands below assume an existing `play` or `myket` flavor. Each example includes its project settings.
+These packages support arm64-v8a and x86_64. Use SDK 1.0.1 for Café Bazaar billing and SDK 0.85.0 or later for the other adapters. Earlier SDKs can select a compatible version on each package page. Choose the features your app needs. The commands below assume an existing `play`, `bazaar` or `myket` flavor. Each example includes its project settings.
 
 | Install | Example | Capability |
 | --- | --- | --- |
 | `moi add moi-adivery@0.3.0 --flavor myket` | [moi-adivery](https://github.com/moi-meta/moi-adivery/tree/v0.3.0/example) | Standard inline and bottom-docked Adivery banners. Supply separate app and placement IDs. |
+| `moi add moi-cafebazaar-billing@0.1.0 --flavor bazaar` | [moi-cafebazaar-billing](https://github.com/moi-meta/moi-cafebazaar-billing/tree/v0.1.0/example) | One-time Café Bazaar purchases, localized prices and inventory restoration with Poolakey. |
 | `moi add moi-google-ads@0.2.0 --flavor play` | [moi-google-ads](https://github.com/moi-meta/moi-google-ads/tree/v0.2.0/example) | AdMob banners with Google UMP consent and privacy options for moi Android apps. |
 | `moi add moi-google-billing@0.2.0 --flavor play` | [moi-google-billing](https://github.com/moi-meta/moi-google-billing/tree/v0.2.0/example) | One-time Google Play purchases, restoration and explicit acknowledgement for moi Android apps. |
 | `moi add moi-myket-billing@0.2.0 --flavor myket` | [moi-myket-billing](https://github.com/moi-meta/moi-myket-billing/tree/v0.2.0/example) | One-time Myket purchases and inventory restoration for moi Android apps. |
 | `moi add moi-tapsell@0.2.0 --flavor myket` | [moi-tapsell](https://github.com/moi-meta/moi-tapsell/tree/v0.2.0/example) | Tapsell mediation banners for inline and docked placements in moi Android apps. |
 
-Review the [Maven locks](https://github.com/moi-meta/moi/blob/v0.60.1/docs/distribution.md#android-dependency-locks) and merged permissions before distribution. Myket Billing requires explicit approval for the `ir.myket` group at `https://maven.myket.ir`. Keep the stores in separate flavors. Use sandbox accounts and test placements to validate purchase and ad behavior.
+Review the [Maven locks](https://github.com/moi-meta/moi/blob/v0.60.1/docs/distribution.md#android-dependency-locks) and merged permissions before distribution. Café Bazaar billing requires approval for `com.github.cafebazaar.Poolakey` at `https://jitpack.io`. Myket Billing requires explicit approval for the `ir.myket` group at `https://maven.myket.ir`. Keep the stores in separate flavors. Use sandbox accounts and test placements to validate purchase and ad behavior.
 
 ## Package directory
 

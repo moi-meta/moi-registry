@@ -1828,6 +1828,25 @@
         "android-x86_64"
       ],
       "requires": {}
+    },
+    {
+      "name": "moi-cafebazaar-billing",
+      "version": "0.1.0",
+      "summary": "One-time Café Bazaar purchases, localized prices and inventory restoration with Poolakey.",
+      "license": "MIT",
+      "repository": "https://github.com/moi-meta/moi-cafebazaar-billing",
+      "documentation": "https://github.com/moi-meta/moi-cafebazaar-billing/blob/v0.1.0/README.md",
+      "source": "https://github.com/moi-meta/moi-cafebazaar-billing/releases/download/v0.1.0/moi-cafebazaar-billing-0.1.0.zip",
+      "sha256": "c6442d2b2dc0aaeba003ec0052afdeb18f6a599011f158bb26e8faca730be816",
+      "sdk": {
+        "min": "1.0.1",
+        "before": "1.1.0"
+      },
+      "targets": [
+        "android-arm64-v8a",
+        "android-x86_64"
+      ],
+      "requires": {}
     }
   ]
 }

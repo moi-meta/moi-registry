@@ -18,6 +18,7 @@ const examples = new Map(Object.entries({
   "moi-adivery": "(import moi-adivery:ads)\n(ads/dock :banner placement-id #f)",
   "moi-tapsell": "(import moi-tapsell:ads)\n(ads/dock :banner zone #f)",
   "moi-google-billing": "(import moi-google-billing:billing)\n(billing/session :store product public-key #f)",
+  "moi-cafebazaar-billing": "(import moi-cafebazaar-billing:billing)\n(billing/session :store product public-key #f)",
   "moi-myket-billing": "(import moi-myket-billing:billing)\n(billing/session :store product public-key #f)",
   "moi-metadata": "(import moi-metadata:metadata)\n(metadata/media-tags path)",
   "moi-playback": "(import moi-playback:playback)\n(playback/load-file! path)",
@@ -41,6 +42,7 @@ const shapes = new Map(Object.entries({
   'moi-google-ads': 'M4 10h6l12-6v18l-12-6H4z M10 10v6l2 7H8l-2-7 M25 10v6',
   'moi-google-billing': 'M4 6h20v16H4z M4 11h20M8 17h4',
   'moi-metadata': 'M4 4h11l10 10-11 11L4 15z M10 8a2 2 0 1 1 0 4 2 2 0 1 1 0-4',
+  'moi-cafebazaar-billing': 'M4 10l3-6h14l3 6H4z M6 10v13h16V10 M11 23v-8h6v8',
   'moi-myket-billing': 'M5 9h18l1 15H4z M10 12V8a4 4 0 0 1 8 0v4',
   'moi-playback': 'M25 14a11 11 0 1 1-22 0 11 11 0 1 1 22 0 M11 9l8 5-8 5z',
   'moi-adivery': 'M4 5h20v18H4z M4 17h20 M9 13l3-5 3 5 M10 11h4',
@@ -60,7 +62,7 @@ const key = pkg => pkg.name + '@' + pkg.version;
 const labels = new Map([...platform.options].map(opt => [opt.value, opt.text]));
 const packages = new Map();
 const flavors = new Map([['moi-google-ads','play'], ['moi-google-billing','play'],
-  ['moi-adivery','myket'], ['moi-tapsell','myket'], ['moi-myket-billing','myket']]);
+  ['moi-cafebazaar-billing','bazaar'], ['moi-adivery','myket'], ['moi-tapsell','myket'], ['moi-myket-billing','myket']]);
 
 function el(tag, text) {
   const item = document.createElement(tag);
