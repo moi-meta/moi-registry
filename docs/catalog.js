@@ -192,7 +192,7 @@ async function showReference(pkg) {
     const record = (await response.json()).find(p => key(p) === key(pkg) && p.sha256 === pkg.sha256);
     if (!record?.entries.length) throw Error();
     showFeatures(pkg, record.features);
-    const sdk = ['2.3.0','2.4.0'].includes(pkg.sdk.min) ? pkg.sdk.min : pkg.sdk.min.startsWith('2.') ? '2.0.0' : '1.1.0';
+    const sdk = ['2.3.0','2.4.0','2.5.0'].includes(pkg.sdk.min) ? pkg.sdk.min : pkg.sdk.min.startsWith('2.') ? '2.0.0' : '1.1.0';
     const root = 'https://moi-meta.github.io/moi/v' + sdk + '/#' + key(pkg);
     const rows = document.createDocumentFragment();
     for (const entry of record.entries) {
