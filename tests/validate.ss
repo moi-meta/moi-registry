@@ -19,7 +19,7 @@
 (define entries (read-index (path repo index-path)))
 ;; Historical native releases can predate the current SDK. Every coordinate
 ;; must be covered by at least one pinned job in check.yml.
-(define tested-sdks '("0.85.0" "1.0.1" "1.1.0" "2.0.0-beta.1" "2.0.0-rc.1" "2.0.0" "2.3.0" "2.4.0"))
+(define tested-sdks '("0.85.0" "1.0.1" "1.1.0" "2.0.0-beta.1" "2.0.0-rc.1" "2.0.0" "2.3.0" "2.4.0" "2.5.0"))
 (when (env "EXPECTED_SDK")
   (ensure (equal? (sdk-version root) (env "EXPECTED_SDK")) "Unexpected SDK checkout"))
 (define (coordinate entry)
