@@ -1,5 +1,8 @@
 'use strict';
 const examples = new Map(Object.entries({
+  "moi-network": "(import moi-network/interfaces)\n(interfaces/addresses)",
+  "moi-multicast": "(import\n  moi-multicast:multicast\n  moi/ui)\n(multicast/listen :lan searching?\n  (ui/text \"Local devices\"))",
+  "moi-cursors": "(import moi-cursors:cursors)\n(cursors/strip! :hand :normal\n  \"hand.png\" 1 3 2 80)\n(cursors/install!)",
   "moi-csv": "(import moi-csv:csv)\n(def next (csv/reader\n  (open-string-input-port \"volts,3.3\\n\")))\n(next)",
   "moi-datetime": "(import moi-datetime:dt)\n(def day (dt/date :gregorian 2024 3 20))\n(dt/format-date (dt/convert day :jalali) :fa :long)",
   "moi-pdf": "(import\n  moi-pdf:pdf\n  moi-pdf/bundled:fonts)\n(pdf/write-report port (fonts/load-font)\n  \"Invoice\" '(\"Item\" \"Total\") next-row)",
@@ -26,6 +29,9 @@ const examples = new Map(Object.entries({
   "moi-markdown": "(import moi-markdown:markdown)\n(markdown/blocks \"# Notes\\n\\n- First idea\")"
 }));
 const shapes = new Map(Object.entries({
+  'moi-network': 'M10 3h8v6h-8z M14 9v5M6 17v-3h16v3 M3 18h6v6H3z M19 18h6v6h-6z',
+  'moi-multicast': 'M3 10q11-11 22 0 M7 14q7-7 14 0 M11 18q3-3 6 0 M14 22v1',
+  'moi-cursors': 'M5 3l18 11-8 1 5 8-4 2-5-8-5 6z',
   'moi-csv': 'M4 5h20v18H4z M4 11h20 M4 17h20 M11 11v12',
   'moi-datetime': 'M4 6h20v18H4z M9 3v6 M19 3v6 M4 12h20 M9 17h2 M16 17h2',
   'moi-pdf': 'M6 3h10l6 6v16H6z M16 3v6h6 M10 14h8 M10 19h6',
@@ -161,7 +167,7 @@ async function showReference(pkg) {
     if (!response.ok) throw Error();
     const record = (await response.json()).find(p => key(p) === key(pkg) && p.sha256 === pkg.sha256);
     if (!record?.entries.length) throw Error();
-    const sdk = pkg.sdk.min.startsWith('2.') ? '2.0.0' : '1.1.0';
+    const sdk = pkg.sdk.min === '2.3.0' ? '2.3.0' : pkg.sdk.min.startsWith('2.') ? '2.0.0' : '1.1.0';
     const root = 'https://moi-meta.github.io/moi/v' + sdk + '/#' + key(pkg);
     const rows = document.createDocumentFragment();
     for (const entry of record.entries) {

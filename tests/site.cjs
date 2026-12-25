@@ -155,7 +155,7 @@ async function check(browser, url) {
       await active.waitFor();
       assert.equal(await page.textContent('#digest'),pkg.sha256,pin);
       await page.waitForSelector('#api summary');
-      const sdk = pkg.sdk.min.startsWith('2.') ? '2.0.0' : '1.1.0';
+      const sdk = pkg.sdk.min === '2.3.0' ? '2.3.0' : pkg.sdk.min.startsWith('2.') ? '2.0.0' : '1.1.0';
       assert.equal(await page.getAttribute('#reference','href'), 'https://moi-meta.github.io/moi/v'+sdk+'/#'+pin);
       assert.equal(await page.getAttribute('#docs','href'),pkg.documentation,pin);
       assert((await command.innerText()).startsWith('moi add '+pin+' '),pin);
