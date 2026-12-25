@@ -43,7 +43,7 @@ Review the [Maven locks](https://github.com/moi-meta/moi/blob/v0.60.1/docs/distr
 | [moi-icons 0.5.0](https://github.com/moi-meta/moi-icons/tree/v0.5.0) | 32 tintable SVG masks and an animated pulse | Canvas | [Sona](https://github.com/moi-meta/moi/tree/main/examples/sona) |
 | [moi-forms 0.6.0](https://github.com/moi-meta/moi-forms/tree/v0.6.0) | Ordered field validation with `validate-fields`, submission and dirty checks | Scheme | [Daybreak](https://github.com/moi-meta/moi/tree/main/examples/daybreak) |
 | [moi-i18n 0.6.0](https://github.com/moi-meta/moi-i18n/tree/v0.6.0) | Regional fallback, integer plurals, numbers, Gregorian dates and direction | Scheme | [Folio](https://github.com/moi-meta/moi/tree/main/examples/folio) |
-| [moi-charts 0.5.0](https://github.com/moi-meta/moi-charts/tree/v0.5.0) | Zoom, pan and inspect linked plots with guide lines, range highlights and bounded streams | SDK 2.7 | [Motion dashboard](https://github.com/moi-meta/moi-charts/tree/v0.5.0/gallery) |
+| [moi-charts 0.6.0](https://github.com/moi-meta/moi-charts/tree/v0.6.0) | Compose mixed and radial charts, toggle series and inspect linked time windows | SDK 2.7 | [Motion Insights](https://github.com/moi-meta/moi-charts/tree/v0.6.0/gallery) |
 | [moi-markdown 0.1.0-preview.6](https://github.com/moi-meta/moi-markdown/tree/v0.1.0-preview.6) | Headings, paragraphs, lists and fenced code | SDK 2.0.0 | [Report](https://github.com/moi-meta/moi/blob/main/tests/ecosystem/main.moi) |
 | [moi-playback 0.7.0](https://github.com/moi-meta/moi-playback/tree/v0.7.0) | Playback, playlist control and Android focus | SDK 2.3.0, OS player or decoder | [Sona](https://github.com/moi-meta/moi/tree/main/examples/sona) |
 | [moi-metadata 0.5.0](https://github.com/moi-meta/moi-metadata/tree/v0.5.0) | Media tags and embedded artwork | Metadata plugin | [Sona](https://github.com/moi-meta/moi/tree/main/examples/sona) |
@@ -83,7 +83,7 @@ Packages download on demand from GitHub Releases. A fresh SDK installation and d
 ```sh
 moi add moi-icons
 moi test .
-moi add moi-charts@0.5.0 --registry https://moi-meta.github.io/moi-registry/registry-sdk2.json
+moi add moi-charts@0.6.0 --registry https://moi-meta.github.io/moi-registry/registry-sdk2.json
 moi search --registry https://moi-meta.github.io/moi-registry/registry-sdk2.json
 ```
 
