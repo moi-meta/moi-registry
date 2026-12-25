@@ -4,7 +4,7 @@
 
 Choose from 27 packages for charts, LAN discovery, cursor themes, CSV, dates, PDF reports, data protection, preferences, UI, localization, concurrency, media, advertising and purchases. [The directory](PACKAGES.md) lists working examples and supported targets. Eighteen stable packages cover all six targets. Seven support Android only, one covers all desktop targets, and the Markdown preview targets Windows and Android.
 
-[moi-charts](https://moi-meta.github.io/moi-registry/?package=moi-charts) brings interactive trends, stacked columns and animated goals to moi 2.4. Try the [Motion dashboard](https://github.com/moi-meta/moi-charts/tree/v0.1.0/gallery) to see how one selection updates several charts.
+[moi-charts](https://moi-meta.github.io/moi-registry/?package=moi-charts) brings interactive trends, single and stacked columns and animated goals to moi 2.4. Try the [Motion dashboard](https://github.com/moi-meta/moi-charts/tree/v0.2.0/gallery) to see how one selection updates several charts.
 
 On SDK 2.4 or newer, [moi-network](https://moi-meta.github.io/moi-registry/?package=moi-network) has an optional multicast checkbox. Checking it adds `--features multicast` to the copyable install command. Ordinary UDP builds keep both Android Wi-Fi permissions out. Existing `moi-multicast` pins remain available.
 
