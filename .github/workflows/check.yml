@@ -15,6 +15,8 @@ jobs:
             revision: d679fc5130a0f06ab71b06c2f70513ac5205f45a
           - version: '1.1.0'
             revision: 8c583f3ec181a4d0f88b8d873a5cc2b0bf981721
+          - version: '2.6.0'
+            revision: 88084657817b86de75341cbadc1e05a7da745767
           - version: '2.5.0'
             revision: 31d75a4a5d44c46aaa8b645ad1c3b8e8ef87b566
           - version: '2.4.0'
@@ -51,7 +53,7 @@ jobs:
           export SCHEMEHEAPDIRS="$HOME/.moi/sdk/csv10.4.1/ta6le/boot/ta6le"
           "$HOME/.moi/sdk/csv10.4.1/ta6le/bin/ta6le/scheme" --libdirs scheme --script ../tests/validate.ss
       - name: Reproduce the public API from verified archives
-        if: matrix.version == '2.5.0'
+        if: matrix.version == '2.6.0'
         working-directory: sdk
         run: |
           ./moi tools reference --source ../docs/registry-sdk2.json --output build/registry-review
