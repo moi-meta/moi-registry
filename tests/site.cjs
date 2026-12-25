@@ -161,16 +161,19 @@ async function check(browser, url) {
       assert((await command.innerText()).startsWith('moi add '+pin+' '),pin);
       const index = pkg.sdk.min.startsWith('2.') ? 'registry-sdk2.json' : 'registry-v2.json';
       assert((await command.innerText()).endsWith('/'+index),pin);
-      if (['moi-charts@0.5.0','moi-charts@0.4.0','moi-charts@0.3.0','moi-charts@0.2.0','moi-charts@0.1.0'].includes(pin)) {
-        assert.match(await page.innerText('#snippet'),pkg.version === '0.5.0' ? /scale\/zoom/ : pkg.version === '0.4.0' ? /charts\/dataset/ : /charts\/gauge/);
+      if (['moi-charts@0.6.0','moi-charts@0.5.0','moi-charts@0.4.0','moi-charts@0.3.0','moi-charts@0.2.0','moi-charts@0.1.0'].includes(pin)) {
+        assert.match(await page.innerText('#snippet'),pkg.version === '0.6.0' ? /charts\/doughnut/ : pkg.version === '0.5.0' ? /scale\/zoom/ : pkg.version === '0.4.0' ? /charts\/dataset/ : /charts\/gauge/);
         const trend = page.locator('#api a[href$="/trend"]');
         const chartSdk = pkg.sdk.min;
         assert.equal(await trend.getAttribute('href'),'https://moi-meta.github.io/moi/v'+chartSdk+'/#'+pin+'/trend');
         assert.equal(await page.locator('#api a[href$="/columns"]').count(), pkg.version === '0.1.0' ? 0 : 1);
-        assert.equal(await page.locator('#api a[href$="/inspection"]').count(), ['0.3.0', '0.4.0', '0.5.0'].includes(pkg.version) ? 1 : 0);
-        assert.equal(await page.locator('#api a[href$="/timeline"]').count(), ['0.4.0', '0.5.0'].includes(pkg.version) ? 1 : 0);
+        assert.equal(await page.locator('#api a[href$="/inspection"]').count(), ['0.3.0', '0.4.0', '0.5.0', '0.6.0'].includes(pkg.version) ? 1 : 0);
+        assert.equal(await page.locator('#api a[href$="/timeline"]').count(), ['0.4.0', '0.5.0', '0.6.0'].includes(pkg.version) ? 1 : 0);
         for (const method of ['pinchable', 'viewport', 'append-sample']) {
-          assert.equal(await page.locator('#api a[href$="/'+method+'"]').count(), pkg.version === '0.5.0' ? 1 : 0);
+          assert.equal(await page.locator('#api a[href$="/'+method+'"]').count(), ['0.5.0','0.6.0'].includes(pkg.version) ? 1 : 0);
+        }
+        for (const method of ['chart', 'legend', 'bubble-series', 'doughnut', 'radar', 'polar-area']) {
+          assert.equal(await page.locator('#api a[href$="/'+method+'"]').count(), pkg.version === '0.6.0' ? 1 : 0);
         }
       } else if (pin === 'moi-charts@0.1.0-preview.5') {
         assert.match(await page.innerText('#snippet'),/chart\/bars/);
