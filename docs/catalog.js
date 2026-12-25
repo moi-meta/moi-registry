@@ -262,7 +262,9 @@ function showPackage(id) {
   const option = flavors.has(name) ? ' --flavor ' + flavors.get(name) : '';
   byId('command').textContent = 'moi add ' + key(pkg) + option +
     ' --registry https://moi-meta.github.io/moi-registry/' + index;
-  byId('snippet').textContent = examples.get(name) || '(import ' + name + ')';
+  byId('snippet').textContent = name === 'moi-charts' && !preview(pkg)
+    ? '(import moi-charts:charts)\n(charts/gauge :steps "Steps" 8040 10000)'
+    : examples.get(name) || '(import ' + name + ')';
   byId('digest').textContent = pkg.sha256;
   const dependencies = el('dd', '');
   for (const [dep, pin] of Object.entries(pkg.requires)) {

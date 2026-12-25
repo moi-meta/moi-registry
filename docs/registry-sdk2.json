@@ -3181,6 +3181,29 @@
         "android-x86_64"
       ],
       "requires": {}
+    },
+    {
+      "name": "moi-charts",
+      "version": "0.1.0",
+      "summary": "Explore signed trends, stacked bars and animated goals with touch, keyboard and screen-reader support. Includes compact sparklines and gradient fills.",
+      "license": "MIT",
+      "repository": "https://github.com/moi-meta/moi-charts",
+      "documentation": "https://github.com/moi-meta/moi-charts/blob/v0.1.0/README.md",
+      "source": "https://github.com/moi-meta/moi-charts/releases/download/v0.1.0/moi-charts-0.1.0.zip",
+      "sha256": "3d45bc5f8810e01ac5ff55130d5a43e2b4fcf7aed77ed6825912c780c81a69f7",
+      "sdk": {
+        "min": "2.4.0",
+        "before": "3.0.0"
+      },
+      "targets": [
+        "windows-x64",
+        "linux-x64",
+        "macos-arm64",
+        "macos-x64",
+        "android-arm64-v8a",
+        "android-x86_64"
+      ],
+      "requires": {}
     }
   ]
 }
