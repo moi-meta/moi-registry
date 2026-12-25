@@ -192,7 +192,7 @@ async function showReference(pkg) {
     const record = (await response.json()).find(p => key(p) === key(pkg) && p.sha256 === pkg.sha256);
     if (!record?.entries.length) throw Error();
     showFeatures(pkg, record.features);
-    const sdk = ['2.3.0','2.4.0','2.5.0','2.6.0'].includes(pkg.sdk.min) ? pkg.sdk.min : pkg.sdk.min.startsWith('2.') ? '2.0.0' : '1.1.0';
+    const sdk = ['2.3.0','2.4.0','2.5.0','2.6.0','2.7.0'].includes(pkg.sdk.min) ? pkg.sdk.min : pkg.sdk.min.startsWith('2.') ? '2.0.0' : '1.1.0';
     const root = 'https://moi-meta.github.io/moi/v' + sdk + '/#' + key(pkg);
     const rows = document.createDocumentFragment();
     for (const entry of record.entries) {
@@ -264,7 +264,9 @@ function showPackage(id) {
     ' --registry https://moi-meta.github.io/moi-registry/' + index;
   let snippet = examples.get(name) || '(import ' + name + ')';
   if (name === 'moi-charts' && !preview(pkg)) {
-    snippet = pkg.version === '0.4.0'
+    snippet = pkg.version === '0.5.0'
+      ? "(import moi-charts/scale)\n(scale/zoom '(0 600) '(0 600) 2 1/2)"
+      : pkg.version === '0.4.0'
       ? "(import moi-charts:charts)\n(charts/dataset \"Heart rate\" #xff858b '((0 103) (10 121) (25 128)) :monotone)"
       : '(import moi-charts:charts)\n(charts/gauge :steps "Steps" 8040 10000)';
   }
