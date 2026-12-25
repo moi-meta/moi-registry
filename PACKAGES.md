@@ -6,13 +6,13 @@ The [SDK 2 catalog](docs/registry-sdk2.json) includes earlier pins. Use [the fro
 
 If you set `MOI_REGISTRY` or pass `--registry`, use `https://moi-meta.github.io/moi-registry/registry-sdk2.json` for the public catalog. Existing projects keep working with their original download URLs and checksums. GitHub redirects the six original package downloads to `moi-meta`.
 
-[Search the public API](https://moi-meta.github.io/moi/v2.3.0/) or browse [the six exports of moi-crypto](https://moi-meta.github.io/moi-registry/?package=moi-crypto%400.4.0). Run `moi api show moi-crypto/unseal` offline to see both signatures, parameter types, failure behavior and examples before installing.
+[Search the public API](https://moi-meta.github.io/moi/v2.4.0/) or browse [the six exports of moi-crypto](https://moi-meta.github.io/moi-registry/?package=moi-crypto%400.4.0). Run `moi api show moi-crypto/unseal` offline to see both signatures, parameter types, failure behavior and examples before installing.
 
-The latest releases of all 27 packages include `moi-editor.json` for VS Code and Zed. Use SDK 2.3.0 and run `moi deps .` in your project. [See how package-defined forms work](https://github.com/moi-meta/moi/blob/main/docs/extensions.md). Existing projects can keep their previous pins.
+The latest releases of all 27 packages include `moi-editor.json` for VS Code and Zed. Use SDK 2.4.0 and run `moi deps .` in your project. [See how package-defined forms work](https://github.com/moi-meta/moi/blob/main/docs/extensions.md). Existing projects can keep their previous pins.
 
 ## Target support
 
-The latest packages support SDK 2.3.0. Check each release for its minimum SDK. Select **For SDK 1.1** on a package page to find the previous pin. Older projects can choose an earlier version in the explorer and check the SDK range before upgrading. The [upgrade guide](https://github.com/moi-meta/moi/blob/main/docs/sdk-upgrades.md) distinguishes resolver rehearsals from released binaries.
+The latest packages support SDK 2.4.0. Check each release for its minimum SDK. Select **For SDK 1.1** on a package page to find the previous pin. Older projects can choose an earlier version in the explorer and check the SDK range before upgrading. The [upgrade guide](https://github.com/moi-meta/moi/blob/main/docs/sdk-upgrades.md) distinguishes resolver rehearsals from released binaries.
 
 Seventeen stable packages support Windows x64, Linux x64, Apple silicon, Intel Macs and both Android ABIs. The six purchase and advertising adapters and the multicast lease target Android. Custom cursors cover the four desktop targets. The charts and Markdown previews target Windows and Android. Check the version and SDK constraints when upgrading an existing lock.
 
@@ -37,8 +37,8 @@ Review the [Maven locks](https://github.com/moi-meta/moi/blob/v0.60.1/docs/distr
 
 | Package | Use | Requires | Example |
 | --- | --- | --- | --- |
-| [moi-network 0.1.0](https://github.com/moi-meta/moi-network/tree/v0.1.0) | IPv4 UDP and optional LAN discovery | SDK 2.3.0, all six targets | [Release probe](https://github.com/moi-meta/moi-network/blob/v0.1.0/tests/probe/main.moi) |
-| [moi-multicast 0.1.0](https://github.com/moi-meta/moi-multicast/tree/v0.1.0) | Wi-Fi multicast lease for an active listener | SDK 2.3.0, Android | [Release probe](https://github.com/moi-meta/moi-multicast/blob/v0.1.0/tests/probe/main.moi) |
+| [moi-network 0.2.0](https://github.com/moi-meta/moi-network/tree/v0.2.0) | IPv4 UDP, interfaces and LAN discovery on all six targets. SDK 2.4 adds optional Android Wi-Fi reception with `moi add moi-network --features multicast`. For SDK 2.3, use 0.1.0. | SDK 2.4 | [Wi-Fi example](https://github.com/moi-meta/moi-network/blob/v0.2.0/tests/multicast/main.moi) |
+| [moi-multicast 0.1.0](https://github.com/moi-meta/moi-multicast/tree/v0.1.0) | Separate Android Wi-Fi lock for existing SDK 2.3 projects. [Migrate to the feature](https://github.com/moi-meta/moi/blob/main/docs/sdk-upgrades.md#moving-to-24) on SDK 2.4. | Android, SDK 2.3 | [Original example](https://github.com/moi-meta/moi-multicast/blob/v0.1.0/tests/probe/main.moi) |
 | [moi-cursors 0.1.0](https://github.com/moi-meta/moi-cursors/tree/v0.1.0) | Animated desktop cursors | SDK 2.3.0, Windows, Linux and macOS | [Release probe](https://github.com/moi-meta/moi-cursors/blob/v0.1.0/tests/probe/main.moi) |
 | [moi-icons 0.5.0](https://github.com/moi-meta/moi-icons/tree/v0.5.0) | 32 tintable SVG masks and an animated pulse | Canvas | [Sona](https://github.com/moi-meta/moi/tree/main/examples/sona) |
 | [moi-forms 0.6.0](https://github.com/moi-meta/moi-forms/tree/v0.6.0) | Ordered field validation with `validate-fields`, submission and dirty checks | Scheme | [Daybreak](https://github.com/moi-meta/moi/tree/main/examples/daybreak) |

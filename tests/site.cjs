@@ -155,12 +155,25 @@ async function check(browser, url) {
       await active.waitFor();
       assert.equal(await page.textContent('#digest'),pkg.sha256,pin);
       await page.waitForSelector('#api summary');
-      const sdk = pkg.sdk.min === '2.3.0' ? '2.3.0' : pkg.sdk.min.startsWith('2.') ? '2.0.0' : '1.1.0';
+      const sdk = ['2.3.0','2.4.0'].includes(pkg.sdk.min) ? pkg.sdk.min : pkg.sdk.min.startsWith('2.') ? '2.0.0' : '1.1.0';
       assert.equal(await page.getAttribute('#reference','href'), 'https://moi-meta.github.io/moi/v'+sdk+'/#'+pin);
       assert.equal(await page.getAttribute('#docs','href'),pkg.documentation,pin);
       assert((await command.innerText()).startsWith('moi add '+pin+' '),pin);
       const index = pkg.sdk.min.startsWith('2.') ? 'registry-sdk2.json' : 'registry-v2.json';
       assert((await command.innerText()).endsWith('/'+index),pin);
+      if (pin === 'moi-network@0.2.0') {
+        const input = page.getByRole('checkbox', {name:/multicast/i});
+        const base = await command.innerText();
+        assert(!base.includes('--features'));
+        await input.check();
+        assert.equal(await command.innerText(),base.replace(' --registry ', ' --features multicast --registry '));
+        assert.match(await page.innerText('#snippet'),/moi-network\/multicast/);
+        await layouts(page, 'network');
+        await input.uncheck();
+        assert.equal(await command.innerText(),base);
+      } else {
+        assert(!(await page.locator('#features').isVisible()),pin);
+      }
       assert.equal(await page.locator('#versions a').count(),packages.filter(p => p.name===pkg.name).length);
       assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),pin);
     }

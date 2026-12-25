@@ -160,6 +160,30 @@ function filter() {
   history.replaceState(null, '', address());
 }
 // A stale Pages cache must never attach another version's help to an install command.
+function showFeatures(pkg, features) {
+  const box = byId('features');
+  const keys = Object.keys(features || {}).sort();
+  if (!keys.length || keys.some(k => !/^[a-z][a-z0-9-]{0,31}$/.test(k))) return;
+  const command = byId('command').textContent;
+  const snippet = byId('snippet').textContent;
+  for (const key of keys) {
+    const label = el('label', '');
+    const input = document.createElement('input');
+    input.type = 'checkbox';
+    input.value = key;
+    label.append(input, el('strong',key), el('small',features[key].description));
+    box.append(label);
+  }
+  box.onchange = () => {
+    const names = Array.from(box.querySelectorAll('input:checked'), input => input.value);
+    const flags = names.length ? ' --features ' + names.join(',') : '';
+    byId('command').textContent = command.replace(' --registry ',flags + ' --registry ');
+    byId('feedback').textContent = '';
+    byId('snippet').textContent = pkg.name === 'moi-network' && names.includes('multicast')
+      ? examples.get('moi-multicast').replace('moi-multicast:multicast','moi-network/multicast') : snippet;
+  };
+  box.hidden = false;
+}
 async function showReference(pkg) {
   const section = byId('api');
   try {
@@ -167,7 +191,8 @@ async function showReference(pkg) {
     if (!response.ok) throw Error();
     const record = (await response.json()).find(p => key(p) === key(pkg) && p.sha256 === pkg.sha256);
     if (!record?.entries.length) throw Error();
-    const sdk = pkg.sdk.min === '2.3.0' ? '2.3.0' : pkg.sdk.min.startsWith('2.') ? '2.0.0' : '1.1.0';
+    showFeatures(pkg, record.features);
+    const sdk = ['2.3.0','2.4.0'].includes(pkg.sdk.min) ? pkg.sdk.min : pkg.sdk.min.startsWith('2.') ? '2.0.0' : '1.1.0';
     const root = 'https://moi-meta.github.io/moi/v' + sdk + '/#' + key(pkg);
     const rows = document.createDocumentFragment();
     for (const entry of record.entries) {
@@ -228,6 +253,9 @@ function showPackage(id) {
   detail.querySelector('.identity').prepend(icon(pkg.name));
   byId('package').replaceChildren(pkg.name, el('small', 'v' + pkg.version));
   byId('summary').textContent = pkg.summary;
+  if (name === 'moi-multicast') {
+    byId('summary').append(' For moi 2.4 and later, use ', link('moi-network with multicast','moi-network'), '.');
+  }
   byId('source').href = pkg.repository;
   byId('docs').href = pkg.documentation;
   const index = pkg.sdk.min.startsWith('2.') ? 'registry-sdk2.json' : 'registry-v2.json';
