@@ -161,6 +161,14 @@ async function check(browser, url) {
       assert((await command.innerText()).startsWith('moi add '+pin+' '),pin);
       const index = pkg.sdk.min.startsWith('2.') ? 'registry-sdk2.json' : 'registry-v2.json';
       assert((await command.innerText()).endsWith('/'+index),pin);
+      if (pin === 'moi-charts@0.2.0' || pin === 'moi-charts@0.1.0') {
+        assert.match(await page.innerText('#snippet'),/charts\/gauge/);
+        const trend = page.locator('#api a[href$="/trend"]');
+        assert.equal(await trend.getAttribute('href'),'https://moi-meta.github.io/moi/v2.4.0/#'+pin+'/trend');
+        assert.equal(await page.locator('#api a[href$="/columns"]').count(), pkg.version === '0.2.0' ? 1 : 0);
+      } else if (pin === 'moi-charts@0.1.0-preview.5') {
+        assert.match(await page.innerText('#snippet'),/chart\/bars/);
+      }
       if (pin === 'moi-network@0.2.0') {
         const input = page.getByRole('checkbox', {name:/multicast/i});
         const base = await command.innerText();
