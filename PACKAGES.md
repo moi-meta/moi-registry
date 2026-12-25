@@ -6,13 +6,13 @@ The [SDK 2 catalog](docs/registry-sdk2.json) includes earlier pins. Use [the fro
 
 If you set `MOI_REGISTRY` or pass `--registry`, use `https://moi-meta.github.io/moi-registry/registry-sdk2.json` for the public catalog. Existing projects keep working with their original download URLs and checksums. GitHub redirects the six original package downloads to `moi-meta`.
 
-[Search the public API](https://moi-meta.github.io/moi/v2.6.0/) or browse [the six exports of moi-crypto](https://moi-meta.github.io/moi-registry/?package=moi-crypto%400.4.0). Run `moi api show moi-crypto/unseal` offline to see both signatures, parameter types, failure behavior and examples before installing.
+[Search the public API](https://moi-meta.github.io/moi/v2.7.0/) or browse [the six exports of moi-crypto](https://moi-meta.github.io/moi-registry/?package=moi-crypto%400.4.0). Run `moi api show moi-crypto/unseal` offline to see both signatures, parameter types, failure behavior and examples before installing.
 
-The latest releases of all 27 packages include `moi-editor.json` for VS Code and Zed. Use SDK 2.6.0 and run `moi deps .` in your project. [See how package-defined forms work](https://github.com/moi-meta/moi/blob/main/docs/extensions.md). Existing projects can keep their previous pins.
+The latest releases of all 27 packages include `moi-editor.json` for VS Code and Zed. Use SDK 2.7.0 and run `moi deps .` in your project. [See how package-defined forms work](https://github.com/moi-meta/moi/blob/main/docs/extensions.md). Existing projects can keep their previous pins.
 
 ## Target support
 
-The latest packages support SDK 2.6.0. Check each release for its minimum SDK. Select **For SDK 1.1** on a package page to find the previous pin. Older projects can choose an earlier version in the explorer and check the SDK range before upgrading. The [upgrade guide](https://github.com/moi-meta/moi/blob/main/docs/sdk-upgrades.md) distinguishes resolver rehearsals from released binaries.
+The latest packages support SDK 2.7.0. Check each release for its minimum SDK. Select **For SDK 1.1** on a package page to find the previous pin. Older projects can choose an earlier version in the explorer and check the SDK range before upgrading. The [upgrade guide](https://github.com/moi-meta/moi/blob/main/docs/sdk-upgrades.md) distinguishes resolver rehearsals from released binaries.
 
 Eighteen stable packages support Windows x64, Linux x64, Apple silicon, Intel Macs and both Android ABIs. The six purchase and advertising adapters and the multicast lease target Android. Custom cursors cover the four desktop targets. The Markdown preview targets Windows and Android. Check the version and SDK constraints when upgrading an existing lock.
 
@@ -43,7 +43,7 @@ Review the [Maven locks](https://github.com/moi-meta/moi/blob/v0.60.1/docs/distr
 | [moi-icons 0.5.0](https://github.com/moi-meta/moi-icons/tree/v0.5.0) | 32 tintable SVG masks and an animated pulse | Canvas | [Sona](https://github.com/moi-meta/moi/tree/main/examples/sona) |
 | [moi-forms 0.6.0](https://github.com/moi-meta/moi-forms/tree/v0.6.0) | Ordered field validation with `validate-fields`, submission and dirty checks | Scheme | [Daybreak](https://github.com/moi-meta/moi/tree/main/examples/daybreak) |
 | [moi-i18n 0.6.0](https://github.com/moi-meta/moi-i18n/tree/v0.6.0) | Regional fallback, integer plurals, numbers, Gregorian dates and direction | Scheme | [Folio](https://github.com/moi-meta/moi/tree/main/examples/folio) |
-| [moi-charts 0.4.0](https://github.com/moi-meta/moi-charts/tree/v0.4.0) | Linked time series, trends, columns and gauges with shared inspection on all six targets | SDK 2.6 | [Motion dashboard](https://github.com/moi-meta/moi-charts/tree/v0.4.0/gallery) |
+| [moi-charts 0.5.0](https://github.com/moi-meta/moi-charts/tree/v0.5.0) | Zoom, pan and inspect linked plots with guide lines, range highlights and bounded streams | SDK 2.7 | [Motion dashboard](https://github.com/moi-meta/moi-charts/tree/v0.5.0/gallery) |
 | [moi-markdown 0.1.0-preview.6](https://github.com/moi-meta/moi-markdown/tree/v0.1.0-preview.6) | Headings, paragraphs, lists and fenced code | SDK 2.0.0 | [Report](https://github.com/moi-meta/moi/blob/main/tests/ecosystem/main.moi) |
 | [moi-playback 0.7.0](https://github.com/moi-meta/moi-playback/tree/v0.7.0) | Playback, playlist control and Android focus | SDK 2.3.0, OS player or decoder | [Sona](https://github.com/moi-meta/moi/tree/main/examples/sona) |
 | [moi-metadata 0.5.0](https://github.com/moi-meta/moi-metadata/tree/v0.5.0) | Media tags and embedded artwork | Metadata plugin | [Sona](https://github.com/moi-meta/moi/tree/main/examples/sona) |
@@ -83,7 +83,7 @@ Packages download on demand from GitHub Releases. A fresh SDK installation and d
 ```sh
 moi add moi-icons
 moi test .
-moi add moi-charts@0.4.0 --registry https://moi-meta.github.io/moi-registry/registry-sdk2.json
+moi add moi-charts@0.5.0 --registry https://moi-meta.github.io/moi-registry/registry-sdk2.json
 moi search --registry https://moi-meta.github.io/moi-registry/registry-sdk2.json
 ```
 
