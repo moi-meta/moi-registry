@@ -6,13 +6,13 @@ The [SDK 2 catalog](docs/registry-sdk2.json) includes earlier pins. Use [the fro
 
 If you set `MOI_REGISTRY` or pass `--registry`, use `https://moi-meta.github.io/moi-registry/registry-sdk2.json` for the public catalog. Existing projects keep working with their original download URLs and checksums. GitHub redirects the six original package downloads to `moi-meta`.
 
-[Search the public API](https://moi-meta.github.io/moi/v2.10.0/) or browse [the six exports of moi-crypto](https://moi-meta.github.io/moi-registry/?package=moi-crypto%400.4.0). Run `moi api show moi-crypto/unseal` offline to see both signatures, parameter types, failure behavior and examples before installing.
+[Search the public API](https://moi-meta.github.io/moi/v2.11.0/) or browse [the six exports of moi-crypto](https://moi-meta.github.io/moi-registry/?package=moi-crypto%400.4.0). Run `moi api show moi-crypto/unseal` offline to see both signatures, parameter types, failure behavior and examples before installing.
 
-The latest releases of all 30 packages include `moi-editor.json` for VS Code and Zed. Use SDK 2.10.0 and run `moi deps .` in your project. [See how package-defined forms work](https://github.com/moi-meta/moi/blob/main/docs/extensions.md). Existing projects can keep their previous pins.
+The latest releases of all 30 packages include `moi-editor.json` for VS Code and Zed. Use SDK 2.11.0 and run `moi deps .` in your project. [See how package-defined forms work](https://github.com/moi-meta/moi/blob/main/docs/extensions.md). Existing projects can keep their previous pins.
 
 ## Target support
 
-The latest packages support SDK 2.10.0. Check each release for its minimum SDK. Select **For SDK 1.1** on a package page to find the previous pin. Older projects can choose an earlier version in the explorer and check the SDK range before upgrading. The [upgrade guide](https://github.com/moi-meta/moi/blob/main/docs/sdk-upgrades.md) distinguishes resolver rehearsals from released binaries.
+The latest packages support SDK 2.11.0. Check each release for its minimum SDK. Select **For SDK 1.1** on a package page to find the previous pin. Older projects can choose an earlier version in the explorer and check the SDK range before upgrading. The [upgrade guide](https://github.com/moi-meta/moi/blob/main/docs/sdk-upgrades.md) distinguishes resolver rehearsals from released binaries.
 
 Twenty-one stable packages support Windows x64, Linux x64, Apple silicon, Intel Macs and both Android ABIs. The six purchase and advertising adapters and the multicast lease target Android. Custom cursors cover the four desktop targets. The Markdown preview targets Windows and Android. Check the version and SDK constraints when upgrading an existing lock.
 
@@ -47,7 +47,7 @@ Review the [Maven locks](https://github.com/moi-meta/moi/blob/v0.60.1/docs/distr
 | [moi-forms 0.6.0](https://github.com/moi-meta/moi-forms/tree/v0.6.0) | Ordered field validation with `validate-fields`, submission and dirty checks | Scheme | [Daybreak](https://github.com/moi-meta/moi/tree/main/examples/daybreak) |
 | [moi-i18n 0.6.0](https://github.com/moi-meta/moi-i18n/tree/v0.6.0) | Regional fallback, integer plurals, numbers, Gregorian dates and direction | Scheme | [Folio](https://github.com/moi-meta/moi/tree/main/examples/folio) |
 | [moi-charts 1.1.0](https://github.com/moi-meta/moi-charts/tree/v1.1.0) | Inspect live data, chart ranges and distributions and export PNG, SVG or CSV | SDK 2.7 | [Motion Insights](https://github.com/moi-meta/moi-charts/tree/v1.0.0/gallery) |
-| [moi-markdown 0.1.0-preview.6](https://github.com/moi-meta/moi-markdown/tree/v0.1.0-preview.6) | Headings, paragraphs, lists and fenced code | SDK 2.0.0 | [Report](https://github.com/moi-meta/moi/blob/main/tests/ecosystem/main.moi) |
+| [moi-markdown 0.1.0-preview.7](https://github.com/moi-meta/moi-markdown/tree/v0.1.0-preview.7) | Measured paragraphs, lists and fenced code | SDK 2.11.0 | [Report](https://github.com/moi-meta/moi/blob/main/tests/ecosystem/main.moi) |
 | [moi-playback 0.7.0](https://github.com/moi-meta/moi-playback/tree/v0.7.0) | Playback, playlist control and Android focus | SDK 2.3.0, OS player or decoder | [Sona](https://github.com/moi-meta/moi/tree/main/examples/sona) |
 | [moi-metadata 0.5.0](https://github.com/moi-meta/moi-metadata/tree/v0.5.0) | Media tags and embedded artwork | Metadata plugin | [Sona](https://github.com/moi-meta/moi/tree/main/examples/sona) |
 | [moi-sound 0.4.0](https://github.com/moi-meta/moi-sound/tree/v0.4.0) | Short WAV effects, overlapping voices, stereo panning and fades | SDK 2.0.0, native ABI 2 | [Daybreak](https://github.com/moi-meta/moi/tree/main/examples/daybreak) |

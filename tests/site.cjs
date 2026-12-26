@@ -155,12 +155,18 @@ async function check(browser, url) {
       await active.waitFor();
       assert.equal(await page.textContent('#digest'),pkg.sha256,pin);
       await page.waitForSelector('#api summary');
-      const sdk = ['2.3.0','2.4.0','2.5.0','2.6.0','2.7.0','2.8.0','2.9.0','2.10.0'].includes(pkg.sdk.min) ? pkg.sdk.min : pkg.sdk.min.startsWith('2.') ? '2.0.0' : '1.1.0';
+      const sdk = ['2.3.0','2.4.0','2.5.0','2.6.0','2.7.0','2.8.0','2.9.0','2.10.0','2.11.0'].includes(pkg.sdk.min) ? pkg.sdk.min : pkg.sdk.min.startsWith('2.') ? '2.0.0' : '1.1.0';
       assert.equal(await page.getAttribute('#reference','href'), 'https://moi-meta.github.io/moi/v'+sdk+'/#'+pin);
       assert.equal(await page.getAttribute('#docs','href'),pkg.documentation,pin);
       assert((await command.innerText()).startsWith('moi add '+pin+' '),pin);
       const index = pkg.sdk.min.startsWith('2.') ? 'registry-sdk2.json' : 'registry-v2.json';
       assert((await command.innerText()).endsWith('/'+index),pin);
+      if (pin === 'moi-markdown@0.1.0-preview.7') {
+        assert.equal(pkg.sdk.min, '2.11.0');
+        assert.match(await page.innerText('#snippet'), /markdown\/preview :article/);
+        assert.equal(await page.locator('#api a[href$="/preview"]').getAttribute('href'),
+          'https://moi-meta.github.io/moi/v2.11.0/#'+pin+'/preview');
+      }
       if (pkg.name === 'moi-charts' && !pkg.version.includes('-')) {
         const [major, minor] = pkg.version.split('.').map(Number);
         const level = major > 0 ? 10 + minor : minor;
