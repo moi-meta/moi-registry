@@ -155,7 +155,7 @@ async function check(browser, url) {
       await active.waitFor();
       assert.equal(await page.textContent('#digest'),pkg.sha256,pin);
       await page.waitForSelector('#api summary');
-      const sdk = ['2.3.0','2.4.0','2.5.0','2.6.0','2.7.0'].includes(pkg.sdk.min) ? pkg.sdk.min : pkg.sdk.min.startsWith('2.') ? '2.0.0' : '1.1.0';
+      const sdk = ['2.3.0','2.4.0','2.5.0','2.6.0','2.7.0','2.8.0','2.9.0'].includes(pkg.sdk.min) ? pkg.sdk.min : pkg.sdk.min.startsWith('2.') ? '2.0.0' : '1.1.0';
       assert.equal(await page.getAttribute('#reference','href'), 'https://moi-meta.github.io/moi/v'+sdk+'/#'+pin);
       assert.equal(await page.getAttribute('#docs','href'),pkg.documentation,pin);
       assert((await command.innerText()).startsWith('moi add '+pin+' '),pin);
@@ -190,6 +190,17 @@ async function check(browser, url) {
       } else if (pin === 'moi-charts@0.1.0-preview.5') {
         assert.match(await page.innerText('#snippet'),/chart\/bars/);
       }
+      if (pin === 'moi-bluetooth@0.2.0') {
+        const base = await command.innerText();
+        await page.locator('input[value="discovery"]').check();
+        await page.locator('input[value="ble"]').check();
+        assert.match(await command.innerText(), /--features ble,discovery /);
+        assert.match(await page.innerText('#snippet'), /ble\/service/);
+        assert.match(await page.innerText('#snippet'), /androidNeverForLocation/);
+        await page.locator('input[value="discovery"]').uncheck();
+        await page.locator('input[value="ble"]').uncheck();
+        assert.equal(await command.innerText(),base);
+      }
       if (pin === 'moi-network@0.2.0') {
         const input = page.getByRole('checkbox', {name:/multicast/i});
         const base = await command.innerText();
@@ -200,6 +211,9 @@ async function check(browser, url) {
         await layouts(page, 'network');
         await input.uncheck();
         assert.equal(await command.innerText(),base);
+      } else if (pkg.name === 'moi-bluetooth') {
+        assert(await page.locator('#features').isVisible(),pin);
+        assert.equal(await page.locator('#features input').count(),pkg.version === '0.1.0' ? 1 : 2);
       } else {
         assert(!(await page.locator('#features').isVisible()),pin);
       }

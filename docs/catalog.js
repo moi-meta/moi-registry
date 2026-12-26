@@ -1,5 +1,8 @@
 'use strict';
 const examples = new Map(Object.entries({
+  "moi-imaging": "(import moi-imaging:imaging)\n(imaging/decode bytes 1000000)",
+  "moi-barcode": "(import moi-barcode:barcode)\n(barcode/make-code :qr \"Hello\" 6)",
+  "moi-bluetooth": "(import moi-bluetooth:bluetooth)\n(bluetooth/service :radio content)",
   "moi-network": "(import moi-network/interfaces)\n(interfaces/addresses)",
   "moi-multicast": "(import\n  moi-multicast:multicast\n  moi/ui)\n(multicast/listen :lan searching?\n  (ui/text \"Local devices\"))",
   "moi-cursors": "(import moi-cursors:cursors)\n(cursors/strip! :hand :normal\n  \"hand.png\" 1 3 2 80)\n(cursors/install!)",
@@ -29,6 +32,9 @@ const examples = new Map(Object.entries({
   "moi-markdown": "(import moi-markdown:markdown)\n(markdown/blocks \"# Notes\\n\\n- First idea\")"
 }));
 const shapes = new Map(Object.entries({
+  'moi-imaging': 'M3 4h22v20H3z M3 21l6-8 5 5 4-6 7 9 M17 9a2 2 0 1 1-4 0 2 2 0 0 1 4 0',
+  'moi-barcode': 'M4 5v18M8 5v18M11 5v18M16 5v18M18 5v18M23 5v18',
+  'moi-bluetooth': 'M6 7l15 13-7 6V2l7 6L6 21',
   'moi-network': 'M10 3h8v6h-8z M14 9v5M6 17v-3h16v3 M3 18h6v6H3z M19 18h6v6h-6z',
   'moi-multicast': 'M3 10q11-11 22 0 M7 14q7-7 14 0 M11 18q3-3 6 0 M14 22v1',
   'moi-cursors': 'M5 3l18 11-8 1 5 8-4 2-5-8-5 6z',
@@ -179,6 +185,12 @@ function showFeatures(pkg, features) {
     const flags = names.length ? ' --features ' + names.join(',') : '';
     byId('command').textContent = command.replace(' --registry ',flags + ' --registry ');
     byId('feedback').textContent = '';
+    if (pkg.name === 'moi-bluetooth' && names.length) {
+      const owner = names.reduce((child, name) => '(' + name + '/service :' + name + ' ' + child + ')', 'content');
+      byId('snippet').textContent = '(import\n  moi-bluetooth/' + names.join('\n  moi-bluetooth/') +
+        ')\n' + owner + '\n;; Scanning requires androidNeverForLocation in moi.json';
+      return;
+    }
     byId('snippet').textContent = pkg.name === 'moi-network' && names.includes('multicast')
       ? examples.get('moi-multicast').replace('moi-multicast:multicast','moi-network/multicast') : snippet;
   };
@@ -192,7 +204,7 @@ async function showReference(pkg) {
     const record = (await response.json()).find(p => key(p) === key(pkg) && p.sha256 === pkg.sha256);
     if (!record?.entries.length) throw Error();
     showFeatures(pkg, record.features);
-    const sdk = ['2.3.0','2.4.0','2.5.0','2.6.0','2.7.0'].includes(pkg.sdk.min) ? pkg.sdk.min : pkg.sdk.min.startsWith('2.') ? '2.0.0' : '1.1.0';
+    const sdk = ['2.3.0','2.4.0','2.5.0','2.6.0','2.7.0','2.8.0','2.9.0'].includes(pkg.sdk.min) ? pkg.sdk.min : pkg.sdk.min.startsWith('2.') ? '2.0.0' : '1.1.0';
     const root = 'https://moi-meta.github.io/moi/v' + sdk + '/#' + key(pkg);
     const rows = document.createDocumentFragment();
     for (const entry of record.entries) {
