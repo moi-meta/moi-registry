@@ -37,7 +37,7 @@ Review the [Maven locks](https://github.com/moi-meta/moi/blob/v0.60.1/docs/distr
 
 | Package | Use | Requires | Example |
 | --- | --- | --- | --- |
-| [moi-imaging 0.1.0](https://github.com/moi-meta/moi-imaging/tree/v0.1.0) | Decode, orient, transform and encode PNG, JPEG and WebP | SDK 2.9 | [Image tests](https://github.com/moi-meta/moi-imaging/blob/v0.1.0/tests/probe/main.moi) |
+| [moi-imaging 0.2.0](https://github.com/moi-meta/moi-imaging/tree/v0.2.0) | Decode, adjust, composite and export PNG, JPEG and WebP | SDK 2.9 | [Image tests](https://github.com/moi-meta/moi-imaging/blob/v0.2.0/tests/probe/main.moi) |
 | [moi-barcode 0.1.0](https://github.com/moi-meta/moi-barcode/tree/v0.1.0) | Read and generate QR, Data Matrix, Code 128, EAN and UPC | SDK 2.9 | [Bitmap and frame tests](https://github.com/moi-meta/moi-barcode/blob/v0.1.0/tests/probe/main.moi) |
 | [moi-bluetooth 0.3.0](https://github.com/moi-meta/moi-bluetooth/tree/v0.3.0) | Paired Classic devices, secure RFCOMM, optional discovery and BLE on all six targets | SDK 2.10 | [GATT example](https://github.com/moi-meta/moi-bluetooth/blob/v0.3.0/tests/ble/main.moi) |
 | [moi-network 0.2.0](https://github.com/moi-meta/moi-network/tree/v0.2.0) | IPv4 UDP, interfaces and LAN discovery on all six targets. SDK 2.4 adds optional Android Wi-Fi reception with `moi add moi-network --features multicast`. For SDK 2.3, use 0.1.0. | SDK 2.4 | [Wi-Fi example](https://github.com/moi-meta/moi-network/blob/v0.2.0/tests/multicast/main.moi) |

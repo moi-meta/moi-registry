@@ -72,7 +72,10 @@ const results = byId('results');
 const query = new URLSearchParams(location.search);
 const key = pkg => pkg.name + '@' + pkg.version;
 // Some packages support SDKs older than the first reference that includes them.
-const referenceVersions = new Map([['moi-i18n@0.7.0', '2.11.0']]);
+const referenceVersions = new Map([
+  ['moi-i18n@0.7.0', '2.11.0'],
+  ['moi-imaging@0.2.0', '2.12.0']
+]);
 const labels = new Map([...platform.options].map(opt => [opt.value, opt.text]));
 const packages = new Map();
 const flavors = new Map([['moi-google-ads','play'], ['moi-google-billing','play'],
@@ -278,6 +281,9 @@ function showPackage(id) {
   byId('command').textContent = 'moi add ' + key(pkg) + option +
     ' --registry https://moi-meta.github.io/moi-registry/' + index;
   let snippet = examples.get(name) || '(import ' + name + ')';
+  if (key(pkg) === 'moi-imaging@0.2.0') {
+    snippet = '(import moi-imaging:imaging)\n(defn soften [bytes]\n  (let [photo (imaging/decode bytes 1000000)]\n    (and photo (imaging/blur photo 3))))';
+  }
   if (key(pkg) === 'moi-i18n@0.7.0') {
     snippet = '(import moi-i18n:i18n)\n(i18n/ascii-digits "A۰١2")\n(i18n/parse-number :fa "۱٬۲۳۴٫۵۰")';
   }
