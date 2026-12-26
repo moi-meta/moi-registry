@@ -204,7 +204,7 @@ async function showReference(pkg) {
     const record = (await response.json()).find(p => key(p) === key(pkg) && p.sha256 === pkg.sha256);
     if (!record?.entries.length) throw Error();
     showFeatures(pkg, record.features);
-    const sdk = ['2.3.0','2.4.0','2.5.0','2.6.0','2.7.0','2.8.0','2.9.0','2.10.0'].includes(pkg.sdk.min) ? pkg.sdk.min : pkg.sdk.min.startsWith('2.') ? '2.0.0' : '1.1.0';
+    const sdk = ['2.3.0','2.4.0','2.5.0','2.6.0','2.7.0','2.8.0','2.9.0','2.10.0','2.11.0'].includes(pkg.sdk.min) ? pkg.sdk.min : pkg.sdk.min.startsWith('2.') ? '2.0.0' : '1.1.0';
     const root = 'https://moi-meta.github.io/moi/v' + sdk + '/#' + key(pkg);
     const rows = document.createDocumentFragment();
     for (const entry of record.entries) {
@@ -275,6 +275,9 @@ function showPackage(id) {
   byId('command').textContent = 'moi add ' + key(pkg) + option +
     ' --registry https://moi-meta.github.io/moi-registry/' + index;
   let snippet = examples.get(name) || '(import ' + name + ')';
+  if (name === 'moi-markdown' && pkg.version === '0.1.0-preview.7') {
+    snippet = '(import moi-markdown:markdown)\n(markdown/preview :article "# Notes\\n\\nLong paragraphs wrap to the available width.")';
+  }
   if (name === 'moi-charts' && !preview(pkg)) {
     snippet = /^1\.(?:[1-9]\d*)\./.test(pkg.version)
       ? "(import moi-charts:charts)\n(charts/chart :visits\n  (charts/labels '(\"Direct\" \"Social\" \"Search\"))\n  (charts/pie \"Visits\" '(40 25 35))\n  (charts/hover-animation .16 :ease-out)\n  (charts/slice-expand 5))"
