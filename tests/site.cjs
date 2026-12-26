@@ -163,8 +163,8 @@ async function check(browser, url) {
       assert((await command.innerText()).endsWith('/'+index),pin);
       if (pkg.name === 'moi-charts' && !pkg.version.includes('-')) {
         const [major, minor] = pkg.version.split('.').map(Number);
-        const level = major > 0 ? 10 : minor;
-        const snippet = level >= 9 ? 'charts/heatmap' : level === 8 ? 'output/csv'
+        const level = major > 0 ? 10 + minor : minor;
+        const snippet = level >= 11 ? 'charts/hover-animation' : level >= 9 ? 'charts/heatmap' : level === 8 ? 'output/csv'
           : level === 7 ? 'charts/log-scale' : level === 6 ? 'charts/doughnut'
           : level === 5 ? 'scale/zoom' : level === 4 ? 'charts/dataset' : 'charts/gauge';
         assert.ok((await page.innerText('#snippet')).includes(snippet));
@@ -179,7 +179,8 @@ async function check(browser, url) {
           [7, ['calendar-scale', 'log-scale', 'gradient', 'tooltip-view', 'calendar-ticks']],
           [8, ['prepare', 'inspect-sample', 'snapshot', 'output/png', 'output/svg', 'output/csv']],
           [9, ['candlesticks', 'ohlc', 'box-plot', 'histogram', 'heatmap', 'matrix-labels',
-               'waterfall', 'scale/live-trace', 'scale/push-sample!', 'scale/trace-at']]
+               'waterfall', 'scale/live-trace', 'scale/push-sample!', 'scale/trace-at']],
+          [11, ['hover-animation', 'hover-highlight', 'bar-indicator', 'slice-gap', 'slice-expand', 'slice-outline']]
         ]) {
           for (const method of methods) {
             assert.equal(await page.locator('#api a[href$="/'+method+'"]').count(),
