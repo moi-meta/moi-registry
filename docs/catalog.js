@@ -264,7 +264,9 @@ function showPackage(id) {
     ' --registry https://moi-meta.github.io/moi-registry/' + index;
   let snippet = examples.get(name) || '(import ' + name + ')';
   if (name === 'moi-charts' && !preview(pkg)) {
-    snippet = pkg.version === '0.6.0'
+    snippet = pkg.version === '0.7.0'
+      ? "(import moi-charts:charts)\n(charts/chart :effort\n  (charts/x-axis (charts/log-scale))\n  (charts/line-series \"Power\" '((1 780) (10 620) (60 415))\n    (charts/point-shape :diamond 5)))"
+      : pkg.version === '0.6.0'
       ? "(import moi-charts:charts)\n(charts/chart :fuel\n  (charts/labels '(\"Carbs\" \"Fat\" \"Protein\"))\n  (charts/doughnut \"Calories\" '(972 648 540)))"
       : pkg.version === '0.5.0'
       ? "(import moi-charts/scale)\n(scale/zoom '(0 600) '(0 600) 2 1/2)"
