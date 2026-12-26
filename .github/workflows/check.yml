@@ -24,7 +24,7 @@ jobs:
           - version: '2.10.0'
             revision: 4ed47f4147eea4847a24ef44a07815ac0d6646b2
           - version: '2.11.0'
-            revision: 17fc0d8de32b189590c68b2955801010db89211f
+            revision: 4f1888f1d650d5663046d90f44cec34e6192c225
           - version: '2.6.0'
             revision: 88084657817b86de75341cbadc1e05a7da745767
           - version: '2.5.0'
