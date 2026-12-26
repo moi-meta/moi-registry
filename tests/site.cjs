@@ -156,7 +156,7 @@ async function check(browser, url) {
       assert.equal(await page.textContent('#digest'),pkg.sha256,pin);
       await page.waitForSelector('#api summary');
       const sdk = pin === 'moi-i18n@0.7.0' ? '2.11.0' :
-        ['2.3.0','2.4.0','2.5.0','2.6.0','2.7.0','2.8.0','2.9.0','2.10.0','2.11.0'].includes(pkg.sdk.min) ? pkg.sdk.min : pkg.sdk.min.startsWith('2.') ? '2.0.0' : '1.1.0';
+        ['2.3.0','2.4.0','2.5.0','2.6.0','2.7.0','2.8.0','2.9.0','2.10.0','2.11.0','2.12.0'].includes(pkg.sdk.min) ? pkg.sdk.min : pkg.sdk.min.startsWith('2.') ? '2.0.0' : '1.1.0';
       if (pin === 'moi-i18n@0.7.0' || pin === 'moi-i18n@0.6.0') {
         const numeric = pin === 'moi-i18n@0.7.0';
         assert.equal((await page.innerText('#snippet')).includes('i18n/parse-number'), numeric);
@@ -178,7 +178,8 @@ async function check(browser, url) {
       if (pkg.name === 'moi-charts' && !pkg.version.includes('-')) {
         const [major, minor] = pkg.version.split('.').map(Number);
         const level = major > 0 ? 10 + minor : minor;
-        const snippet = level >= 11 ? 'charts/hover-animation' : level >= 9 ? 'charts/heatmap' : level === 8 ? 'output/csv'
+        const snippet = level === 12 ? 'charts/line-style 2 7 4 -2'
+          : level >= 11 ? 'charts/hover-animation' : level >= 9 ? 'charts/heatmap' : level === 8 ? 'output/csv'
           : level === 7 ? 'charts/log-scale' : level === 6 ? 'charts/doughnut'
           : level === 5 ? 'scale/zoom' : level === 4 ? 'charts/dataset' : 'charts/gauge';
         assert.ok((await page.innerText('#snippet')).includes(snippet));
