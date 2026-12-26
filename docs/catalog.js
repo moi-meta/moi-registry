@@ -264,7 +264,11 @@ function showPackage(id) {
     ' --registry https://moi-meta.github.io/moi-registry/' + index;
   let snippet = examples.get(name) || '(import ' + name + ')';
   if (name === 'moi-charts' && !preview(pkg)) {
-    snippet = pkg.version === '0.7.0'
+    snippet = pkg.version === '1.0.0' || pkg.version === '0.9.0'
+      ? "(import moi-charts:charts)\n(charts/chart :visits\n  (charts/title \"Visits by day\")\n  (charts/heatmap \"Visits\" '((3 8 4) (9 1 5))\n    (charts/matrix-labels '(\"Mon\" \"Tue\" \"Wed\") '(\"AM\" \"PM\"))))"
+      : pkg.version === '0.8.0'
+      ? "(import\n  moi-charts:charts\n  moi-charts/output)\n(def chart (charts/prepare (charts/bar-series \"Run\" '(4 7 6))))\n(output/csv (charts/rows chart))"
+      : pkg.version === '0.7.0'
       ? "(import moi-charts:charts)\n(charts/chart :effort\n  (charts/x-axis (charts/log-scale))\n  (charts/line-series \"Power\" '((1 780) (10 620) (60 415))\n    (charts/point-shape :diamond 5)))"
       : pkg.version === '0.6.0'
       ? "(import moi-charts:charts)\n(charts/chart :fuel\n  (charts/labels '(\"Carbs\" \"Fat\" \"Protein\"))\n  (charts/doughnut \"Calories\" '(972 648 540)))"
