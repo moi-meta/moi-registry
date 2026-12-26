@@ -155,7 +155,7 @@ async function check(browser, url) {
       await active.waitFor();
       assert.equal(await page.textContent('#digest'),pkg.sha256,pin);
       await page.waitForSelector('#api summary');
-      const sdk = ['2.3.0','2.4.0','2.5.0','2.6.0','2.7.0','2.8.0','2.9.0'].includes(pkg.sdk.min) ? pkg.sdk.min : pkg.sdk.min.startsWith('2.') ? '2.0.0' : '1.1.0';
+      const sdk = ['2.3.0','2.4.0','2.5.0','2.6.0','2.7.0','2.8.0','2.9.0','2.10.0'].includes(pkg.sdk.min) ? pkg.sdk.min : pkg.sdk.min.startsWith('2.') ? '2.0.0' : '1.1.0';
       assert.equal(await page.getAttribute('#reference','href'), 'https://moi-meta.github.io/moi/v'+sdk+'/#'+pin);
       assert.equal(await page.getAttribute('#docs','href'),pkg.documentation,pin);
       assert((await command.innerText()).startsWith('moi add '+pin+' '),pin);
@@ -190,7 +190,7 @@ async function check(browser, url) {
       } else if (pin === 'moi-charts@0.1.0-preview.5') {
         assert.match(await page.innerText('#snippet'),/chart\/bars/);
       }
-      if (pin === 'moi-bluetooth@0.2.0') {
+      if (['moi-bluetooth@0.2.0','moi-bluetooth@0.3.0'].includes(pin)) {
         const base = await command.innerText();
         await page.locator('input[value="discovery"]').check();
         await page.locator('input[value="ble"]').check();
