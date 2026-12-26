@@ -161,22 +161,30 @@ async function check(browser, url) {
       assert((await command.innerText()).startsWith('moi add '+pin+' '),pin);
       const index = pkg.sdk.min.startsWith('2.') ? 'registry-sdk2.json' : 'registry-v2.json';
       assert((await command.innerText()).endsWith('/'+index),pin);
-      if (['moi-charts@0.7.0','moi-charts@0.6.0','moi-charts@0.5.0','moi-charts@0.4.0','moi-charts@0.3.0','moi-charts@0.2.0','moi-charts@0.1.0'].includes(pin)) {
-        assert.match(await page.innerText('#snippet'),pkg.version === '0.7.0' ? /charts\/log-scale/ : pkg.version === '0.6.0' ? /charts\/doughnut/ : pkg.version === '0.5.0' ? /scale\/zoom/ : pkg.version === '0.4.0' ? /charts\/dataset/ : /charts\/gauge/);
+      if (pkg.name === 'moi-charts' && !pkg.version.includes('-')) {
+        const [major, minor] = pkg.version.split('.').map(Number);
+        const level = major > 0 ? 10 : minor;
+        const snippet = level >= 9 ? 'charts/heatmap' : level === 8 ? 'output/csv'
+          : level === 7 ? 'charts/log-scale' : level === 6 ? 'charts/doughnut'
+          : level === 5 ? 'scale/zoom' : level === 4 ? 'charts/dataset' : 'charts/gauge';
+        assert.ok((await page.innerText('#snippet')).includes(snippet));
         const trend = page.locator('#api a[href$="/trend"]');
-        const chartSdk = pkg.sdk.min;
-        assert.equal(await trend.getAttribute('href'),'https://moi-meta.github.io/moi/v'+chartSdk+'/#'+pin+'/trend');
-        assert.equal(await page.locator('#api a[href$="/columns"]').count(), pkg.version === '0.1.0' ? 0 : 1);
-        assert.equal(await page.locator('#api a[href$="/inspection"]').count(), ['0.3.0', '0.4.0', '0.5.0', '0.6.0', '0.7.0'].includes(pkg.version) ? 1 : 0);
-        assert.equal(await page.locator('#api a[href$="/timeline"]').count(), ['0.4.0', '0.5.0', '0.6.0', '0.7.0'].includes(pkg.version) ? 1 : 0);
-        for (const method of ['pinchable', 'viewport', 'append-sample']) {
-          assert.equal(await page.locator('#api a[href$="/'+method+'"]').count(), ['0.5.0','0.6.0', '0.7.0'].includes(pkg.version) ? 1 : 0);
-        }
-        for (const method of ['chart', 'legend', 'bubble-series', 'doughnut', 'radar', 'polar-area']) {
-          assert.equal(await page.locator('#api a[href$="/'+method+'"]').count(), ['0.6.0', '0.7.0'].includes(pkg.version) ? 1 : 0);
-        }
-        for (const method of ['calendar-scale', 'log-scale', 'gradient', 'tooltip-view', 'calendar-ticks']) {
-          assert.equal(await page.locator('#api a[href$="/'+method+'"]').count(), pkg.version === '0.7.0' ? 1 : 0);
+        assert.equal(await trend.getAttribute('href'),'https://moi-meta.github.io/moi/v'+pkg.sdk.min+'/#'+pin+'/trend');
+        for (const [introduced, methods] of [
+          [2, ['columns']],
+          [3, ['inspection']],
+          [4, ['timeline']],
+          [5, ['pinchable', 'viewport', 'append-sample']],
+          [6, ['chart', 'legend', 'bubble-series', 'doughnut', 'radar', 'polar-area']],
+          [7, ['calendar-scale', 'log-scale', 'gradient', 'tooltip-view', 'calendar-ticks']],
+          [8, ['prepare', 'inspect-sample', 'snapshot', 'output/png', 'output/svg', 'output/csv']],
+          [9, ['candlesticks', 'ohlc', 'box-plot', 'histogram', 'heatmap', 'matrix-labels',
+               'waterfall', 'scale/live-trace', 'scale/push-sample!', 'scale/trace-at']]
+        ]) {
+          for (const method of methods) {
+            assert.equal(await page.locator('#api a[href$="/'+method+'"]').count(),
+              level >= introduced ? 1 : 0, pin+' '+method);
+          }
         }
       } else if (pin === 'moi-charts@0.1.0-preview.5') {
         assert.match(await page.innerText('#snippet'),/chart\/bars/);
