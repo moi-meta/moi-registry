@@ -188,7 +188,7 @@ function showFeatures(pkg, features) {
     if (pkg.name === 'moi-bluetooth' && names.length) {
       const owner = names.reduce((child, name) => '(' + name + '/service :' + name + ' ' + child + ')', 'content');
       byId('snippet').textContent = '(import\n  moi-bluetooth/' + names.join('\n  moi-bluetooth/') +
-        ')\n' + owner + '\n;; Scanning requires androidNeverForLocation in moi.json';
+        ')\n' + owner + '\n;; Android scanning requires androidNeverForLocation in moi.json';
       return;
     }
     byId('snippet').textContent = pkg.name === 'moi-network' && names.includes('multicast')
@@ -204,7 +204,7 @@ async function showReference(pkg) {
     const record = (await response.json()).find(p => key(p) === key(pkg) && p.sha256 === pkg.sha256);
     if (!record?.entries.length) throw Error();
     showFeatures(pkg, record.features);
-    const sdk = ['2.3.0','2.4.0','2.5.0','2.6.0','2.7.0','2.8.0','2.9.0'].includes(pkg.sdk.min) ? pkg.sdk.min : pkg.sdk.min.startsWith('2.') ? '2.0.0' : '1.1.0';
+    const sdk = ['2.3.0','2.4.0','2.5.0','2.6.0','2.7.0','2.8.0','2.9.0','2.10.0'].includes(pkg.sdk.min) ? pkg.sdk.min : pkg.sdk.min.startsWith('2.') ? '2.0.0' : '1.1.0';
     const root = 'https://moi-meta.github.io/moi/v' + sdk + '/#' + key(pkg);
     const rows = document.createDocumentFragment();
     for (const entry of record.entries) {
