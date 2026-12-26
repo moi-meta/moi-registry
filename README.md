@@ -4,6 +4,8 @@
 
 Choose from 30 packages for imaging, barcodes, Bluetooth, charts, LAN discovery, cursor themes, CSV, dates, PDF reports, data protection, preferences, UI, localization, concurrency, media, advertising and purchases. [The directory](PACKAGES.md) lists working examples and supported targets. Twenty-one stable packages cover all six targets. Seven support Android only, one covers all desktop targets, and the Markdown preview targets Windows and Android.
 
+[moi-i18n 0.7.0](https://moi-meta.github.io/moi-registry/?package=moi-i18n%400.7.0) accepts Latin, Persian and Arabic-Indic digits in the same field on stable moi 2.x. Use `ascii-digits` for search and `parse-number` for exact decimal values. Install from the live index with `moi add moi-i18n@0.7.0 --registry https://moi-meta.github.io/moi-registry/registry-sdk2.json`.
+
 With SDK 2.11, [moi-markdown 0.1.0-preview.7](https://moi-meta.github.io/moi-registry/?package=moi-markdown%400.1.0-preview.7) wraps previews to the available width. Use `moi add moi-markdown@0.1.0-preview.7` to select this prerelease.
 
 On SDK 2.9, [moi-imaging](https://moi-meta.github.io/moi-registry/?package=moi-imaging) handles image formats and pixel transforms. [moi-barcode](https://moi-meta.github.io/moi-registry/?package=moi-barcode) generates and reads codes from bitmaps and camera frames.

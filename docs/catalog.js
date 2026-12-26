@@ -71,6 +71,8 @@ const detail = byId('details');
 const results = byId('results');
 const query = new URLSearchParams(location.search);
 const key = pkg => pkg.name + '@' + pkg.version;
+// Some packages support SDKs older than the first reference that includes them.
+const referenceVersions = new Map([['moi-i18n@0.7.0', '2.11.0']]);
 const labels = new Map([...platform.options].map(opt => [opt.value, opt.text]));
 const packages = new Map();
 const flavors = new Map([['moi-google-ads','play'], ['moi-google-billing','play'],
@@ -204,7 +206,8 @@ async function showReference(pkg) {
     const record = (await response.json()).find(p => key(p) === key(pkg) && p.sha256 === pkg.sha256);
     if (!record?.entries.length) throw Error();
     showFeatures(pkg, record.features);
-    const sdk = ['2.3.0','2.4.0','2.5.0','2.6.0','2.7.0','2.8.0','2.9.0','2.10.0','2.11.0'].includes(pkg.sdk.min) ? pkg.sdk.min : pkg.sdk.min.startsWith('2.') ? '2.0.0' : '1.1.0';
+    const sdk = referenceVersions.get(key(pkg)) ||
+      (['2.3.0','2.4.0','2.5.0','2.6.0','2.7.0','2.8.0','2.9.0','2.10.0','2.11.0'].includes(pkg.sdk.min) ? pkg.sdk.min : pkg.sdk.min.startsWith('2.') ? '2.0.0' : '1.1.0');
     const root = 'https://moi-meta.github.io/moi/v' + sdk + '/#' + key(pkg);
     const rows = document.createDocumentFragment();
     for (const entry of record.entries) {
@@ -275,6 +278,9 @@ function showPackage(id) {
   byId('command').textContent = 'moi add ' + key(pkg) + option +
     ' --registry https://moi-meta.github.io/moi-registry/' + index;
   let snippet = examples.get(name) || '(import ' + name + ')';
+  if (key(pkg) === 'moi-i18n@0.7.0') {
+    snippet = '(import moi-i18n:i18n)\n(i18n/ascii-digits "A۰١2")\n(i18n/parse-number :fa "۱٬۲۳۴٫۵۰")';
+  }
   if (name === 'moi-markdown' && pkg.version === '0.1.0-preview.7') {
     snippet = '(import moi-markdown:markdown)\n(markdown/preview :article "# Notes\\n\\nLong paragraphs wrap to the available width.")';
   }
