@@ -8,7 +8,7 @@ Choose from 30 packages for imaging, barcodes, Bluetooth, charts, LAN discovery,
 
 With SDK 2.11, [moi-markdown 0.1.0-preview.7](https://moi-meta.github.io/moi-registry/?package=moi-markdown%400.1.0-preview.7) wraps previews to the available width. Use `moi add moi-markdown@0.1.0-preview.7` to select this prerelease.
 
-On SDK 2.9, [moi-imaging](https://moi-meta.github.io/moi-registry/?package=moi-imaging) handles image formats and pixel transforms. [moi-barcode](https://moi-meta.github.io/moi-registry/?package=moi-barcode) generates and reads codes from bitmaps and camera frames.
+On SDK 2.9, [moi-imaging](https://moi-meta.github.io/moi-registry/?package=moi-imaging) 0.2.0 handles image formats, tone controls, color matrices, alpha-aware blur, sharpening and layer compositing. [moi-barcode](https://moi-meta.github.io/moi-registry/?package=moi-barcode) generates and reads codes from bitmaps and camera frames.
 
 On SDK 2.10 or newer, [moi-bluetooth 0.3.0](https://moi-meta.github.io/moi-registry/?package=moi-bluetooth) starts with paired Classic devices on Windows, Linux, macOS and Android. Use `moi add moi-bluetooth --features ble,discovery` to opt into both scanning features. On Android, only set `"androidNeverForLocation": true` in `moi.json` if your app never derives physical location from scan results.
 
