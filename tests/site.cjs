@@ -155,7 +155,7 @@ async function check(browser, url) {
       await active.waitFor();
       assert.equal(await page.textContent('#digest'),pkg.sha256,pin);
       await page.waitForSelector('#api summary');
-      const sdk = ['moi-network@0.3.0','moi-imaging@0.3.0'].includes(pin) ? '2.14.0' : pin === 'moi-imaging@0.2.0' ? '2.12.0' : pin === 'moi-i18n@0.7.0' ? '2.11.0' :
+      const sdk = ['moi-network@0.4.0','moi-network@0.3.0','moi-imaging@0.3.0'].includes(pin) ? '2.14.0' : pin === 'moi-imaging@0.2.0' ? '2.12.0' : pin === 'moi-i18n@0.7.0' ? '2.11.0' :
         ['2.3.0','2.4.0','2.5.0','2.6.0','2.7.0','2.8.0','2.9.0','2.10.0','2.11.0','2.12.0'].includes(pkg.sdk.min) ? pkg.sdk.min : pkg.sdk.min.startsWith('2.') ? '2.0.0' : '1.1.0';
       if (pkg.name === 'moi-imaging') {
         const photos = pin === 'moi-imaging@0.3.0';
@@ -228,8 +228,10 @@ async function check(browser, url) {
         await page.locator('input[value="ble"]').uncheck();
         assert.equal(await command.innerText(),base);
       }
-      if (pin === 'moi-network@0.2.0' || pin === 'moi-network@0.3.0') {
-        const clients = pin === 'moi-network@0.3.0';
+      if (['moi-network@0.2.0','moi-network@0.3.0','moi-network@0.4.0'].includes(pin)) {
+        const clients = pin !== 'moi-network@0.2.0';
+        const resolver = pin === 'moi-network@0.4.0';
+        assert.equal(await page.locator('#api a[href$="/tcp/resolve"]').count(),resolver ? 1 : 0);
         assert.equal(await page.locator('#features input').count(),clients ? 3 : 1);
         for (const route of ['tcp/perform','tcp/read!','tcp/write-all!','cost/perform']) {
           assert.equal(await page.locator('#api a[href$="/'+route+'"]').count(),clients ? 1 : 0);
@@ -249,6 +251,7 @@ async function check(browser, url) {
           await page.locator('input[value="cost"]').check();
           assert.equal(await command.innerText(),base.replace(' --registry ', ' --features cost,tcp --registry '));
           assert.match(await page.innerText('#snippet'),/cost\/perform[\s\S]*tcp\/read!/);
+          assert.equal((await page.innerText('#snippet')).includes('tcp/resolve :addresses "localhost" :auto 3'),resolver);
           await input.check();
           assert.match(await command.innerText(),/--features cost,multicast,tcp /);
           await page.locator('input[value="tcp"]').uncheck();
