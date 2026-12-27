@@ -130,23 +130,23 @@ async function check(browser, url) {
   assert.match(await page.title(),/moi-spectrum v2\.2\.0/);
   await page.goto(url+'?package=moi-crypto');
   await page.locator('#api summary').filter({hasText:'moi-crypto/unseal'}).click();
-  assert.equal(await page.locator('#api details').count(),6);
+  assert.equal(await page.locator('#api details').count(),11);
   const opened = page.locator('#api details[open]');
   assert.match(await opened.innerText(),/default empty bytevector/);
   assert.match(await opened.innerText(),/moi-crypto\/unseal key envelope context/);
-  assert.match(await opened.locator('a').getAttribute('href'),/v2\.0\.0\/#moi-crypto@0\.4\.0\/unseal$/);
+  assert.match(await opened.locator('a').getAttribute('href'),/v2\.14\.0\/#moi-crypto@0\.5\.0\/unseal$/);
   await layouts(page, 'reference');
   await page.getByRole('link',{name:'v0.2.0',exact:true}).click();
   await page.locator('#reference').waitFor();
   assert.match(await page.getAttribute('#reference','href'),/#moi-crypto@0\.2\.0$/);
   assert((await page.locator('#details').innerText()).includes('1.0.0-rc.1, 1.0.0-rc.2'));
   if (!process.argv[2]) {
-    await page.route('**/reference.json',r => r.fulfill({json:[{name:'moi-crypto',version:'0.4.0',
+    await page.route('**/reference.json',r => r.fulfill({json:[{name:'moi-crypto',version:'0.5.0',
       sha256:'stale',entries:[{name:'invalid',symbol:'bad',module:'moi-crypto'}]}]}));
     await page.goto(url+'?package=moi-crypto');
     await page.waitForSelector('#api p');
     assert.equal(await page.locator('#reference').isVisible(),false);
-    assert((await command.innerText()).startsWith('moi add moi-crypto@0.4.0 '));
+    assert((await command.innerText()).startsWith('moi add moi-crypto@0.5.0 '));
     await page.unroute('**/reference.json');
     // Every existing pin must still be addressable.
     for (const pkg of packages) {
@@ -155,8 +155,15 @@ async function check(browser, url) {
       await active.waitFor();
       assert.equal(await page.textContent('#digest'),pkg.sha256,pin);
       await page.waitForSelector('#api summary');
-      const sdk = ['moi-network@0.6.0','moi-network@0.5.0','moi-network@0.4.0','moi-network@0.3.0','moi-imaging@0.3.0'].includes(pin) ? '2.14.0' : pin === 'moi-imaging@0.2.0' ? '2.12.0' : pin === 'moi-i18n@0.7.0' ? '2.11.0' :
+      const sdk = ['moi-crypto@0.5.0','moi-network@0.6.0','moi-network@0.5.0','moi-network@0.4.0','moi-network@0.3.0','moi-imaging@0.3.0'].includes(pin) ? '2.14.0' : pin === 'moi-imaging@0.2.0' ? '2.12.0' : pin === 'moi-i18n@0.7.0' ? '2.11.0' :
         ['2.3.0','2.4.0','2.5.0','2.6.0','2.7.0','2.8.0','2.9.0','2.10.0','2.11.0','2.12.0'].includes(pkg.sdk.min) ? pkg.sdk.min : pkg.sdk.min.startsWith('2.') ? '2.0.0' : '1.1.0';
+      if (pkg.name === 'moi-crypto') {
+        const streaming = pin === 'moi-crypto@0.5.0';
+        assert.equal((await page.innerText('#snippet')).includes('crypto/sha256-port'), streaming);
+        for (const method of ['sha256','sha256-port','sha256-start','sha256-update!','sha256-finish!']) {
+          assert.equal(await page.locator('#api a[href$="/'+method+'"]').count(), streaming ? 1 : 0, pin+' '+method);
+        }
+      }
       if (pkg.name === 'moi-imaging') {
         const photos = pin === 'moi-imaging@0.3.0';
         assert.equal((await page.innerText('#snippet')).includes('imaging/decode-to-fit'), photos);

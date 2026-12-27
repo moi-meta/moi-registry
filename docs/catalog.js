@@ -79,7 +79,8 @@ const referenceVersions = new Map([
   ['moi-network@0.3.0', '2.14.0'],
   ['moi-network@0.4.0', '2.14.0'],
   ['moi-network@0.5.0', '2.14.0'],
-  ['moi-network@0.6.0', '2.14.0']
+  ['moi-network@0.6.0', '2.14.0'],
+  ['moi-crypto@0.5.0', '2.14.0']
 ]);
 const labels = new Map([...platform.options].map(opt => [opt.value, opt.text]));
 const packages = new Map();
@@ -305,6 +306,9 @@ function showPackage(id) {
   byId('command').textContent = 'moi add ' + key(pkg) + option +
     ' --registry https://moi-meta.github.io/moi-registry/' + index;
   let snippet = examples.get(name) || '(import ' + name + ')';
+  if (key(pkg) === 'moi-crypto@0.5.0') {
+    snippet = '(import moi-crypto:crypto)\n\n(defn identify [input]\n  (crypto/sha256-port input))';
+  }
   if (key(pkg) === 'moi-imaging@0.3.0') {
     snippet = '(import\n  moi/canvas\n  moi-imaging:imaging)\n\n(defn preview [bytes]\n  (let [photo (imaging/decode-to-fit bytes 400 1024)]\n    (if (canvas/bitmap? photo)\n      (imaging/blur photo 3)\n      photo)))';
   }
