@@ -77,7 +77,8 @@ const referenceVersions = new Map([
   ['moi-imaging@0.2.0', '2.12.0'],
   ['moi-imaging@0.3.0', '2.14.0'],
   ['moi-network@0.3.0', '2.14.0'],
-  ['moi-network@0.4.0', '2.14.0']
+  ['moi-network@0.4.0', '2.14.0'],
+  ['moi-network@0.5.0', '2.14.0']
 ]);
 const labels = new Map([...platform.options].map(opt => [opt.value, opt.text]));
 const packages = new Map();
@@ -203,12 +204,15 @@ function showFeatures(pkg, features) {
       const lines = ['(import\n  moi-network/' + names.join('\n  moi-network/') + ')'];
       if (names.includes('cost')) lines.push(';; Return the effect from update', '(cost/perform :network-cost)');
       if (names.includes('multicast')) lines.push(';; Wrap the receiving view', '(multicast/listen :lan searching? content)');
-      if (names.includes('tcp') && pkg.version === '0.4.0') lines.push(
+      if (names.includes('tcp') && pkg.version !== '0.3.0') lines.push(
         ';; Return either effect from update', '(tcp/resolve :addresses "localhost" :auto 3)',
         '(tcp/perform :hello "localhost" 9000', '  (fn [client report cancelled?]',
         '    (tcp/read! client 256 2)) 5 2 :auto)');
       else if (names.includes('tcp')) lines.push(';; Read one chunk or EOF on a worker',
         '(tcp/perform :hello "127.0.0.1" 9000', '  (fn [client report cancelled?]', '    (tcp/read! client 256 2)) 5 2)');
+      if (names.includes('tls')) lines.push(';; Return the effect from update',
+        '(tls/perform :service "example.org" 443', '  (fn [client report cancelled?]',
+        '    (tls/version client)) \'("http/1.1") 15 10 :auto)');
       byId('snippet').textContent = lines.join('\n');
       return;
     }
