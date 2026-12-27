@@ -14,7 +14,7 @@ On SDK 2.10 or newer, [moi-bluetooth 0.3.0](https://moi-meta.github.io/moi-regis
 
 [moi-charts 1.2.0](https://moi-meta.github.io/moi-registry/?package=moi-charts%401.2.0) uses moi 2.12 to keep dashed lines and radar outlines aligned in the app and in SVG and PNG exports. SDKs 2.7 through 2.11 can keep 1.1.0.
 
-On SDK 2.4 or newer, [moi-network](https://moi-meta.github.io/moi-registry/?package=moi-network) has an optional multicast checkbox. Checking it adds `--features multicast` to the copyable install command. Ordinary UDP builds keep both Android Wi-Fi permissions out. Existing `moi-multicast` pins remain available.
+On SDK 2.4 or newer, [moi-network 0.3.0](https://moi-meta.github.io/moi-registry/?package=moi-network%400.3.0) offers independent checkboxes for TCP clients, advisory network cost and Android Wi-Fi multicast. Select TCP and cost to copy a command with `--features cost,tcp` and see both imports. UDP alone needs none of these features. Existing `moi-multicast` and older network pins remain available.
 
 The explorer shows each package once and prefers the newest matching stable release. Open [moi-forms](https://moi-meta.github.io/moi-registry/?package=moi-forms) to browse all its versions, or link directly to [moi-forms 0.1.0](https://moi-meta.github.io/moi-registry/?package=moi-forms%400.1.0). Each version has its own install command, documentation, targets, SDK range, dependency pins and checksum. Returning to the results keeps your search and filters.
 
