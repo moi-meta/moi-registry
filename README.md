@@ -20,13 +20,13 @@ The explorer shows each package once and prefers the newest matching stable rele
 
 Install [billing and banner providers](PACKAGES.md#android-purchases-and-banners) individually. SDK 2.3 adds Adivery rewarded video alongside banner ads. Check the minimum SDK on each release. Earlier SDKs can select a compatible version on each package page. Each package includes a sample project with the required flavor settings.
 
-[Search the public API](https://moi-meta.github.io/moi/v2.14.0/) or browse [the moi-crypto API](https://moi-meta.github.io/moi-registry/?package=moi-crypto%400.5.0). Run `moi api show moi-crypto/sha256-update!` offline to see both signatures, parameter types, failure behavior and examples before installing.
+[Search the public API](https://moi-meta.github.io/moi/v2.15.0/) or browse [the moi-crypto API](https://moi-meta.github.io/moi-registry/?package=moi-crypto%400.5.0). Run `moi api show moi-crypto/sha256-update!` offline to see both signatures, parameter types, failure behavior and examples before installing.
 
-The latest releases of all 30 packages include `moi-editor.json` for VS Code and Zed. Use SDK 2.14.0 and run `moi deps .` in your project. [See how package-defined forms work](https://github.com/moi-meta/moi/blob/main/docs/extensions.md). Existing projects can keep their previous pins.
+The latest releases of all 30 packages include `moi-editor.json` for VS Code and Zed. Use SDK 2.15.0 and run `moi deps .` in your project. [See how package-defined forms work](https://github.com/moi-meta/moi/blob/main/docs/extensions.md). Existing projects can keep their previous pins.
 
 ## Install from a project
 
-The [SDK](https://github.com/moi-meta/moi#installation) ships a snapshot of the index. Use the explicit versions below with SDK 2.14.0. For SDK 1.1.0, follow **For SDK 1.1** on the package page or omit the version for stable packages. The resolver selects a compatible release.
+The [SDK](https://github.com/moi-meta/moi#installation) ships a snapshot of the index. Use the explicit versions below with SDK 2.15.0. For SDK 1.1.0, follow **For SDK 1.1** on the package page or omit the version for stable packages. The resolver selects a compatible release.
 
 ```sh
 moi search sound
