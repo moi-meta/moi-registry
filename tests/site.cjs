@@ -155,7 +155,7 @@ async function check(browser, url) {
       await active.waitFor();
       assert.equal(await page.textContent('#digest'),pkg.sha256,pin);
       await page.waitForSelector('#api summary');
-      const sdk = pin === 'moi-imaging@0.3.0' ? '2.14.0' : pin === 'moi-imaging@0.2.0' ? '2.12.0' : pin === 'moi-i18n@0.7.0' ? '2.11.0' :
+      const sdk = ['moi-network@0.3.0','moi-imaging@0.3.0'].includes(pin) ? '2.14.0' : pin === 'moi-imaging@0.2.0' ? '2.12.0' : pin === 'moi-i18n@0.7.0' ? '2.11.0' :
         ['2.3.0','2.4.0','2.5.0','2.6.0','2.7.0','2.8.0','2.9.0','2.10.0','2.11.0','2.12.0'].includes(pkg.sdk.min) ? pkg.sdk.min : pkg.sdk.min.startsWith('2.') ? '2.0.0' : '1.1.0';
       if (pkg.name === 'moi-imaging') {
         const photos = pin === 'moi-imaging@0.3.0';
@@ -228,7 +228,12 @@ async function check(browser, url) {
         await page.locator('input[value="ble"]').uncheck();
         assert.equal(await command.innerText(),base);
       }
-      if (pin === 'moi-network@0.2.0') {
+      if (pin === 'moi-network@0.2.0' || pin === 'moi-network@0.3.0') {
+        const clients = pin === 'moi-network@0.3.0';
+        assert.equal(await page.locator('#features input').count(),clients ? 3 : 1);
+        for (const route of ['tcp/perform','tcp/read!','tcp/write-all!','cost/perform']) {
+          assert.equal(await page.locator('#api a[href$="/'+route+'"]').count(),clients ? 1 : 0);
+        }
         const input = page.getByRole('checkbox', {name:/multicast/i});
         const base = await command.innerText();
         assert(!base.includes('--features'));
@@ -238,6 +243,21 @@ async function check(browser, url) {
         await layouts(page, 'network');
         await input.uncheck();
         assert.equal(await command.innerText(),base);
+        if (clients) {
+          const initial = await page.innerText('#snippet');
+          await page.locator('input[value="tcp"]').check();
+          await page.locator('input[value="cost"]').check();
+          assert.equal(await command.innerText(),base.replace(' --registry ', ' --features cost,tcp --registry '));
+          assert.match(await page.innerText('#snippet'),/cost\/perform[\s\S]*tcp\/read!/);
+          await input.check();
+          assert.match(await command.innerText(),/--features cost,multicast,tcp /);
+          await page.locator('input[value="tcp"]').uncheck();
+          assert.doesNotMatch(await page.innerText('#snippet'),/tcp\//);
+          await page.locator('input[value="cost"]').uncheck();
+          await input.uncheck();
+          assert.equal(await page.innerText('#snippet'),initial);
+          assert.equal(await command.innerText(),base);
+        }
       } else if (pkg.name === 'moi-bluetooth') {
         assert(await page.locator('#features').isVisible(),pin);
         assert.equal(await page.locator('#features input').count(),pkg.version === '0.1.0' ? 1 : 2);

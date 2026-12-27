@@ -75,7 +75,8 @@ const key = pkg => pkg.name + '@' + pkg.version;
 const referenceVersions = new Map([
   ['moi-i18n@0.7.0', '2.11.0'],
   ['moi-imaging@0.2.0', '2.12.0'],
-  ['moi-imaging@0.3.0', '2.14.0']
+  ['moi-imaging@0.3.0', '2.14.0'],
+  ['moi-network@0.3.0', '2.14.0']
 ]);
 const labels = new Map([...platform.options].map(opt => [opt.value, opt.text]));
 const packages = new Map();
@@ -197,8 +198,16 @@ function showFeatures(pkg, features) {
         ')\n' + owner + '\n;; Android scanning requires androidNeverForLocation in moi.json';
       return;
     }
-    byId('snippet').textContent = pkg.name === 'moi-network' && names.includes('multicast')
-      ? examples.get('moi-multicast').replace('moi-multicast:multicast','moi-network/multicast') : snippet;
+    if (pkg.name === 'moi-network' && names.length) {
+      const lines = ['(import\n  moi-network/' + names.join('\n  moi-network/') + ')'];
+      if (names.includes('cost')) lines.push(';; Return the effect from update', '(cost/perform :network-cost)');
+      if (names.includes('multicast')) lines.push(';; Wrap the receiving view', '(multicast/listen :lan searching? content)');
+      if (names.includes('tcp')) lines.push(';; Read one chunk or EOF on a worker',
+        '(tcp/perform :hello "127.0.0.1" 9000', '  (fn [client report cancelled?]', '    (tcp/read! client 256 2)) 5 2)');
+      byId('snippet').textContent = lines.join('\n');
+      return;
+    }
+    byId('snippet').textContent = snippet;
   };
   box.hidden = false;
 }
