@@ -17,9 +17,10 @@
   (set! location file)
   (registry))
 (define entries (read-index (path repo index-path)))
-;; Historical native releases can predate the current SDK. Every coordinate
-;; must be covered by at least one pinned job in check.yml.
-(define tested-sdks '("0.85.0" "1.0.1" "1.1.0" "2.0.0-beta.1" "2.0.0-rc.1" "2.0.0" "2.3.0" "2.4.0" "2.5.0" "2.6.0" "2.7.0" "2.8.0" "2.9.0" "2.10.0" "2.11.0" "2.12.0" "2.14.0"))
+;; Current first, followed by every resolver in the background compatibility run.
+(define tested-sdks
+  (map (lambda (item) (ref item "version"))
+       (vector->list (read-json (path repo "tests/sdks.json")))))
 (when (env "EXPECTED_SDK")
   (ensure (equal? (sdk-version root) (env "EXPECTED_SDK")) "Unexpected SDK checkout"))
 (define (coordinate entry)
@@ -62,12 +63,24 @@
       (lambda (d)
         (let ([previous (path d "previous.json")])
           (save previous (capture "git" "-C" repo "show" (cat base ":" index-path)))
-          (for-each
-            (lambda (old)
-              (let* ([id (coordinate old)] [current (release id)])
-                (ensure (equal? (json:stringify old) (json:stringify current))
-                        "Release pin changed for ~a" id)))
-            (array (read-json previous) "packages")))))))
+          (let ([prior (array (read-json previous) "packages")])
+            ;; A new historical-only submission must also pass its own resolver
+            ;; before review. Existing pins remain covered by the immutable diff.
+            (when (and (env "REVIEW_OUTPUT")
+                       (exists (lambda (entry)
+                                 (and (not (compatible? (ref entry "sdk")))
+                                      (not (exists (lambda (old)
+                                                     (equal? (coordinate old) (coordinate entry)))
+                                                   prior))))
+                               entries))
+              (call-with-output-file (env "REVIEW_OUTPUT")
+                (lambda (port) (display "history=true\n" port)) 'append))
+            (for-each
+              (lambda (old)
+                (let* ([id (coordinate old)] [current (release id)])
+                  (ensure (equal? (json:stringify old) (json:stringify current))
+                          "Release pin changed for ~a" id)))
+              prior)))))))
 
 (for-each
   (lambda (entry)

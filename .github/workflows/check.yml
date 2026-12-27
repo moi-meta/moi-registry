@@ -1,74 +1,94 @@
 name: Check registry
-on: [push, pull_request]
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+    paths: ['docs/**', 'tests/**', '.github/workflows/check.yml']
+  workflow_dispatch:
+
 permissions:
   contents: read
+
+concurrency:
+  group: registry-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   verify:
+    name: ${{ matrix.lane }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 30
     strategy:
+      fail-fast: false
       matrix:
-        include:
-          - version: '0.85.0'
-            revision: 87f04a1fb06d4f02a8aad721317765c1a97ec68d
-          - version: '1.0.1'
-            revision: d679fc5130a0f06ab71b06c2f70513ac5205f45a
-          - version: '1.1.0'
-            revision: 8c583f3ec181a4d0f88b8d873a5cc2b0bf981721
-          - version: '2.7.0'
-            revision: 7e4d08e3217ed362bcd17d76009dfacb18966551
-          - version: '2.8.0'
-            revision: c937c80c099ee722cb57729262f2ea2fe6102119
-          - version: '2.9.0'
-            revision: 17f877eeea6f19bb8f250615ae150d0642394026
-          - version: '2.10.0'
-            revision: 4ed47f4147eea4847a24ef44a07815ac0d6646b2
-          - version: '2.11.0'
-            revision: 4f1888f1d650d5663046d90f44cec34e6192c225
-          - version: '2.12.0'
-            revision: 31438c92cd3440059216eea2c40a66f2b8252ac4
-          - version: '2.14.0'
-            revision: 595db0a4d2057115a240f0e469ac55f0fe7328a4
-          - version: '2.6.0'
-            revision: 88084657817b86de75341cbadc1e05a7da745767
-          - version: '2.5.0'
-            revision: 31d75a4a5d44c46aaa8b645ad1c3b8e8ef87b566
-          - version: '2.4.0'
-            revision: 48ba27ccc869ba99be8682463bf482e1cfb54586
-          - version: '2.3.0'
-            revision: 7f55a2e03a188858a098161505334c0de1bcda04
-          - version: '2.0.0'
-            revision: 52a72b70885a738af528e7df9e783f474bc47693
-          - version: '2.0.0-rc.1'
-            revision: 7233ed6c3bf41c3112145b9a00c0696bbaac8685
-          - version: '2.0.0-beta.1'
-            revision: 114f3765449e5834d17bdaea48141f1827a15ce2
+        # The PR has one gate. Historical resolvers share one VM after merge.
+        lane: ${{ fromJSON(github.event_name == 'pull_request' && '["current"]' || '["current","history"]') }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
           fetch-depth: 0
+      - name: Check frozen indexes and the SDK list
+        id: pins
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if [[ -n "$BASE" && ! "$BASE" =~ ^0+$ ]]; then
+            git diff --exit-code "$BASE" HEAD -- docs/registry-v1.json docs/registry-v2.json
+          fi
+          jq -e 'length > 1 and (map(.version) | unique | length) == length and
+            all(.[]; (.revision | test("^[a-f0-9]{40}$")) and (.version | test("^[0-9][0-9A-Za-z.-]*$")))' tests/sdks.json
+          jq -r '"current=" + .[0].revision' tests/sdks.json >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           repository: moi-meta/moi
-          ref: ${{ matrix.revision }}
+          ref: ${{ steps.pins.outputs.current }}
           persist-credentials: false
           path: sdk
-      - run: node --check docs/catalog.js
-      - name: Bootstrap the pinned Chez CLI
-        working-directory: sdk
-        run: ./moi help
-      - name: Validate release pins, dependencies and compatibility
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: ~/.moi/sdk/csv10.4.1
+          key: registry-chez-v1-${{ runner.arch }}-${{ hashFiles('sdk/tools/bootstrap.sh', 'sdk/tools/cli/host.c', 'sdk/tools/packages.json') }}
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: ~/.moi/sdk/moi-cache/libraries
+          key: archives-v1-${{ matrix.lane }}-${{ hashFiles('docs/registry-*.json', 'tests/sdks.json') }}
+          restore-keys: archives-v1-${{ matrix.lane }}-
+      - name: Bootstrap Chez once
+        run: ./sdk/moi help
+      - name: Verify the current resolver and reproduce the public reference
+        id: current
+        if: matrix.lane == 'current'
         working-directory: sdk
         env:
-          EXPECTED_SDK: ${{ matrix.version }}
           BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
         run: |
+          if [[ "$GITHUB_EVENT_NAME" == pull_request ]]; then export REVIEW_OUTPUT="$GITHUB_OUTPUT"; fi
+          node --check ../docs/catalog.js
           export SCHEMEHEAPDIRS="$HOME/.moi/sdk/csv10.4.1/ta6le/boot/ta6le"
-          "$HOME/.moi/sdk/csv10.4.1/ta6le/bin/ta6le/scheme" --libdirs scheme --script ../tests/validate.ss
-      - name: Reproduce the public API from verified archives
-        if: matrix.version == '2.14.0'
-        working-directory: sdk
-        run: |
+          EXPECTED_SDK="$(jq -r '.[0].version' ../tests/sdks.json)" \
+            "$HOME/.moi/sdk/csv10.4.1/ta6le/bin/ta6le/scheme" --libdirs scheme --script ../tests/validate.ss
           ./moi tools reference --source ../docs/registry-sdk2.json --output build/registry-review
           cmp build/registry-review/packages.json ../docs/reference.json
+      - name: Check every earlier resolver against its original index
+        if: matrix.lane == 'history' || steps.current.outputs.history == 'true'
+        working-directory: sdk
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          mapfile -t revisions < <(jq -r '.[1:][].revision' ../tests/sdks.json)
+          test "${#revisions[@]}" -gt 0
+          git fetch --no-tags --depth=1 origin "${revisions[@]}"
+          export SCHEMEHEAPDIRS="$HOME/.moi/sdk/csv10.4.1/ta6le/boot/ta6le"
+          failed=0
+          jq -r '.[1:][] | [.version,.revision] | @tsv' ../tests/sdks.json > "$RUNNER_TEMP/pins"
+          while read -r version revision; do
+            echo "::group::moi $version"
+            git checkout --quiet --detach "$revision"
+            ./moi help </dev/null > /dev/null
+            EXPECTED_SDK="$version" "$HOME/.moi/sdk/csv10.4.1/ta6le/bin/ta6le/scheme" \
+              --libdirs scheme --script ../tests/validate.ss </dev/null || failed=1
+            echo "::endgroup::"
+          done < "$RUNNER_TEMP/pins"
+          exit "$failed"

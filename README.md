@@ -57,6 +57,10 @@ SDK 0.85.0 through 1.1.0 read the [previous schema 2 index](docs/registry-v2.jso
 
 ## Verify the site
 
-Run the validator from each pinned SDK checkout (0.85.0, 1.0.1, 1.1.0, 2.0.0-beta.1, 2.0.0-rc.1, 2.0.0, 2.3.0, 2.4.0, 2.5.0, 2.6.0, 2.7.0, 2.8.0, 2.9.0, 2.10.0, 2.11.0, 2.12.0 and 2.14.0). Each run checks the releases compatible with its SDK. Every entry must be covered by at least one job. From an adjacent moi checkout, run `./moi help` to bootstrap Chez, then `scheme --libdirs scheme --script ../moi-registry/tests/validate.ss` with the SDK’s Chez executable. Set `BASE` to the previous registry commit for the immutable pin check. See [the workflow](.github/workflows/check.yml) for the exact Linux commands. CI checks the JSON, compatibility, manifest identities, dependency graph, archive digests and previous pins without executing submitted libraries.
+The [registry workflow](.github/workflows/check.yml) runs the current resolver on pull requests. It compares old pins with the base commit, checks the frozen indexes and reproduces the public reference from verified ZIPs. If a submission adds a package outside the current SDK range, that review also runs the earlier resolvers. Pushes to feature branches and version tags do not start extra runs.
+
+After merge, one independent job exercises all earlier [pinned SDKs](tests/sdks.json) in a single checkout, sharing the compiler and digest-checked downloads. Failures still fail that job. Use **Run workflow** to repeat both checks. Keep the current resolver first in the pin list.
+
+For local verification, run `./moi help` in the adjacent pinned SDK checkout, then `scheme --libdirs scheme --script ../moi-registry/tests/validate.ss` with that SDK’s Chez executable. Set `BASE` to the previous registry commit for the immutable pin check. Every entry must be covered by at least one pinned resolver. Validation reads manifests and checks dependencies and archive digests without executing submitted libraries.
 
 To test the responsive catalog locally, install Node, playwright-core and axe-core for development. Set `CHROME_PATH` to a Chromium executable, then run `node tests/site.cjs`. Pass the public site URL as an optional argument to verify a deployment. The published site needs no dependencies or build step.
