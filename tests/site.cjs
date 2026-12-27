@@ -155,9 +155,14 @@ async function check(browser, url) {
       await active.waitFor();
       assert.equal(await page.textContent('#digest'),pkg.sha256,pin);
       await page.waitForSelector('#api summary');
-      const sdk = pin === 'moi-imaging@0.2.0' ? '2.12.0' : pin === 'moi-i18n@0.7.0' ? '2.11.0' :
+      const sdk = pin === 'moi-imaging@0.3.0' ? '2.14.0' : pin === 'moi-imaging@0.2.0' ? '2.12.0' : pin === 'moi-i18n@0.7.0' ? '2.11.0' :
         ['2.3.0','2.4.0','2.5.0','2.6.0','2.7.0','2.8.0','2.9.0','2.10.0','2.11.0','2.12.0'].includes(pkg.sdk.min) ? pkg.sdk.min : pkg.sdk.min.startsWith('2.') ? '2.0.0' : '1.1.0';
       if (pkg.name === 'moi-imaging') {
+        const photos = pin === 'moi-imaging@0.3.0';
+        assert.equal((await page.innerText('#snippet')).includes('imaging/decode-to-fit'), photos);
+        for (const method of ['decode-to-fit','region','copy-region','copy-regions']) {
+          assert.equal(await page.locator('#api a[href$="/'+method+'"]').count(), photos ? 1 : 0);
+        }
         const adjustments = pin !== 'moi-imaging@0.1.0';
         assert.equal((await page.innerText('#snippet')).includes('imaging/blur'), adjustments);
         for (const method of ['blur', 'sharpen', 'brightness', 'contrast', 'color-matrix', 'composite']) {

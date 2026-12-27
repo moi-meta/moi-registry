@@ -8,7 +8,7 @@ Choose from 30 packages for imaging, barcodes, Bluetooth, charts, LAN discovery,
 
 With SDK 2.11, [moi-markdown 0.1.0-preview.7](https://moi-meta.github.io/moi-registry/?package=moi-markdown%400.1.0-preview.7) wraps previews to the available width. Use `moi add moi-markdown@0.1.0-preview.7` to select this prerelease.
 
-On SDK 2.9, [moi-imaging](https://moi-meta.github.io/moi-registry/?package=moi-imaging) 0.2.0 handles image formats, tone controls, color matrices, alpha-aware blur, sharpening and layer compositing. [moi-barcode](https://moi-meta.github.io/moi-registry/?package=moi-barcode) generates and reads codes from bitmaps and camera frames.
+On SDK 2.9, [moi-imaging](https://moi-meta.github.io/moi-registry/?package=moi-imaging) 0.3.0 imports large photos into bounded previews, handles EXIF orientation and copies RGBA regions exactly. Use `copy-regions` for replacement and `composite` for blending. [moi-barcode](https://moi-meta.github.io/moi-registry/?package=moi-barcode) generates and reads codes from bitmaps and camera frames.
 
 On SDK 2.10 or newer, [moi-bluetooth 0.3.0](https://moi-meta.github.io/moi-registry/?package=moi-bluetooth) starts with paired Classic devices on Windows, Linux, macOS and Android. Use `moi add moi-bluetooth --features ble,discovery` to opt into both scanning features. On Android, only set `"androidNeverForLocation": true` in `moi.json` if your app never derives physical location from scan results.
 
@@ -20,13 +20,13 @@ The explorer shows each package once and prefers the newest matching stable rele
 
 Install [billing and banner providers](PACKAGES.md#android-purchases-and-banners) individually. SDK 2.3 adds Adivery rewarded video alongside banner ads. Check the minimum SDK on each release. Earlier SDKs can select a compatible version on each package page. Each package includes a sample project with the required flavor settings.
 
-[Search the public API](https://moi-meta.github.io/moi/v2.12.0/) or browse [the six exports of moi-crypto](https://moi-meta.github.io/moi-registry/?package=moi-crypto%400.4.0). Run `moi api show moi-crypto/unseal` offline to see both signatures, parameter types, failure behavior and examples before installing.
+[Search the public API](https://moi-meta.github.io/moi/v2.14.0/) or browse [the six exports of moi-crypto](https://moi-meta.github.io/moi-registry/?package=moi-crypto%400.4.0). Run `moi api show moi-crypto/unseal` offline to see both signatures, parameter types, failure behavior and examples before installing.
 
-The latest releases of all 30 packages include `moi-editor.json` for VS Code and Zed. Use SDK 2.12.0 and run `moi deps .` in your project. [See how package-defined forms work](https://github.com/moi-meta/moi/blob/main/docs/extensions.md). Existing projects can keep their previous pins.
+The latest releases of all 30 packages include `moi-editor.json` for VS Code and Zed. Use SDK 2.14.0 and run `moi deps .` in your project. [See how package-defined forms work](https://github.com/moi-meta/moi/blob/main/docs/extensions.md). Existing projects can keep their previous pins.
 
 ## Install from a project
 
-The [SDK](https://github.com/moi-meta/moi#installation) ships a snapshot of the index. Use the explicit versions below with SDK 2.12.0. For SDK 1.1.0, follow **For SDK 1.1** on the package page or omit the version for stable packages. The resolver selects a compatible release.
+The [SDK](https://github.com/moi-meta/moi#installation) ships a snapshot of the index. Use the explicit versions below with SDK 2.14.0. For SDK 1.1.0, follow **For SDK 1.1** on the package page or omit the version for stable packages. The resolver selects a compatible release.
 
 ```sh
 moi search sound
@@ -57,6 +57,6 @@ SDK 0.85.0 through 1.1.0 read the [previous schema 2 index](docs/registry-v2.jso
 
 ## Verify the site
 
-Run the validator from each pinned SDK checkout (0.85.0, 1.0.1, 1.1.0, 2.0.0-beta.1, 2.0.0-rc.1, 2.0.0, 2.3.0, 2.4.0, 2.5.0, 2.6.0, 2.7.0, 2.8.0, 2.9.0, 2.10.0, 2.11.0 and 2.12.0). Each run checks the releases compatible with its SDK. Every entry must be covered by at least one job. From an adjacent moi checkout, run `./moi help` to bootstrap Chez, then `scheme --libdirs scheme --script ../moi-registry/tests/validate.ss` with the SDK’s Chez executable. Set `BASE` to the previous registry commit for the immutable pin check. See [the workflow](.github/workflows/check.yml) for the exact Linux commands. CI checks the JSON, compatibility, manifest identities, dependency graph, archive digests and previous pins without executing submitted libraries.
+Run the validator from each pinned SDK checkout (0.85.0, 1.0.1, 1.1.0, 2.0.0-beta.1, 2.0.0-rc.1, 2.0.0, 2.3.0, 2.4.0, 2.5.0, 2.6.0, 2.7.0, 2.8.0, 2.9.0, 2.10.0, 2.11.0, 2.12.0 and 2.14.0). Each run checks the releases compatible with its SDK. Every entry must be covered by at least one job. From an adjacent moi checkout, run `./moi help` to bootstrap Chez, then `scheme --libdirs scheme --script ../moi-registry/tests/validate.ss` with the SDK’s Chez executable. Set `BASE` to the previous registry commit for the immutable pin check. See [the workflow](.github/workflows/check.yml) for the exact Linux commands. CI checks the JSON, compatibility, manifest identities, dependency graph, archive digests and previous pins without executing submitted libraries.
 
 To test the responsive catalog locally, install Node, playwright-core and axe-core for development. Set `CHROME_PATH` to a Chromium executable, then run `node tests/site.cjs`. Pass the public site URL as an optional argument to verify a deployment. The published site needs no dependencies or build step.
