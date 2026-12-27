@@ -78,7 +78,8 @@ const referenceVersions = new Map([
   ['moi-imaging@0.3.0', '2.14.0'],
   ['moi-network@0.3.0', '2.14.0'],
   ['moi-network@0.4.0', '2.14.0'],
-  ['moi-network@0.5.0', '2.14.0']
+  ['moi-network@0.5.0', '2.14.0'],
+  ['moi-network@0.6.0', '2.14.0']
 ]);
 const labels = new Map([...platform.options].map(opt => [opt.value, opt.text]));
 const packages = new Map();
@@ -210,7 +211,11 @@ function showFeatures(pkg, features) {
         '    (tcp/read! client 256 2)) 5 2 :auto)');
       else if (names.includes('tcp')) lines.push(';; Read one chunk or EOF on a worker',
         '(tcp/perform :hello "127.0.0.1" 9000', '  (fn [client report cancelled?]', '    (tcp/read! client 256 2)) 5 2)');
-      if (names.includes('tls')) lines.push(';; Return the effect from update',
+      if (names.includes('tls') && pkg.version !== '0.5.0') lines.push(
+        ';; Create on start and dispose on stop', '(def service (tls/profile "example.org" 443 \'("http/1.1") 120))',
+        ';; Return this effect from update', '(tls/perform-with :service service', '  (fn [client report cancelled?]',
+        '    (list (tls/version client) (tls/resumed? client))))', ';; On stop call (tls/dispose! service)');
+      else if (names.includes('tls')) lines.push(';; Return the effect from update',
         '(tls/perform :service "example.org" 443', '  (fn [client report cancelled?]',
         '    (tls/version client)) \'("http/1.1") 15 10 :auto)');
       byId('snippet').textContent = lines.join('\n');
