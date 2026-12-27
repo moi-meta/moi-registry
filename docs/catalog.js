@@ -74,7 +74,8 @@ const key = pkg => pkg.name + '@' + pkg.version;
 // Some packages support SDKs older than the first reference that includes them.
 const referenceVersions = new Map([
   ['moi-i18n@0.7.0', '2.11.0'],
-  ['moi-imaging@0.2.0', '2.12.0']
+  ['moi-imaging@0.2.0', '2.12.0'],
+  ['moi-imaging@0.3.0', '2.14.0']
 ]);
 const labels = new Map([...platform.options].map(opt => [opt.value, opt.text]));
 const packages = new Map();
@@ -281,6 +282,9 @@ function showPackage(id) {
   byId('command').textContent = 'moi add ' + key(pkg) + option +
     ' --registry https://moi-meta.github.io/moi-registry/' + index;
   let snippet = examples.get(name) || '(import ' + name + ')';
+  if (key(pkg) === 'moi-imaging@0.3.0') {
+    snippet = '(import\n  moi/canvas\n  moi-imaging:imaging)\n\n(defn preview [bytes]\n  (let [photo (imaging/decode-to-fit bytes 400 1024)]\n    (if (canvas/bitmap? photo)\n      (imaging/blur photo 3)\n      photo)))';
+  }
   if (key(pkg) === 'moi-imaging@0.2.0') {
     snippet = '(import moi-imaging:imaging)\n(defn soften [bytes]\n  (let [photo (imaging/decode bytes 1000000)]\n    (and photo (imaging/blur photo 3))))';
   }
