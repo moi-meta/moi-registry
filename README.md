@@ -10,7 +10,7 @@ With SDK 2.11, [moi-markdown 0.1.0-preview.7](https://moi-meta.github.io/moi-reg
 
 On SDK 2.9, [moi-imaging](https://moi-meta.github.io/moi-registry/?package=moi-imaging) 0.3.0 imports large photos into bounded previews, handles EXIF orientation and copies RGBA regions exactly. Use `copy-regions` for replacement and `composite` for blending. [moi-barcode](https://moi-meta.github.io/moi-registry/?package=moi-barcode) generates and reads codes from bitmaps and camera frames.
 
-On SDK 2.10 or newer, [moi-bluetooth 0.3.0](https://moi-meta.github.io/moi-registry/?package=moi-bluetooth) starts with paired Classic devices on Windows, Linux, macOS and Android. Use `moi add moi-bluetooth --features ble,discovery` to opt into both scanning features. On Android, only set `"androidNeverForLocation": true` in `moi.json` if your app never derives physical location from scan results.
+On SDK 2.10 or newer, [moi-bluetooth 0.4.0](https://moi-meta.github.io/moi-registry/?package=moi-bluetooth) reports connection modes, opens system Bluetooth settings where available and offers OS-assisted Classic pairing on Android, Windows and Linux. Use `moi add moi-bluetooth --features ble,discovery` to opt into both scanning features. On Android, only set `"androidNeverForLocation": true` in `moi.json` if your app never derives physical location from scan results.
 
 [moi-charts 1.2.0](https://moi-meta.github.io/moi-registry/?package=moi-charts%401.2.0) uses moi 2.12 to keep dashed lines and radar outlines aligned in the app and in SVG and PNG exports. SDKs 2.7 through 2.11 can keep 1.1.0.
 

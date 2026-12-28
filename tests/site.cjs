@@ -155,7 +155,7 @@ async function check(browser, url) {
       await active.waitFor();
       assert.equal(await page.textContent('#digest'),pkg.sha256,pin);
       await page.waitForSelector('#api summary');
-      const sdk = ['moi-crypto@0.5.0','moi-network@0.6.0','moi-network@0.5.0','moi-network@0.4.0','moi-network@0.3.0','moi-imaging@0.3.0'].includes(pin) ? '2.14.0' : pin === 'moi-imaging@0.2.0' ? '2.12.0' : pin === 'moi-i18n@0.7.0' ? '2.11.0' :
+      const sdk = pin === 'moi-bluetooth@0.4.0' ? '2.15.0' : ['moi-crypto@0.5.0','moi-network@0.6.0','moi-network@0.5.0','moi-network@0.4.0','moi-network@0.3.0','moi-imaging@0.3.0'].includes(pin) ? '2.14.0' : pin === 'moi-imaging@0.2.0' ? '2.12.0' : pin === 'moi-i18n@0.7.0' ? '2.11.0' :
         ['2.3.0','2.4.0','2.5.0','2.6.0','2.7.0','2.8.0','2.9.0','2.10.0','2.11.0','2.12.0'].includes(pkg.sdk.min) ? pkg.sdk.min : pkg.sdk.min.startsWith('2.') ? '2.0.0' : '1.1.0';
       if (pkg.name === 'moi-crypto') {
         const streaming = pin === 'moi-crypto@0.5.0';
@@ -224,7 +224,14 @@ async function check(browser, url) {
       } else if (pin === 'moi-charts@0.1.0-preview.5') {
         assert.match(await page.innerText('#snippet'),/chart\/bars/);
       }
-      if (['moi-bluetooth@0.2.0','moi-bluetooth@0.3.0'].includes(pin)) {
+      if (pkg.name === 'moi-bluetooth') {
+        const modes = pin === 'moi-bluetooth@0.4.0';
+        assert.equal((await page.innerText('#snippet')).includes('bluetooth/capabilities!'),modes);
+        for (const method of ['capabilities!', 'capabilities', 'open-settings!', 'pair!']) {
+          assert.equal(await page.locator('#api a[href$="/'+method+'"]').count(),modes ? 1 : 0);
+        }
+      }
+      if (['moi-bluetooth@0.2.0','moi-bluetooth@0.3.0','moi-bluetooth@0.4.0'].includes(pin)) {
         const base = await command.innerText();
         await page.locator('input[value="discovery"]').check();
         await page.locator('input[value="ble"]').check();
