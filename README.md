@@ -10,6 +10,8 @@ With SDK 2.11, [moi-markdown 0.1.0-preview.7](https://moi-meta.github.io/moi-reg
 
 On SDK 2.9, [moi-imaging](https://moi-meta.github.io/moi-registry/?package=moi-imaging) 0.3.0 imports large photos into bounded previews, handles EXIF orientation and copies RGBA regions exactly. Use `copy-regions` for replacement and `composite` for blending. [moi-barcode](https://moi-meta.github.io/moi-registry/?package=moi-barcode) generates and reads codes from bitmaps and camera frames.
 
+On SDK 2.16 or newer, [moi-settings 0.5.0](https://moi-meta.github.io/moi-registry/?package=moi-settings) can import selected Android SharedPreferences once. Use `moi add moi-settings@0.5.0 --registry https://moi-meta.github.io/moi-registry/registry-sdk2.json`. Only Android builds importing `moi-settings/shared-preferences` include the reader. See the [startup example](https://github.com/moi-meta/moi-settings/blob/v0.5.0/examples/import/main.moi).
+
 On SDK 2.10 or newer, [moi-bluetooth 0.4.0](https://moi-meta.github.io/moi-registry/?package=moi-bluetooth) reports connection modes, opens system Bluetooth settings where available and offers OS-assisted Classic pairing on Android, Windows and Linux. Use `moi add moi-bluetooth --features ble,discovery` to opt into both scanning features. On Android, only set `"androidNeverForLocation": true` in `moi.json` if your app never derives physical location from scan results.
 
 [moi-charts 1.2.0](https://moi-meta.github.io/moi-registry/?package=moi-charts%401.2.0) uses moi 2.12 to keep dashed lines and radar outlines aligned in the app and in SVG and PNG exports. SDKs 2.7 through 2.11 can keep 1.1.0.
@@ -20,13 +22,13 @@ The explorer shows each package once and prefers the newest matching stable rele
 
 Install [billing and banner providers](PACKAGES.md#android-purchases-and-banners) individually. SDK 2.3 adds Adivery rewarded video alongside banner ads. Check the minimum SDK on each release. Earlier SDKs can select a compatible version on each package page. Each package includes a sample project with the required flavor settings.
 
-[Search the public API](https://moi-meta.github.io/moi/v2.15.0/) or browse [the moi-crypto API](https://moi-meta.github.io/moi-registry/?package=moi-crypto%400.5.0). Run `moi api show moi-crypto/sha256-update!` offline to see both signatures, parameter types, failure behavior and examples before installing.
+[Search the public API](https://moi-meta.github.io/moi/v2.16.0/) or browse [the moi-crypto API](https://moi-meta.github.io/moi-registry/?package=moi-crypto%400.5.0). Run `moi api show moi-crypto/sha256-update!` offline to see both signatures, parameter types, failure behavior and examples before installing.
 
-The latest releases of all 30 packages include `moi-editor.json` for VS Code and Zed. Use SDK 2.15.0 and run `moi deps .` in your project. [See how package-defined forms work](https://github.com/moi-meta/moi/blob/main/docs/extensions.md). Existing projects can keep their previous pins.
+The latest releases of all 30 packages include `moi-editor.json` for VS Code and Zed. Use SDK 2.16.0 and run `moi deps .` in your project. [See how package-defined forms work](https://github.com/moi-meta/moi/blob/main/docs/extensions.md). Existing projects can keep their previous pins.
 
 ## Install from a project
 
-The [SDK](https://github.com/moi-meta/moi#installation) ships a snapshot of the index. Use the explicit versions below with SDK 2.15.0. For SDK 1.1.0, follow **For SDK 1.1** on the package page or omit the version for stable packages. The resolver selects a compatible release.
+The [SDK](https://github.com/moi-meta/moi#installation) ships a snapshot of the index. Use the explicit versions below with SDK 2.16.0. For SDK 1.1.0, follow **For SDK 1.1** on the package page or omit the version for stable packages. The resolver selects a compatible release.
 
 ```sh
 moi search sound

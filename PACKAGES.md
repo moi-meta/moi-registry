@@ -6,7 +6,7 @@ The [SDK 2 catalog](docs/registry-sdk2.json) includes earlier pins. Use [the fro
 
 If you set `MOI_REGISTRY` or pass `--registry`, use `https://moi-meta.github.io/moi-registry/registry-sdk2.json` for the public catalog. Existing projects keep working with their original download URLs and checksums. GitHub redirects the six original package downloads to `moi-meta`.
 
-[Search the public API](https://moi-meta.github.io/moi/v2.15.0/) or browse [the moi-crypto API](https://moi-meta.github.io/moi-registry/?package=moi-crypto%400.5.0). Run `moi api show moi-crypto/sha256-update!` offline to see both signatures, parameter types, failure behavior and examples before installing.
+[Search the public API](https://moi-meta.github.io/moi/v2.16.0/) or browse [the moi-crypto API](https://moi-meta.github.io/moi-registry/?package=moi-crypto%400.5.0). Run `moi api show moi-crypto/sha256-update!` offline to see both signatures, parameter types, failure behavior and examples before installing.
 
 The latest releases of all 30 packages include `moi-editor.json` for VS Code and Zed. Use SDK 2.12.0 and run `moi deps .` in your project. [See how package-defined forms work](https://github.com/moi-meta/moi/blob/main/docs/extensions.md). Existing projects can keep their previous pins.
 
@@ -54,7 +54,7 @@ Review the [Maven locks](https://github.com/moi-meta/moi/blob/v0.60.1/docs/distr
 | [moi-csv 0.4.0](https://github.com/moi-meta/moi-csv/tree/v0.4.0) | Bounded UTF-8 records and spreadsheet export | Scheme, SDK 2.0.0 | [Tally](https://github.com/moi-meta/moi/blob/main/examples/tally/tally/exports.moi) |
 | [moi-datetime 0.4.0](https://github.com/moi-meta/moi-datetime/tree/v0.4.0) | Gregorian and Jalali dates with IANA time zones | Scheme, SDK 2.0.0 | [Tally](https://github.com/moi-meta/moi/blob/main/examples/tally/tally/exports.moi) |
 | [moi-pdf 0.4.0](https://github.com/moi-meta/moi-pdf/tree/v0.4.0) | A4 tables with selectable Persian and English text | Scheme, SDK 2.0.0 | [Tally](https://github.com/moi-meta/moi/blob/main/examples/tally/tally/exports.moi) |
-| [moi-settings 0.4.0](https://github.com/moi-meta/moi-settings/tree/v0.4.0) | Reactive fields and versioned, recoverable preferences | Scheme, SDK 2.0.0 | [Sona](https://github.com/moi-meta/moi/blob/main/examples/sona/sona/settings.moi) |
+| [moi-settings 0.5.0](https://github.com/moi-meta/moi-settings/tree/v0.5.0) | Recoverable settings with defaults and one-time Android SharedPreferences import | All targets, SDK 2.16.0 | [Import example](https://github.com/moi-meta/moi-settings/blob/v0.5.0/examples/import/main.moi) |
 | [moi-secure-storage 0.4.0](https://github.com/moi-meta/moi-secure-storage/tree/v0.4.0) | Scoped credentials in OS stores | Native, SDK 2.0.0 | [Store and retrieve](https://github.com/moi-meta/moi-secure-storage/blob/v0.4.0/tests/probe/main.moi) |
 | [moi-crypto 0.5.0](https://github.com/moi-meta/moi-crypto/tree/v0.5.0) | Incremental SHA-256, binary port checksums, BLAKE2b-256, random bytes and authenticated encryption | Native, SDK 2.0.0 | [Interoperability tests](https://github.com/moi-meta/moi-crypto/blob/v0.5.0/tests/probe/main.moi) |
 | [moi-channels 0.4.0](https://github.com/moi-meta/moi-channels/tree/v0.4.0) | Channels, tasks and publish/subscribe | SDK 2.0.0 | [Relay](https://github.com/moi-meta/moi/tree/main/examples/relay) |
