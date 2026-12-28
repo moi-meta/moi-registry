@@ -73,6 +73,7 @@ const query = new URLSearchParams(location.search);
 const key = pkg => pkg.name + '@' + pkg.version;
 // Some packages support SDKs older than the first reference that includes them.
 const referenceVersions = new Map([
+  ['moi-settings@0.5.0', '2.16.0'],
   ['moi-bluetooth@0.4.0', '2.15.0'],
   ['moi-i18n@0.7.0', '2.11.0'],
   ['moi-imaging@0.2.0', '2.12.0'],
@@ -307,6 +308,9 @@ function showPackage(id) {
   byId('command').textContent = 'moi add ' + key(pkg) + option +
     ' --registry https://moi-meta.github.io/moi-registry/' + index;
   let snippet = examples.get(name) || '(import ' + name + ')';
+  if (key(pkg) === 'moi-settings@0.5.0') {
+    snippet = '(import moi-settings/shared-preferences:legacy)\n\n(def selection\n  (list (legacy/field "reader" "night" :night?)))\n\n;; After mounting (legacy/service :reader content)\n(legacy/read! :reader selection)';
+  }
   if (key(pkg) === 'moi-bluetooth@0.4.0') {
     snippet = '(import moi-bluetooth:bluetooth)\n\n(defn check-modes [reply]\n  (memq :pair (bluetooth/capabilities reply)))\n\n;; After the :radio service is ready\n(bluetooth/capabilities! :radio)';
   }

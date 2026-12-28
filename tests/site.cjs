@@ -155,8 +155,14 @@ async function check(browser, url) {
       await active.waitFor();
       assert.equal(await page.textContent('#digest'),pkg.sha256,pin);
       await page.waitForSelector('#api summary');
-      const sdk = pin === 'moi-bluetooth@0.4.0' ? '2.15.0' : ['moi-crypto@0.5.0','moi-network@0.6.0','moi-network@0.5.0','moi-network@0.4.0','moi-network@0.3.0','moi-imaging@0.3.0'].includes(pin) ? '2.14.0' : pin === 'moi-imaging@0.2.0' ? '2.12.0' : pin === 'moi-i18n@0.7.0' ? '2.11.0' :
+      const sdk = pin === 'moi-settings@0.5.0' ? '2.16.0' : pin === 'moi-bluetooth@0.4.0' ? '2.15.0' : ['moi-crypto@0.5.0','moi-network@0.6.0','moi-network@0.5.0','moi-network@0.4.0','moi-network@0.3.0','moi-imaging@0.3.0'].includes(pin) ? '2.14.0' : pin === 'moi-imaging@0.2.0' ? '2.12.0' : pin === 'moi-i18n@0.7.0' ? '2.11.0' :
         ['2.3.0','2.4.0','2.5.0','2.6.0','2.7.0','2.8.0','2.9.0','2.10.0','2.11.0','2.12.0'].includes(pkg.sdk.min) ? pkg.sdk.min : pkg.sdk.min.startsWith('2.') ? '2.0.0' : '1.1.0';
+      if (pkg.name === 'moi-settings') {
+        const migration = pin === 'moi-settings@0.5.0';
+        assert.equal((await page.innerText('#snippet')).includes('legacy/read!'), migration);
+        assert.equal(await page.locator('#api a[href$="/shared-preferences/read!"]').count(), migration ? 1 : 0);
+        assert(!(await command.innerText()).includes('--features'));
+      }
       if (pkg.name === 'moi-crypto') {
         const streaming = pin === 'moi-crypto@0.5.0';
         assert.equal((await page.innerText('#snippet')).includes('crypto/sha256-port'), streaming);
