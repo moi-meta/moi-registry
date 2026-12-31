@@ -16,7 +16,7 @@ The latest packages support SDK 2.12.0. Check each release for its minimum SDK. 
 
 Twenty-one stable packages support Windows x64, Linux x64, Apple silicon, Intel Macs and both Android ABIs. The six purchase and advertising adapters and the multicast lease target Android. Custom cursors cover the four desktop targets. The Markdown preview targets Windows and Android. Check the version and SDK constraints when upgrading an existing lock.
 
-On Linux and macOS, use [moi-mpv](https://github.com/moi-meta/moi-mpv) with `moi-playback`. On Windows and Android the system player is available without a decoder package. For a UI cue, `moi-sound` mixes short WAV clips independently of the media player.
+On Linux and macOS, use [moi-mpv](https://github.com/moi-meta/moi-mpv) with `moi-playback`. On Windows and Android the system player is available without a decoder package. For a UI cue, `moi-sound` mixes short WAV or PCM clips independently of the media player.
 
 ## Android purchases and banners
 
@@ -50,7 +50,7 @@ Review the [Maven locks](https://github.com/moi-meta/moi/blob/v0.60.1/docs/distr
 | [moi-markdown 0.1.0-preview.7](https://github.com/moi-meta/moi-markdown/tree/v0.1.0-preview.7) | Measured paragraphs, lists and fenced code | SDK 2.11.0 | [Report](https://github.com/moi-meta/moi/blob/main/tests/ecosystem/main.moi) |
 | [moi-playback 0.7.0](https://github.com/moi-meta/moi-playback/tree/v0.7.0) | Playback, playlist control and Android focus | SDK 2.3.0, OS player or decoder | [Sona](https://github.com/moi-meta/moi/tree/main/examples/sona) |
 | [moi-metadata 0.5.0](https://github.com/moi-meta/moi-metadata/tree/v0.5.0) | Media tags and embedded artwork | Metadata plugin | [Sona](https://github.com/moi-meta/moi/tree/main/examples/sona) |
-| [moi-sound 0.4.0](https://github.com/moi-meta/moi-sound/tree/v0.4.0) | Short WAV effects, overlapping voices, stereo panning and fades | SDK 2.0.0, native ABI 2 | [Daybreak](https://github.com/moi-meta/moi/tree/main/examples/daybreak) |
+| [moi-sound 0.5.0](https://github.com/moi-meta/moi-sound/tree/v0.5.0) | WAV and PCM effects, variation banks, voice priorities and group limits | SDK 2.0.0, native ABI 2 | [Effect banks](https://github.com/moi-meta/moi-sound/blob/v0.5.0/README.md#prepare-variations) |
 | [moi-csv 0.4.0](https://github.com/moi-meta/moi-csv/tree/v0.4.0) | Bounded UTF-8 records and spreadsheet export | Scheme, SDK 2.0.0 | [Tally](https://github.com/moi-meta/moi/blob/main/examples/tally/tally/exports.moi) |
 | [moi-datetime 0.4.0](https://github.com/moi-meta/moi-datetime/tree/v0.4.0) | Gregorian and Jalali dates with IANA time zones | Scheme, SDK 2.0.0 | [Tally](https://github.com/moi-meta/moi/blob/main/examples/tally/tally/exports.moi) |
 | [moi-pdf 0.4.0](https://github.com/moi-meta/moi-pdf/tree/v0.4.0) | A4 tables with selectable Persian and English text | Scheme, SDK 2.0.0 | [Tally](https://github.com/moi-meta/moi/blob/main/examples/tally/tally/exports.moi) |

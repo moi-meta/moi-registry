@@ -238,7 +238,10 @@ async function showReference(pkg) {
     showFeatures(pkg, record.features);
     const sdk = referenceVersions.get(key(pkg)) ||
       (['2.3.0','2.4.0','2.5.0','2.6.0','2.7.0','2.8.0','2.9.0','2.10.0','2.11.0','2.12.0'].includes(pkg.sdk.min) ? pkg.sdk.min : pkg.sdk.min.startsWith('2.') ? '2.0.0' : '1.1.0');
-    const root = 'https://moi-meta.github.io/moi/v' + sdk + '/#' + key(pkg);
+    // The effect bank API shipped independently of the SDK reference.
+    const standalone = key(pkg) === 'moi-sound@0.5.0';
+    const root = standalone ? pkg.documentation + '#manage-voices'
+      : 'https://moi-meta.github.io/moi/v' + sdk + '/#' + key(pkg);
     const rows = document.createDocumentFragment();
     for (const entry of record.entries) {
       const row = el('details', '');
@@ -257,8 +260,9 @@ async function showReference(pkg) {
       }
       if (attributes.childNodes.length) row.append(attributes);
       if (info.example) row.append(el('pre',info.example.replaceAll('@', () => entry.name)));
-      const more = el('a','Full reference for ' + entry.symbol + ' ↗');
-      more.href = root + entry.module.slice(pkg.name.length) + '/' + encodeURIComponent(entry.symbol);
+      const more = el('a',(standalone ? 'Source for ' : 'Full reference for ') + entry.symbol + ' ↗');
+      more.href = standalone ? pkg.repository + '/blob/v' + pkg.version + '/' + entry.source
+        : root + entry.module.slice(pkg.name.length) + '/' + encodeURIComponent(entry.symbol);
       row.append(more);
       rows.append(row);
     }
@@ -308,6 +312,9 @@ function showPackage(id) {
   byId('command').textContent = 'moi add ' + key(pkg) + option +
     ' --registry https://moi-meta.github.io/moi-registry/' + index;
   let snippet = examples.get(name) || '(import ' + name + ')';
+  if (key(pkg) === 'moi-sound@0.5.0') {
+    snippet = '(import moi-sound:sound)\n\n(def effects (sound/group :effects))\n(sound/limit! effects 8)\n(def bell (sound/load "sounds/bell.wav"))\n\n(defn ring! []\n  (and bell\n    (sound/play! bell :group effects\n      :priority 10 :replace :lowest-priority)))';
+  }
   if (key(pkg) === 'moi-settings@0.5.0') {
     snippet = '(import moi-settings/shared-preferences:legacy)\n\n(def selection\n  (list (legacy/field "reader" "night" :night?)))\n\n;; After mounting (legacy/service :reader content)\n(legacy/read! :reader selection)';
   }

@@ -33,11 +33,11 @@ The [SDK](https://github.com/moi-meta/moi#installation) ships a snapshot of the 
 ```sh
 moi search sound
 moi info moi-sound
-moi add moi-sound@0.4.0
+moi add moi-sound@0.5.0 --registry https://moi-meta.github.io/moi-registry/registry-sdk2.json
 moi deps
 ```
 
-Import `moi-sound:sound` to play a [short effect](https://github.com/moi-meta/moi-sound). For music and video use [moi-playback](https://github.com/moi-meta/moi-playback). [moi-mpv](https://github.com/moi-meta/moi-mpv) installs that dependency and supplies a decoder. [moi-metadata](https://github.com/moi-meta/moi-metadata) can read tags and cover art independently.
+Import `moi-sound:sound` to play [short WAV or PCM effects](https://github.com/moi-meta/moi-sound/blob/v0.5.0/README.md). Version 0.5.0 adds variation banks, group limits and priority-based voice replacement. For music and video use [moi-playback](https://github.com/moi-meta/moi-playback). [moi-mpv](https://github.com/moi-meta/moi-mpv) installs that dependency and supplies a decoder. [moi-metadata](https://github.com/moi-meta/moi-metadata) can read tags and cover art independently.
 
 ## Use the live index
 
