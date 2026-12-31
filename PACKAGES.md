@@ -8,27 +8,27 @@ If you set `MOI_REGISTRY` or pass `--registry`, use `https://moi-meta.github.io/
 
 [Search the public API](https://moi-meta.github.io/moi/v2.16.0/) or browse [the moi-crypto API](https://moi-meta.github.io/moi-registry/?package=moi-crypto%400.5.0). Run `moi api show moi-crypto/sha256-update!` offline to see both signatures, parameter types, failure behavior and examples before installing.
 
-The latest releases of all 30 packages include `moi-editor.json` for VS Code and Zed. Use SDK 2.12.0 and run `moi deps .` in your project. [See how package-defined forms work](https://github.com/moi-meta/moi/blob/main/docs/extensions.md). Existing projects can keep their previous pins.
+The latest releases of all 31 packages include `moi-editor.json` for VS Code and Zed. Use a compatible SDK and run `moi deps .` in your project. [See how package-defined forms work](https://github.com/moi-meta/moi/blob/main/docs/extensions.md). Existing projects can keep their previous pins.
 
 ## Target support
 
 The latest packages support SDK 2.12.0. Check each release for its minimum SDK. Select **For SDK 1.1** on a package page to find the previous pin. Older projects can choose an earlier version in the explorer and check the SDK range before upgrading. The [upgrade guide](https://github.com/moi-meta/moi/blob/main/docs/sdk-upgrades.md) distinguishes resolver rehearsals from released binaries.
 
-Twenty-one stable packages support Windows x64, Linux x64, Apple silicon, Intel Macs and both Android ABIs. The six purchase and advertising adapters and the multicast lease target Android. Custom cursors cover the four desktop targets. The Markdown preview targets Windows and Android. Check the version and SDK constraints when upgrading an existing lock.
+Twenty-one stable packages support Windows x64, Linux x64, Apple silicon, Intel Macs and both Android ABIs. The six purchase and advertising adapters and the multicast lease target Android. Custom cursors and GPU rendering cover the four desktop targets. The Markdown preview targets Windows and Android. Check the version and SDK constraints when upgrading an existing lock.
 
 On Linux and macOS, use [moi-mpv](https://github.com/moi-meta/moi-mpv) with `moi-playback`. On Windows and Android the system player is available without a decoder package. For a UI cue, `moi-sound` mixes short WAV or PCM clips independently of the media player.
 
 ## Android purchases and banners
 
-These packages support arm64-v8a and x86_64. Adivery 0.6.0 requires SDK 2.3.0. The other five adapters also support earlier 2.x versions. Earlier SDKs can select a compatible version on each package page. Choose the features your app needs. The commands below assume an existing `play`, `bazaar` or `myket` flavor. Each example includes its project settings.
+These packages support arm64-v8a and x86_64. Use SDK 2.3.0 or later in the 2.x series for all six adapters. Google Ads and Tapsell also support earlier 2.x versions. Earlier SDKs can select a compatible version on each package page. Choose the features your app needs. The commands below assume an existing `play`, `bazaar` or `myket` flavor. Each example includes its project settings.
 
 | Install | Example | Capability |
 | --- | --- | --- |
 | `moi add moi-adivery@0.6.0 --flavor myket` | [moi-adivery](https://github.com/moi-meta/moi-adivery/tree/v0.6.0/example) | Inline and bottom-docked banners and rewarded video on SDK 2.3. Supply separate app and placement IDs. |
-| `moi add moi-cafebazaar-billing@0.4.0 --flavor bazaar` | [moi-cafebazaar-billing](https://github.com/moi-meta/moi-cafebazaar-billing/tree/v0.4.0/example) | One-time Café Bazaar purchases, localized prices and inventory restoration with Poolakey. |
+| `moi add moi-cafebazaar-billing@0.5.0 --flavor bazaar` | [moi-cafebazaar-billing](https://github.com/moi-meta/moi-cafebazaar-billing/tree/v0.5.0/example) | Café Bazaar purchases, server-issued order references, localized prices and inventory restoration with Poolakey. |
 | `moi add moi-google-ads@0.4.0 --flavor play` | [moi-google-ads](https://github.com/moi-meta/moi-google-ads/tree/v0.4.0/example) | AdMob banners with Google UMP consent and privacy options for moi Android apps. |
 | `moi add moi-google-billing@0.5.0 --flavor play` | [moi-google-billing](https://github.com/moi-meta/moi-google-billing/tree/v0.5.0/example) | One-time Google Play purchases, restoration and explicit acknowledgement for moi Android apps. |
-| `moi add moi-myket-billing@0.5.0 --flavor myket` | [moi-myket-billing](https://github.com/moi-meta/moi-myket-billing/tree/v0.5.0/example) | One-time Myket purchases and inventory restoration for moi Android apps. |
+| `moi add moi-myket-billing@0.6.0 --flavor myket` | [moi-myket-billing](https://github.com/moi-meta/moi-myket-billing/tree/v0.6.0/example) | One-time Myket purchases, server-issued order references and inventory restoration. |
 | `moi add moi-tapsell@0.4.0 --flavor myket` | [moi-tapsell](https://github.com/moi-meta/moi-tapsell/tree/v0.4.0/example) | Tapsell mediation banners for inline and docked placements in moi Android apps. |
 
 Review the [Maven locks](https://github.com/moi-meta/moi/blob/v0.60.1/docs/distribution.md#android-dependency-locks) and merged permissions before distribution. Café Bazaar billing requires approval for `com.github.cafebazaar.Poolakey` at `https://jitpack.io`. Myket Billing requires explicit approval for the `ir.myket` group at `https://maven.myket.ir`. Keep the stores in separate flavors. Use sandbox accounts and test placements to validate purchase and ad behavior.
@@ -42,6 +42,7 @@ Review the [Maven locks](https://github.com/moi-meta/moi/blob/v0.60.1/docs/distr
 | [moi-bluetooth 0.4.0](https://github.com/moi-meta/moi-bluetooth/tree/v0.4.0) | Connection modes, system pairing, secure RFCOMM, optional discovery and BLE | SDK 2.10 | [Pairing test](https://github.com/moi-meta/moi-bluetooth/blob/v0.4.0/tests/pair/main.moi) |
 | [moi-network 0.6.0](https://github.com/moi-meta/moi-network/tree/v0.6.0) | UDP, interfaces and LAN discovery. Use `--features tls` for server or mutual authentication, peer inspection and session reuse, `cost,tcp` for cost and dual-stack TCP with DNS, or `multicast` for the Android Wi-Fi lock. For SDK 2.3, use 0.1.0. | SDK 2.4 | [TLS, TCP and cost](https://github.com/moi-meta/moi-network/blob/v0.6.0/example/main.moi) · [Wi-Fi](https://github.com/moi-meta/moi-network/blob/v0.6.0/tests/multicast/main.moi) |
 | [moi-multicast 0.1.0](https://github.com/moi-meta/moi-multicast/tree/v0.1.0) | Separate Android Wi-Fi lock for existing SDK 2.3 projects. [Migrate to the feature](https://github.com/moi-meta/moi/blob/main/docs/sdk-upgrades.md#moving-to-24) on SDK 2.4. | Android, SDK 2.3 | [Original example](https://github.com/moi-meta/moi-multicast/blob/v0.1.0/tests/probe/main.moi) |
+| [moi-gpu 0.1.0](https://github.com/moi-meta/moi-gpu/tree/v0.1.0) | Instanced meshes, depth targets and canvas composition | [SDK 2.23.0](https://github.com/moi-meta/moi/tree/cc270c1cc91ec3c1bfdae26b7580a8dd7856e7b0), Windows, Linux and macOS | [Facet](https://github.com/moi-meta/moi-gpu/tree/v0.1.0/examples/viewer) |
 | [moi-cursors 0.1.0](https://github.com/moi-meta/moi-cursors/tree/v0.1.0) | Animated desktop cursors | SDK 2.3.0, Windows, Linux and macOS | [Release probe](https://github.com/moi-meta/moi-cursors/blob/v0.1.0/tests/probe/main.moi) |
 | [moi-icons 0.5.0](https://github.com/moi-meta/moi-icons/tree/v0.5.0) | 32 tintable SVG masks and an animated pulse | Canvas | [Sona](https://github.com/moi-meta/moi/tree/main/examples/sona) |
 | [moi-forms 0.6.0](https://github.com/moi-meta/moi-forms/tree/v0.6.0) | Ordered field validation with `validate-fields`, submission and dirty checks | Scheme | [Daybreak](https://github.com/moi-meta/moi/tree/main/examples/daybreak) |

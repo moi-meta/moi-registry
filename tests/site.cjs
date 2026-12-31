@@ -197,7 +197,18 @@ async function check(browser, url) {
           assert.equal(await page.locator('#api a[href*="/blob/v0.5.0/src/moi-sound.sls#L"]').count(), 16);
         }
       }
-      const reference = pin === 'moi-sound@0.5.0' ? pkg.documentation + '#manage-voices'
+      const gpu = pin === 'moi-gpu@0.1.0';
+      const orders = ['moi-cafebazaar-billing@0.5.0','moi-myket-billing@0.6.0'].includes(pin);
+      if (gpu || orders) {
+        assert.equal(pkg.sdk.min, gpu ? '2.23.0' : '2.3.0');
+        assert.equal(pkg.targets.length, gpu ? 4 : 2);
+        assert((await page.innerText('#snippet')).includes(gpu ? 'gpu/capabilities' : 'billing/purchase-for'));
+        const source = '/blob/v'+pkg.version+'/src/'+pkg.name+'.sls#L';
+        assert.equal(await page.locator('#api a[href*="'+source+'"]').count(), gpu ? 17 : 4);
+      }
+      const reference = gpu ? pkg.documentation + '#record-and-compose'
+        : orders ? pkg.documentation + '#public-api'
+        : pin === 'moi-sound@0.5.0' ? pkg.documentation + '#manage-voices'
         : 'https://moi-meta.github.io/moi/v'+sdk+'/#'+pin;
       assert.equal(await page.getAttribute('#reference','href'), reference);
       assert.equal(await page.getAttribute('#docs','href'),pkg.documentation,pin);

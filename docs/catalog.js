@@ -1,5 +1,6 @@
 'use strict';
 const examples = new Map(Object.entries({
+  "moi-gpu": "(import moi-gpu:gpu)\n\n(defn supported-samples []\n  (cdr (assq :depth-samples (gpu/capabilities))))",
   "moi-imaging": "(import moi-imaging:imaging)\n(imaging/decode bytes 1000000)",
   "moi-barcode": "(import moi-barcode:barcode)\n(barcode/make-code :qr \"Hello\" 6)",
   "moi-bluetooth": "(import moi-bluetooth:bluetooth)\n(bluetooth/service :radio content)",
@@ -38,6 +39,7 @@ const shapes = new Map(Object.entries({
   'moi-network': 'M10 3h8v6h-8z M14 9v5M6 17v-3h16v3 M3 18h6v6H3z M19 18h6v6h-6z',
   'moi-multicast': 'M3 10q11-11 22 0 M7 14q7-7 14 0 M11 18q3-3 6 0 M14 22v1',
   'moi-cursors': 'M5 3l18 11-8 1 5 8-4 2-5-8-5 6z',
+  'moi-gpu': 'M14 2l11 6v12l-11 6-11-6V8z M3 8l11 6 11-6 M14 14v12 M3 20l11-18 11 18z',
   'moi-csv': 'M4 5h20v18H4z M4 11h20 M4 17h20 M11 11v12',
   'moi-datetime': 'M4 6h20v18H4z M9 3v6 M19 3v6 M4 12h20 M9 17h2 M16 17h2',
   'moi-pdf': 'M6 3h10l6 6v16H6z M16 3v6h6 M10 14h8 M10 19h6',
@@ -86,6 +88,13 @@ const referenceVersions = new Map([
 ]);
 const labels = new Map([...platform.options].map(opt => [opt.value, opt.text]));
 const packages = new Map();
+// Package releases can precede their versioned SDK reference.
+const guideSections = new Map([
+  ['moi-sound@0.5.0', 'manage-voices'],
+  ['moi-gpu@0.1.0', 'record-and-compose'],
+  ['moi-cafebazaar-billing@0.5.0', 'public-api'],
+  ['moi-myket-billing@0.6.0', 'public-api']
+]);
 const flavors = new Map([['moi-google-ads','play'], ['moi-google-billing','play'],
   ['moi-cafebazaar-billing','bazaar'], ['moi-adivery','myket'], ['moi-tapsell','myket'], ['moi-myket-billing','myket']]);
 
@@ -238,9 +247,8 @@ async function showReference(pkg) {
     showFeatures(pkg, record.features);
     const sdk = referenceVersions.get(key(pkg)) ||
       (['2.3.0','2.4.0','2.5.0','2.6.0','2.7.0','2.8.0','2.9.0','2.10.0','2.11.0','2.12.0'].includes(pkg.sdk.min) ? pkg.sdk.min : pkg.sdk.min.startsWith('2.') ? '2.0.0' : '1.1.0');
-    // The effect bank API shipped independently of the SDK reference.
-    const standalone = key(pkg) === 'moi-sound@0.5.0';
-    const root = standalone ? pkg.documentation + '#manage-voices'
+    const sectionId = guideSections.get(key(pkg));
+    const root = sectionId ? pkg.documentation + '#' + sectionId
       : 'https://moi-meta.github.io/moi/v' + sdk + '/#' + key(pkg);
     const rows = document.createDocumentFragment();
     for (const entry of record.entries) {
@@ -260,8 +268,8 @@ async function showReference(pkg) {
       }
       if (attributes.childNodes.length) row.append(attributes);
       if (info.example) row.append(el('pre',info.example.replaceAll('@', () => entry.name)));
-      const more = el('a',(standalone ? 'Source for ' : 'Full reference for ') + entry.symbol + ' ↗');
-      more.href = standalone ? pkg.repository + '/blob/v' + pkg.version + '/' + entry.source
+      const more = el('a',(sectionId ? 'Source for ' : 'Full reference for ') + entry.symbol + ' ↗');
+      more.href = sectionId ? pkg.repository + '/blob/v' + pkg.version + '/' + entry.source
         : root + entry.module.slice(pkg.name.length) + '/' + encodeURIComponent(entry.symbol);
       row.append(more);
       rows.append(row);
@@ -312,6 +320,9 @@ function showPackage(id) {
   byId('command').textContent = 'moi add ' + key(pkg) + option +
     ' --registry https://moi-meta.github.io/moi-registry/' + index;
   let snippet = examples.get(name) || '(import ' + name + ')';
+  if (['moi-cafebazaar-billing@0.5.0','moi-myket-billing@0.6.0'].includes(key(pkg))) {
+    snippet = '(import ' + name + ':billing)\n\n(defn attach-store [product public-key request page]\n  (billing/session :store product public-key request page))\n\n;; After the buyer chooses the displayed offer\n(defn checkout [serial order-id]\n  (billing/purchase-for serial order-id))';
+  }
   if (key(pkg) === 'moi-sound@0.5.0') {
     snippet = '(import moi-sound:sound)\n\n(def effects (sound/group :effects))\n(sound/limit! effects 8)\n(def bell (sound/load "sounds/bell.wav"))\n\n(defn ring! []\n  (and bell\n    (sound/play! bell :group effects\n      :priority 10 :replace :lowest-priority)))';
   }

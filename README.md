@@ -2,7 +2,11 @@
 
 [Browse the catalog](https://moi-meta.github.io/moi-registry/) · [Registry JSON](docs/registry-sdk2.json) · [Package guide](PACKAGES.md) · [SDK](https://github.com/moi-meta/moi)
 
-Choose from 30 packages for imaging, barcodes, Bluetooth, charts, LAN discovery, cursor themes, CSV, dates, PDF reports, data protection, preferences, UI, localization, concurrency, media, advertising and purchases. [The directory](PACKAGES.md) lists working examples and supported targets. Twenty-one stable packages cover all six targets. Seven support Android only, one covers all desktop targets, and the Markdown preview targets Windows and Android.
+Choose from 31 packages for desktop GPU rendering, imaging, barcodes, Bluetooth, charts, LAN discovery, cursor themes, CSV, dates, PDF reports, data protection, preferences, UI, localization, concurrency, media, advertising and purchases. [The directory](PACKAGES.md) lists working examples and supported targets. Twenty-one stable packages cover all six targets. Seven support Android only, two cover all desktop targets, and the Markdown preview targets Windows and Android.
+
+[moi-gpu 0.1.0](https://moi-meta.github.io/moi-registry/?package=moi-gpu%400.1.0) needs [moi 2.23.0](https://github.com/moi-meta/moi/tree/cc270c1cc91ec3c1bfdae26b7580a8dd7856e7b0) or a newer 2.x SDK. The desktop [Facet viewer](https://github.com/moi-meta/moi-gpu/tree/v0.1.0/examples/viewer) composites instanced meshes with ordinary canvas drawing. Install with `moi add moi-gpu@0.1.0 --registry https://moi-meta.github.io/moi-registry/registry-sdk2.json`.
+
+[Café Bazaar Billing 0.5.0](https://moi-meta.github.io/moi-registry/?package=moi-cafebazaar-billing%400.5.0) and [Myket Billing 0.6.0](https://moi-meta.github.io/moi-registry/?package=moi-myket-billing%400.6.0) accept a server-issued order reference with `purchase-for`. See [Android purchases](PACKAGES.md#android-purchases-and-banners) for the flavor commands.
 
 [moi-i18n 0.7.0](https://moi-meta.github.io/moi-registry/?package=moi-i18n%400.7.0) accepts Latin, Persian and Arabic-Indic digits in the same field on stable moi 2.x. Use `ascii-digits` for search and `parse-number` for exact decimal values. Install from the live index with `moi add moi-i18n@0.7.0 --registry https://moi-meta.github.io/moi-registry/registry-sdk2.json`.
 
@@ -24,7 +28,7 @@ Install [billing and banner providers](PACKAGES.md#android-purchases-and-banners
 
 [Search the public API](https://moi-meta.github.io/moi/v2.16.0/) or browse [the moi-crypto API](https://moi-meta.github.io/moi-registry/?package=moi-crypto%400.5.0). Run `moi api show moi-crypto/sha256-update!` offline to see both signatures, parameter types, failure behavior and examples before installing.
 
-The latest releases of all 30 packages include `moi-editor.json` for VS Code and Zed. Use SDK 2.16.0 and run `moi deps .` in your project. [See how package-defined forms work](https://github.com/moi-meta/moi/blob/main/docs/extensions.md). Existing projects can keep their previous pins.
+The latest releases of all 31 packages include `moi-editor.json` for VS Code and Zed. Use a compatible SDK and run `moi deps .` in your project. [See how package-defined forms work](https://github.com/moi-meta/moi/blob/main/docs/extensions.md). Existing projects can keep their previous pins.
 
 ## Install from a project
 
