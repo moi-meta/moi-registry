@@ -200,12 +200,17 @@ async function check(browser, url) {
       const gpu = pkg.name === 'moi-gpu';
       const orders = ['moi-cafebazaar-billing@0.5.0','moi-myket-billing@0.6.0'].includes(pin);
       if (gpu || orders) {
-        const compute = pin === 'moi-gpu@0.3.0';
-        assert.equal(pkg.sdk.min, compute ? '2.24.0' : gpu ? '2.23.0' : '2.3.0');
+        const resident = pin === 'moi-gpu@0.4.0';
+        const compute = resident || pin === 'moi-gpu@0.3.0';
+        assert.equal(pkg.sdk.min, resident ? '2.25.0' : compute ? '2.24.0' : gpu ? '2.23.0' : '2.3.0');
         assert.equal(pkg.targets.length, gpu ? 4 : 2);
         assert((await page.innerText('#snippet')).includes(gpu ? 'gpu/capabilities' : 'billing/purchase-for'));
         const source = '/blob/v'+pkg.version+'/src/'+pkg.name+'.sls#L';
-        assert.equal(await page.locator('#api a[href*="'+source+'"]').count(), compute ? 20 : gpu ? 17 : 4);
+        assert.equal(await page.locator('#api a[href*="'+source+'"]').count(), resident ? 22 : compute ? 20 : gpu ? 17 : 4);
+        if (resident) {
+          for (const op of ['dispatch-into!', 'download!'])
+            assert((await page.innerText('#api')).includes(op), op);
+        }
         if (compute) {
           for (const op of ['kernel', 'dispatch!', 'read-result!'])
             assert((await page.innerText('#api')).includes(op), op);
@@ -214,7 +219,8 @@ async function check(browser, url) {
           assert.equal(await page.locator('#api a[href*="/blob/v'+pkg.version+'/src/moi-gpu/batch.sls#L"]').count(), 1);
         }
       }
-      const reference = pin === 'moi-gpu@0.3.0' ? pkg.documentation + '#compute'
+      const reference = pin === 'moi-gpu@0.4.0' ? pkg.documentation + '#resident-storage'
+        : pin === 'moi-gpu@0.3.0' ? pkg.documentation + '#compute'
         : pin === 'moi-gpu@0.2.0' ? pkg.documentation + '#stable-instance-batching'
         : gpu ? pkg.documentation + '#record-and-compose'
         : orders ? pkg.documentation + '#public-api'
