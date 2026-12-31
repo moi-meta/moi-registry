@@ -197,7 +197,7 @@ async function check(browser, url) {
           assert.equal(await page.locator('#api a[href*="/blob/v0.5.0/src/moi-sound.sls#L"]').count(), 16);
         }
       }
-      const gpu = pin === 'moi-gpu@0.1.0';
+      const gpu = pkg.name === 'moi-gpu';
       const orders = ['moi-cafebazaar-billing@0.5.0','moi-myket-billing@0.6.0'].includes(pin);
       if (gpu || orders) {
         assert.equal(pkg.sdk.min, gpu ? '2.23.0' : '2.3.0');

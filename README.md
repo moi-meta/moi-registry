@@ -4,7 +4,7 @@
 
 Choose from 31 packages for desktop GPU rendering, imaging, barcodes, Bluetooth, charts, LAN discovery, cursor themes, CSV, dates, PDF reports, data protection, preferences, UI, localization, concurrency, media, advertising and purchases. [The directory](PACKAGES.md) lists working examples and supported targets. Twenty-one stable packages cover all six targets. Seven support Android only, two cover all desktop targets, and the Markdown preview targets Windows and Android.
 
-[moi-gpu 0.1.0](https://moi-meta.github.io/moi-registry/?package=moi-gpu%400.1.0) needs [moi 2.23.0](https://github.com/moi-meta/moi/tree/cc270c1cc91ec3c1bfdae26b7580a8dd7856e7b0) or a newer 2.x SDK. The desktop [Facet viewer](https://github.com/moi-meta/moi-gpu/tree/v0.1.0/examples/viewer) composites instanced meshes with ordinary canvas drawing. Install with `moi add moi-gpu@0.1.0 --registry https://moi-meta.github.io/moi-registry/registry-sdk2.json`.
+[moi-gpu 0.1.1](https://moi-meta.github.io/moi-registry/?package=moi-gpu%400.1.1) needs [moi 2.23.0](https://github.com/moi-meta/moi/tree/cc270c1cc91ec3c1bfdae26b7580a8dd7856e7b0) or a newer 2.x SDK. The desktop [Facet viewer](https://github.com/moi-meta/moi-gpu/tree/v0.1.1/examples/viewer) composites instanced meshes with ordinary canvas drawing. Install with `moi add moi-gpu@0.1.1 --registry https://moi-meta.github.io/moi-registry/registry-sdk2.json`.
 
 [Café Bazaar Billing 0.5.0](https://moi-meta.github.io/moi-registry/?package=moi-cafebazaar-billing%400.5.0) and [Myket Billing 0.6.0](https://moi-meta.github.io/moi-registry/?package=moi-myket-billing%400.6.0) accept a server-issued order reference with `purchase-for`. See [Android purchases](PACKAGES.md#android-purchases-and-banners) for the flavor commands.
 
