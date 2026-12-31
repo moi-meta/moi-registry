@@ -189,7 +189,17 @@ async function check(browser, url) {
           assert.equal(await page.locator('#api a[href$="/'+method+'"]').count(), numeric ? 1 : 0);
         }
       }
-      assert.equal(await page.getAttribute('#reference','href'), 'https://moi-meta.github.io/moi/v'+sdk+'/#'+pin);
+      if (pkg.name === 'moi-sound') {
+        const banks = pin === 'moi-sound@0.5.0';
+        assert.equal((await page.innerText('#snippet')).includes('sound/limit!'), banks);
+        assert.equal(await page.locator('#api summary').filter({hasText:'moi-sound/bank'}).count(), banks ? 1 : 0);
+        if (banks) {
+          assert.equal(await page.locator('#api a[href*="/blob/v0.5.0/src/moi-sound.sls#L"]').count(), 16);
+        }
+      }
+      const reference = pin === 'moi-sound@0.5.0' ? pkg.documentation + '#manage-voices'
+        : 'https://moi-meta.github.io/moi/v'+sdk+'/#'+pin;
+      assert.equal(await page.getAttribute('#reference','href'), reference);
       assert.equal(await page.getAttribute('#docs','href'),pkg.documentation,pin);
       assert((await command.innerText()).startsWith('moi add '+pin+' '),pin);
       const index = pkg.sdk.min.startsWith('2.') ? 'registry-sdk2.json' : 'registry-v2.json';
