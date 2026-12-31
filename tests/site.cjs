@@ -205,8 +205,12 @@ async function check(browser, url) {
         assert((await page.innerText('#snippet')).includes(gpu ? 'gpu/capabilities' : 'billing/purchase-for'));
         const source = '/blob/v'+pkg.version+'/src/'+pkg.name+'.sls#L';
         assert.equal(await page.locator('#api a[href*="'+source+'"]').count(), gpu ? 17 : 4);
+        if (pin === 'moi-gpu@0.2.0') {
+          assert.equal(await page.locator('#api a[href*="/blob/v0.2.0/src/moi-gpu/batch.sls#L"]').count(), 1);
+        }
       }
-      const reference = gpu ? pkg.documentation + '#record-and-compose'
+      const reference = pin === 'moi-gpu@0.2.0' ? pkg.documentation + '#stable-instance-batching'
+        : gpu ? pkg.documentation + '#record-and-compose'
         : orders ? pkg.documentation + '#public-api'
         : pin === 'moi-sound@0.5.0' ? pkg.documentation + '#manage-voices'
         : 'https://moi-meta.github.io/moi/v'+sdk+'/#'+pin;

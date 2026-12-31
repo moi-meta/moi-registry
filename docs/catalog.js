@@ -93,6 +93,7 @@ const guideSections = new Map([
   ['moi-sound@0.5.0', 'manage-voices'],
   ['moi-gpu@0.1.0', 'record-and-compose'],
   ['moi-gpu@0.1.1', 'record-and-compose'],
+  ['moi-gpu@0.2.0', 'stable-instance-batching'],
   ['moi-cafebazaar-billing@0.5.0', 'public-api'],
   ['moi-myket-billing@0.6.0', 'public-api']
 ]);
