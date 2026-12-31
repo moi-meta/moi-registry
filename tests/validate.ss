@@ -18,11 +18,51 @@
   (registry))
 (define entries (read-index (path repo index-path)))
 ;; Current first, followed by every resolver in the background compatibility run.
-(define tested-sdks
-  (map (lambda (item) (ref item "version"))
-       (vector->list (read-json (path repo "tests/sdks.json")))))
+(define sdk-pins (vector->list (read-json (path repo "tests/sdks.json"))))
+(define tested-sdks (map (lambda (item) (ref item "version")) sdk-pins))
 (when (env "EXPECTED_SDK")
   (ensure (equal? (sdk-version root) (env "EXPECTED_SDK")) "Unexpected SDK checkout"))
+
+;; Only the current lane needs network metadata. A source checkout can claim
+;; the right VERSION even when users cannot install the required SDK.
+(define (published-sdk? version releases tags revision)
+  (let* ([tag (cat "v" version)]
+         [row (assoc tag releases)]
+         [peeled (assoc (cat "refs/tags/" tag "^{}") tags)])
+    (and row peeled
+         (or (not revision) (equal? revision (cdr peeled)))
+         (equal? (cadr row) (if (prerelease version) "true" "false"))
+         (for-all (lambda (name) (member name (cddr row)))
+                  '("moi-source.zip" "moi-sdk-windows-x64.zip" "SHA256SUMS.txt" "SHA256SUMS.txt.asc"))
+         #t)))
+
+(define (check-public-sdks dir)
+  (define (rows name)
+    (map (lambda (s) (split s "\t")) (lines (path dir name))))
+  (define releases (rows "sdk-releases.tsv"))
+  (define tags (map (lambda (row) (cons (cadr row) (car row))) (rows "sdk-tags.tsv")))
+  (test "An unpublished or incomplete SDK cannot support a registry entry"
+    (let ([files '(("v2.23.0" "false" "moi-source.zip" "moi-sdk-windows-x64.zip" "SHA256SUMS.txt" "SHA256SUMS.txt.asc"))]
+          [refs '(("refs/tags/v2.23.0^{}" . "release"))])
+      (expect (published-sdk? "2.23.0" files refs "release") => #t)
+      (expect (published-sdk? "2.23.0" '() refs "release") => #f)
+      (expect (published-sdk? "2.23.0" files '() #f) => #f)
+      (expect (published-sdk? "2.23.0" files refs "branch") => #f)
+      (expect (published-sdk? "2.23.0" '(("v2.23.0" "false" "moi-source.zip")) refs #f) => #f)))
+  (for-each
+    (lambda (pin)
+      (let ([version (ref pin "version")])
+        (ensure (published-sdk? version releases tags (ref pin "revision"))
+                "SDK ~a must point to the public release commit with installer downloads" version)))
+    sdk-pins)
+  (for-each
+    (lambda (version)
+      (ensure (published-sdk? version releases tags #f)
+              "Publish SDK ~a and its installer downloads before registering packages that require it" version))
+    (unique (map (lambda (entry) (ref (ref entry "sdk") "min")) entries))))
+
+(when (env "SDK_RELEASE_DIR") (check-public-sdks (env "SDK_RELEASE_DIR")))
+
 (define (coordinate entry)
   (cat (ref entry "name") "@" (ref entry "version")))
 (define (release id)

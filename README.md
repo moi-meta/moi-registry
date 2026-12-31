@@ -4,7 +4,7 @@
 
 Choose from 31 packages for desktop GPU rendering, imaging, barcodes, Bluetooth, charts, LAN discovery, cursor themes, CSV, dates, PDF reports, data protection, preferences, UI, localization, concurrency, media, advertising and purchases. [The directory](PACKAGES.md) lists working examples and supported targets. Twenty-one stable packages cover all six targets. Seven support Android only, two cover all desktop targets, and the Markdown preview targets Windows and Android.
 
-[moi-gpu 0.2.0](https://moi-meta.github.io/moi-registry/?package=moi-gpu%400.2.0) needs [moi 2.23.0](https://github.com/moi-meta/moi/tree/cc270c1cc91ec3c1bfdae26b7580a8dd7856e7b0) or a newer 2.x SDK. Use `moi-gpu/batch:batch` to group packed instance records by key while preserving their order within each group. The desktop [Facet viewer](https://github.com/moi-meta/moi-gpu/tree/v0.2.0/examples/viewer) composites instanced meshes with ordinary canvas drawing. Install with `moi add moi-gpu@0.2.0 --registry https://moi-meta.github.io/moi-registry/registry-sdk2.json`.
+[moi-gpu 0.2.0](https://moi-meta.github.io/moi-registry/?package=moi-gpu%400.2.0) needs [moi 2.23.0](https://github.com/moi-meta/moi/releases/tag/v2.23.0) or a newer 2.x SDK. Use `moi-gpu/batch:batch` to group packed instance records by key while preserving their order within each group. The desktop [Facet viewer](https://github.com/moi-meta/moi-gpu/tree/v0.2.0/examples/viewer) composites instanced meshes with ordinary canvas drawing. Install with `moi add moi-gpu@0.2.0 --registry https://moi-meta.github.io/moi-registry/registry-sdk2.json`.
 
 [Café Bazaar Billing 0.5.0](https://moi-meta.github.io/moi-registry/?package=moi-cafebazaar-billing%400.5.0) and [Myket Billing 0.6.0](https://moi-meta.github.io/moi-registry/?package=moi-myket-billing%400.6.0) accept a server-issued order reference with `purchase-for`. See [Android purchases](PACKAGES.md#android-purchases-and-banners) for the flavor commands.
 
@@ -65,7 +65,9 @@ SDK 0.85.0 through 1.1.0 read the [previous schema 2 index](docs/registry-v2.jso
 
 The [registry workflow](.github/workflows/check.yml) runs the current resolver on pull requests. It compares old pins with the base commit, checks the frozen indexes and reproduces the public reference from verified ZIPs. If a submission adds a package outside the current SDK range, that review also runs the earlier resolvers. Pushes to feature branches and version tags do not start extra runs.
 
-After merge, one independent job exercises all earlier [pinned SDKs](tests/sdks.json) in a single checkout, sharing the compiler and digest-checked downloads. Failures still fail that job. Use **Run workflow** to repeat both checks. Keep the current resolver first in the pin list.
+Every minimum SDK must have a public GitHub release with source, Windows toolchain, checksum list and detached signature. The workflow compares each [test pin](tests/sdks.json) with the commit behind its annotated release tag. Keep the current resolver first in the list.
+
+After merge, one independent job exercises all earlier pinned SDKs in a single checkout, sharing the compiler and digest-checked downloads. Failures still fail that job. Use **Run workflow** to repeat both checks.
 
 For local verification, run `./moi help` in the adjacent pinned SDK checkout, then `scheme --libdirs scheme --script ../moi-registry/tests/validate.ss` with that SDK’s Chez executable. Set `BASE` to the previous registry commit for the immutable pin check. Every entry must be covered by at least one pinned resolver. Validation reads manifests and checks dependencies and archive digests without executing submitted libraries.
 

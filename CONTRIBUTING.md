@@ -4,6 +4,8 @@ An author can [publish a package](https://github.com/moi-meta/moi/blob/main/docs
 
 ## Submit a package
 
+Verify the minimum SDK on the [public release page](https://github.com/moi-meta/moi/releases) before publishing your package. Install that SDK in a clean environment and build with the package on each advertised target. Wait for the SDK release if a required API is still on a development branch.
+
 All native plugins must use [ABI 2](https://github.com/moi-meta/moi/blob/main/docs/plugins.md#native-interface). The SDK 0.73.0 transition retired seven Spectrum and Swatches releases that require plugin ABI 1. Their original URLs and hashes remain in the [0.72.0 catalog](https://github.com/moi-meta/moi/blob/v0.72.0/registry/registry-v1.json).
 
 1. Choose an unused namespace. Include the manifest, README, license and trusted source. For [package-defined forms](https://github.com/moi-meta/moi/blob/main/docs/extensions.md), add `moi-editor.json` and require SDK 0.71.0 or later. Specify exact versions for requirements. Document the imports, available targets, SDK range, lifecycle, permission use and third-party terms.
